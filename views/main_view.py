@@ -1,5 +1,6 @@
 from PyQt5.QtWidgets import QMainWindow, QStackedWidget
 from views.login_view import LoginView
+from views.dashboard import Inventaris
 
 
 class main_window(QMainWindow):
@@ -15,6 +16,7 @@ class main_window(QMainWindow):
 
         # Inisialisasi semua class view
         self.login_view = LoginView()
+        self.dashboard = Inventaris()
 
 
         # Masukkan ke dalam stack(sesuai index)
