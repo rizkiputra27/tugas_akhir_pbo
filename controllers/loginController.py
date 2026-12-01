@@ -1,9 +1,12 @@
 from PyQt5.QtWidgets import QMessageBox
+from views.dashboard import DashboardView
 
 class LoginController:
     def __init__(self, view, model):
         self.view = view
         self.model = model
+
+        self.dashboard = None
 
         self.view.btn_login.clicked.connect(self.proses_login)
 
@@ -32,8 +35,12 @@ class LoginController:
                             "Login berhasil!"
                         )
 
-                        print("Login berhasil")
-                        print("Role:", user["role"])
+                        self.dashboard = DashboardView(
+                            username=user['username'],
+                            role = user['role']
+                        )
+                        self.dashboard.show()
+                        self.view.close()
                         return
 
                     QMessageBox.warning(

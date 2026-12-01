@@ -3,8 +3,8 @@ from PyQt5.QtWidgets import *
 from PyQt5.QtCore import Qt
 
 
-class Inventaris(QWidget):
-    def __init__(self):
+class DashboardView(QWidget):
+    def __init__(self,username,role):
         super().__init__()
 
         self.setWindowTitle("Aplikasi Inventaris Barang")
