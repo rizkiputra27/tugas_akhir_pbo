@@ -1,25 +1,22 @@
 from database.database import koneksi
 
 class LoginModel:
-
-    def cek_login(self, username, password):
-
+    def cek_login(self):
         db = koneksi()
-        cursor = db.cursor(dictionary=True)
+        cursor = None
 
-        query = """
-            SELECT id_user, username, password, role
-            FROM users
-        """
+        try:
+            cursor = db.cursor(dictionary=True)
 
-        cursor.execute(query)
+            query = "SELECT username, password, role FROM users"
+            cursor.execute(query)
 
-        user = cursor.fetchone()
+            hasil = cursor.fetchall()
+            return hasil
 
-        cursor.close()
-        db.close()
-        print (user)
+        finally:
+            if cursor is not None:
+                cursor.close()
 
-        return user
-a = LoginModel()
-a.cek_login()
+            if db is not None and db.is_connected():
+                db.close()

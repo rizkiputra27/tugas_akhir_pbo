@@ -35,4 +35,5 @@ class LoginView(QWidget):
         self.btn_login = QPushButton("Masuk", self)
         self.btn_login.move(250, 190)
 
-        self.resize(400, 300)
+        self.setWindowTitle("Halaman Login.")
+        self.resize(600, 300)
