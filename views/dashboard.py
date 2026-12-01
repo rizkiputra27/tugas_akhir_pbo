@@ -14,7 +14,7 @@ class Inventaris(QWidget):
         layout = QHBoxLayout()
         self.setLayout(layout)
 
-        # Sidebar
+        # Sidebar   
         sidebar = QVBoxLayout()
 
         judul = QLabel("INVENTARIS BARANG")
