@@ -8,7 +8,7 @@ class DashboardView(QWidget):
         super().__init__()
 
         self.setWindowTitle("Aplikasi Inventaris Barang")
-        self.setGeometry(100, 100, 1000, 600)
+        self.showMaximized()
 
         # Layout utama
         layout = QHBoxLayout()
