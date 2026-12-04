@@ -11,8 +11,9 @@ from PyQt5.QtGui import QIcon
 class DashboardView(QWidget):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("Dashboard Aplikasi")
-        self.showMaximized()
-        self.setWindowIcon(QIcon("assets/logo window.png"))
+        layout = QVBoxLayout(self)
 
-    
+        label = QLabel("Dashboard")
+        label.setAlignment(Qt.AlignCenter)
+
+        layout.addWidget(label)

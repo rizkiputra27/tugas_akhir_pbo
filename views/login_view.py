@@ -1,4 +1,4 @@
-from PyQt5.QtWidgets import QWidget, QVBoxLayout, QLineEdit, QPushButton, QLabel
+from PyQt5.QtWidgets import QWidget, QVBoxLayout, QLineEdit, QCheckBox,QPushButton, QLabel
 from PyQt5.QtGui import QFont,QIcon,QPixmap
 
 
@@ -38,11 +38,23 @@ class LoginView(QWidget):
 
         self.input_password = QLineEdit(self)
         self.input_password.setPlaceholderText("Password")
+        self.input_password.setEchoMode(QLineEdit.Password)
         self.input_password.setFixedWidth(200)
         self.input_password.move(300,300)
+
+        self.check_password = QCheckBox("Tampilkan Password",self)
+        self.check_password.stateChanged.connect(self.tampilkan_pass)
+
+        self.check_password.move(520,300)
 
         self.btn_login = QPushButton("Masuk", self)
         self.btn_login.move(360, 340)
 
         self.setWindowTitle("Halaman Login.")
         self.resize(800, 500)
+
+    def tampilkan_pass(self,state):
+        if state:
+            self.input_password.setEchoMode(QLineEdit.Normal)
+        else:
+            self.input_password.setEchoMode(QLineEdit.Password)

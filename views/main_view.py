@@ -1,5 +1,6 @@
 from PyQt5.QtWidgets import QMainWindow, QWidget,QStackedWidget, QPushButton,QVBoxLayout,QHBoxLayout, QLabel, QFrame
-from views.login_view import LoginView
+from PyQt5.QtCore import QTimer
+from datetime import datetime
 
 # Import Halaman
 from views.dashboard import DashboardView
@@ -155,6 +156,37 @@ class MainViews(QMainWindow):
 
         
         layout_sidebar.addStretch()
+
+
+        jam = QLabel()
+        jam.setStyleSheet("""
+            font-size: 15px;
+            color: #EDEDDE;
+            font-weight: bold;
+        """)
+
+        layout_sidebar.addWidget(jam)
+
+        def update_jam():
+            waktu = datetime.now()
+            jam.setText(waktu.strftime("%H:%M:%S\n%d-%m-%Y"))
+
+        self.timer = QTimer(self)
+        self.timer.timeout.connect(update_jam)
+        self.timer.start(1000)
+
+        update_jam()
+
+
+        akun = QLabel(f"Selamat datang,{username}")
+        akun.setStyleSheet("""
+            QLabel {
+            color: #EDEDDE;
+            font-size:25px;
+            font-weight: bold;
+            }
+        """)
+        layout_sidebar.addWidget(akun)
 
 
 
