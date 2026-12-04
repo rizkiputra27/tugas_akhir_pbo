@@ -1,0 +1,10 @@
+# Mengabaikan file spesifik (di folder mana pun dalam proyek)
+tempCodeRunnerFile.py
+test_code.py
+
+# Mengabaikan semua file dengan akhiran .tempCodeRunnerFile.py (opsional, untuk jaga-jaga)
+*tempCodeRunnerFile.py
+*.pyc
+
+# Mengabaikan folder cache Python
+__pycache__/
