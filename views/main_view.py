@@ -57,14 +57,14 @@ class MainViews(QMainWindow):
 
 
         # --------- Tombol sidebar
-        btn_dashboard = QPushButton("Dashbord") #1
-        btn_masterBarang = QPushButton("Master Barang") #2
-        btn_stokIn = QPushButton("Stok In") #3
-        btn_stokOut = QPushButton("Stock Out") #4
-        btn_manajemenStok = QPushButton("Manajemen Stok") #5
+        btn_dashboard = QPushButton("🛖 Dashbord") #1
+        btn_masterBarang = QPushButton("🎁 Master Barang") #2
+        btn_stokIn = QPushButton("➕ Stok In") #3
+        btn_stokOut = QPushButton("➖ Stock Out") #4
+        btn_manajemenStok = QPushButton(" Manajemen Stok") #5
         btn_manajemenSup = QPushButton("Manajemen Suplier") #6
-        btn_manajemenGudang = QPushButton("Manajemen Gudang") #7
-        btn_laporan = QPushButton("Laporan") #8
+        btn_manajemenGudang = QPushButton("🏪 Manajemen Gudang") #7
+        btn_laporan = QPushButton("💬 Laporan") #8
         
         # Inisialisasi semua class view
         self.dashboard = DashboardView()
