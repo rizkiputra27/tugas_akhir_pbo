@@ -1,5 +1,5 @@
 from PyQt5.QtWidgets import QMessageBox
-from views.dashboard import DashboardView
+from views.main_view import MainViews
 
 class LoginController:
     def __init__(self, view, model):
@@ -35,7 +35,7 @@ class LoginController:
                             "Login berhasil!"
                         )
 
-                        self.dashboard = DashboardView(
+                        self.dashboard = MainViews(
                             username=user['username'],
                             role = user['role']
                         )
