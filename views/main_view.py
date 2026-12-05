@@ -1,4 +1,4 @@
-from PyQt5.QtWidgets import QMainWindow, QWidget,QStackedWidget, QPushButton,QVBoxLayout,QHBoxLayout, QLabel, QFrame
+from PyQt5.QtWidgets import QMainWindow, QWidget, QStackedWidget, QPushButton, QVBoxLayout, QHBoxLayout, QLabel, QFrame
 from PyQt5.QtCore import QTimer
 from datetime import datetime
 
@@ -12,20 +12,23 @@ from views.manajemen_gud import ManajemenGudang
 from views.manajemen_sup import ManajemenSup
 from views.laporan import Laporan
 
+# Import Model & Controller Supplier
+from models.supplier import SupplierModel
+from controllers.supplierController import SupplierController
+
 
 class MainViews(QMainWindow):
-    def __init__(self,username,role):
+    def __init__(self, username, role):
         super().__init__()
         self.setWindowTitle("Aplikasi Inventaris barang dan Gudang")
         self.showMaximized()
-
 
         # ---------- Layout Utama ----------
         central = QWidget()
         self.setCentralWidget(central)
 
         layout_utama = QHBoxLayout(central)
-        layout_utama.setContentsMargins(0,0,0,0)
+        layout_utama.setContentsMargins(0, 0, 0, 0)
         layout_utama.setSpacing(0)
 
         # ----------- Sidebar----------
@@ -33,28 +36,27 @@ class MainViews(QMainWindow):
         sidebar.setFixedWidth(300)
         sidebar.setStyleSheet("""
             QFrame {
-            background-color : #1F3F66;
+                background-color : #1F3F66;
             }
         """)
 
         layout_sidebar = QVBoxLayout(sidebar)
-        layout_sidebar.setContentsMargins(15,20,15,20)
+        layout_sidebar.setContentsMargins(15, 20, 15, 20)
 
         judul = QLabel("Stok Py")
         judul.setStyleSheet("""
-        color : #FFD93A;
-        font-size : 30px;
-        font-weight : bold;
+            color : #FFD93A;
+            font-size : 30px;
+            font-weight : bold;
         """)
 
         # ----------Content Area
         self.stack = QStackedWidget()
         self.stack.setStyleSheet("""
             QStackedWidget {
-            background-color : #F4F6F9;
+                background-color : #F4F6F9;
             }
         """)
-
 
         # --------- Tombol sidebar
         btn_dashboard = QPushButton("🛖 Dashbord") #1
@@ -65,7 +67,7 @@ class MainViews(QMainWindow):
         btn_manajemenSup = QPushButton("Manajemen Suplier") #6
         btn_manajemenGudang = QPushButton("🏪 Manajemen Gudang") #7
         btn_laporan = QPushButton("💬 Laporan") #8
-        
+
         # Inisialisasi semua class view
         self.dashboard = DashboardView()
         self.master_barang = MasterBarang()
@@ -76,6 +78,13 @@ class MainViews(QMainWindow):
         self.manajemen_gud = ManajemenGudang()
         self.laporan = Laporan()
 
+        # Hubungkan Model & Controller Supplier
+        self.supplier_model = SupplierModel()
+        self.supplier_controller = SupplierController(
+            view=self.manajemen_sup,
+            model=self.supplier_model
+        )
+
         # --------- Masukkan halaman ke stack
         self.stack.addWidget(self.dashboard)
         self.stack.addWidget(self.master_barang)
@@ -85,7 +94,6 @@ class MainViews(QMainWindow):
         self.stack.addWidget(self.manajemen_sup)
         self.stack.addWidget(self.manajemen_gud)
         self.stack.addWidget(self.laporan)
-
 
         daftar_tombol = [
             btn_dashboard,
@@ -99,7 +107,6 @@ class MainViews(QMainWindow):
         ]
 
         layout_sidebar.addWidget(judul)
-
         layout_sidebar.addSpacing(40)
 
         for tombol in daftar_tombol:
@@ -107,27 +114,32 @@ class MainViews(QMainWindow):
             tombol.setAutoExclusive(True)
             tombol.setStyleSheet("""
                 QPushButton {
-                color : white;
-                background-color : #1F3F66;
-                border : none;
-                padding : 12px;
-                text-align: left;
-                font-size: 14px;
+                    color : white;
+                    background-color : #1F3F66;
+                    border : none;
+                    padding : 12px;
+                    text-align: left;
+                    font-size: 14px;
                 }
 
                 QPushButton:hover {
                     background-color: #3F5A7C;
                     border-radius: 5px;
-                    }
+                }
 
                 QPushButton:checked {
                     background-color: #3F5A7C;
                     border-radius: 5px;
                     font-weight: bold;
-                    }
+                }
             """)
-
             layout_sidebar.addWidget(tombol)
+
+        btn_dashboard.setChecked(True)
+
+        def buka_supplier():
+            self.stack.setCurrentWidget(self.manajemen_sup)
+            self.supplier_controller.load_data()
 
         btn_dashboard.clicked.connect(
             lambda: self.stack.setCurrentWidget(self.dashboard)
@@ -144,9 +156,7 @@ class MainViews(QMainWindow):
         btn_manajemenStok.clicked.connect(
             lambda: self.stack.setCurrentWidget(self.manajemen_stok)
         )
-        btn_manajemenSup.clicked.connect(
-            lambda: self.stack.setCurrentWidget(self.manajemen_sup)
-        )
+        btn_manajemenSup.clicked.connect(buka_supplier)
         btn_manajemenGudang.clicked.connect(
             lambda: self.stack.setCurrentWidget(self.manajemen_gud)
         )
@@ -154,9 +164,7 @@ class MainViews(QMainWindow):
             lambda: self.stack.setCurrentWidget(self.laporan)
         )
 
-        
         layout_sidebar.addStretch()
-
 
         jam = QLabel()
         jam.setStyleSheet("""
@@ -164,7 +172,6 @@ class MainViews(QMainWindow):
             color: #EDEDDE;
             font-weight: bold;
         """)
-
         layout_sidebar.addWidget(jam)
 
         def update_jam():
@@ -174,22 +181,18 @@ class MainViews(QMainWindow):
         self.timer = QTimer(self)
         self.timer.timeout.connect(update_jam)
         self.timer.start(1000)
-
         update_jam()
-
 
         akun = QLabel(f"Selamat datang,{username}")
         akun.setStyleSheet("""
             QLabel {
-            color: #EDEDDE;
-            font-size:25px;
-            font-weight: bold;
+                color: #EDEDDE;
+                font-size:25px;
+                font-weight: bold;
             }
         """)
         layout_sidebar.addWidget(akun)
 
-
-
-        #Gabungkan halaman
+        # Gabungkan halaman
         layout_utama.addWidget(sidebar)
         layout_utama.addWidget(self.stack)
