@@ -14,10 +14,15 @@ class DashboardView(QWidget):
         layout = QVBoxLayout(self)
 
 
-        self.label1 = QLabel("Dashboard Gudang",self)
+        self.label1 = QLabel("DASHBOARD GUDANG",self)
         self.label1.setStyleSheet("""
             QLabel {
-            
+                font-family: "Segoe UI",Arial, sans-serif;
+                font-size: 25px;
+                font-weight: bold;
+                color: black;
+                font-style: normal;
             }
         """)
+        self.label1.setFixedWidth(300)
         self.label1.move(10,10)
