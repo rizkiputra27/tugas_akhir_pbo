@@ -135,13 +135,13 @@ class MainViews(QMainWindow):
             """)
             layout_sidebar.addWidget(tombol)
 
-        btn_dashboard.setChecked(True)
+        self.btn_dashboard.setChecked(True)
 
         def buka_supplier():
             self.stack.setCurrentWidget(self.manajemen_sup)
             self.supplier_controller.load_data()
 
-        btn_dashboard.clicked.connect(
+        self.btn_dashboard.clicked.connect(
             lambda: self.stack.setCurrentWidget(self.dashboard)
         )
         self.btn_masterBarang.clicked.connect(
