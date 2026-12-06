@@ -59,14 +59,14 @@ class MainViews(QMainWindow):
         """)
 
         # --------- Tombol sidebar
-        btn_dashboard = QPushButton("🛖 Dashbord") #1
-        btn_masterBarang = QPushButton("🎁 Master Barang") #2
-        btn_stokIn = QPushButton("➕ Stok In") #3
-        btn_stokOut = QPushButton("➖ Stock Out") #4
-        btn_manajemenStok = QPushButton(" Manajemen Stok") #5
-        btn_manajemenSup = QPushButton("Manajemen Suplier") #6
-        btn_manajemenGudang = QPushButton("🏪 Manajemen Gudang") #7
-        btn_laporan = QPushButton("💬 Laporan") #8
+        self.btn_dashboard = QPushButton("🛖 Dashbord") #1
+        self.btn_masterBarang = QPushButton("🎁 Master Barang") #2
+        self.btn_stokIn = QPushButton("➕ Stok In") #3
+        self.btn_stokOut = QPushButton("➖ Stock Out") #4
+        self.btn_manajemenStok = QPushButton(" Manajemen Stok") #5
+        self.btn_manajemenSup = QPushButton("Manajemen Suplier") #6
+        self.btn_manajemenGudang = QPushButton("🏪 Manajemen Gudang") #7
+        self.btn_laporan = QPushButton("💬 Laporan") #8
 
         # Inisialisasi semua class view
         self.dashboard = DashboardView()
@@ -156,8 +156,8 @@ class MainViews(QMainWindow):
         self.btn_manajemenStok.clicked.connect(
             lambda: self.stack.setCurrentWidget(self.manajemen_stok)
         )
-        btn_manajemenSup.clicked.connect(buka_supplier)
-        btn_manajemenGudang.clicked.connect(
+        self.btn_manajemenSup.clicked.connect(buka_supplier)
+        self.btn_manajemenGudang.clicked.connect(
             lambda: self.stack.setCurrentWidget(self.manajemen_gud)
         )
         self.btn_laporan.clicked.connect(
