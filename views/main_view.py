@@ -96,14 +96,14 @@ class MainViews(QMainWindow):
         self.stack.addWidget(self.laporan)
 
         daftar_tombol = [
-            btn_dashboard,
-            btn_masterBarang,
-            btn_stokIn,
-            btn_stokOut,
-            btn_manajemenStok,
-            btn_manajemenSup,
-            btn_manajemenGudang,
-            btn_laporan
+            self.btn_dashboard,
+            self.btn_masterBarang,
+            self.btn_stokIn,
+            self.btn_stokOut,
+            self.btn_manajemenStok,
+            self.btn_manajemenSup,
+            self.btn_manajemenGudang,
+            self.btn_laporan
         ]
 
         layout_sidebar.addWidget(judul)
@@ -144,23 +144,23 @@ class MainViews(QMainWindow):
         btn_dashboard.clicked.connect(
             lambda: self.stack.setCurrentWidget(self.dashboard)
         )
-        btn_masterBarang.clicked.connect(
+        self.btn_masterBarang.clicked.connect(
             lambda: self.stack.setCurrentWidget(self.master_barang)
         )
-        btn_stokIn.clicked.connect(
+        self.btn_stokIn.clicked.connect(
             lambda: self.stack.setCurrentWidget(self.stok_in)
         )
-        btn_stokOut.clicked.connect(
+        self.btn_stokOut.clicked.connect(
             lambda: self.stack.setCurrentWidget(self.stok_out)
         )
-        btn_manajemenStok.clicked.connect(
+        self.btn_manajemenStok.clicked.connect(
             lambda: self.stack.setCurrentWidget(self.manajemen_stok)
         )
         btn_manajemenSup.clicked.connect(buka_supplier)
         btn_manajemenGudang.clicked.connect(
             lambda: self.stack.setCurrentWidget(self.manajemen_gud)
         )
-        btn_laporan.clicked.connect(
+        self.btn_laporan.clicked.connect(
             lambda: self.stack.setCurrentWidget(self.laporan)
         )
 

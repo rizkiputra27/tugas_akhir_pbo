@@ -13,7 +13,11 @@ class DashboardView(QWidget):
         super().__init__()
         layout = QVBoxLayout(self)
 
-        label = QLabel("Dashboard")
-        label.setAlignment(Qt.AlignCenter)
 
-        layout.addWidget(label)
+        self.label1 = QLabel("Dashboard Gudang",self)
+        self.label1.setStyleSheet("""
+            QLabel {
+            
+            }
+        """)
+        self.label1.move(10,10)
