@@ -7,7 +7,7 @@ from views.dashboard import DashboardView
 from views.mater_barang import MasterBarang
 from views.stok_in import StokIn
 from views.stok_out import StokOut
-from views.manajemen_stok import ManajemenStok
+from views.manajemen_stok import StokView
 from views.manajemen_gud import ManajemenGudang
 from views.manajemen_sup import ManajemenSup
 from views.laporan import Laporan
@@ -15,6 +15,10 @@ from views.laporan import Laporan
 # Import Model & Controller Supplier
 from models.supplier import SupplierModel
 from controllers.supplierController import SupplierController
+
+# Import Model & Controller Stok
+from models.stok import StokModel
+from controllers.stokController import StokController
 
 
 class MainViews(QMainWindow):
@@ -73,7 +77,7 @@ class MainViews(QMainWindow):
         self.master_barang = MasterBarang()
         self.stok_in = StokIn()
         self.stok_out = StokOut()
-        self.manajemen_stok = ManajemenStok()
+        self.manajemen_stok = StokView()
         self.manajemen_sup = ManajemenSup()
         self.manajemen_gud = ManajemenGudang()
         self.laporan = Laporan()
@@ -83,6 +87,13 @@ class MainViews(QMainWindow):
         self.supplier_controller = SupplierController(
             view=self.manajemen_sup,
             model=self.supplier_model
+        )
+
+        # Hubungkan Model & Controller Stok
+        self.stok_model = StokModel()
+        self.stok_controller = StokController(
+            view=self.manajemen_stok,
+            model=self.stok_model
         )
 
         # --------- Masukkan halaman ke stack
@@ -137,6 +148,10 @@ class MainViews(QMainWindow):
 
         self.btn_dashboard.setChecked(True)
 
+        def buka_stok():
+            self.stack.setCurrentWidget(self.manajemen_stok)
+            self.stok_controller.muat_data_stok()
+
         def buka_supplier():
             self.stack.setCurrentWidget(self.manajemen_sup)
             self.supplier_controller.load_data()
@@ -153,9 +168,7 @@ class MainViews(QMainWindow):
         self.btn_stokOut.clicked.connect(
             lambda: self.stack.setCurrentWidget(self.stok_out)
         )
-        self.btn_manajemenStok.clicked.connect(
-            lambda: self.stack.setCurrentWidget(self.manajemen_stok)
-        )
+        self.btn_manajemenStok.clicked.connect(buka_stok)
         self.btn_manajemenSup.clicked.connect(buka_supplier)
         self.btn_manajemenGudang.clicked.connect(
             lambda: self.stack.setCurrentWidget(self.manajemen_gud)
