@@ -1,0 +1,78 @@
+
+from views.main_view import MainViews
+
+from models.supplier import SupplierModel
+from controllers.supplierController import SupplierController
+
+from models.stok import StokModel
+from controllers.stokController import StokController
+
+
+class MainController:
+    def __init__(self, username, role):
+
+        # Membuat View
+        self.view = MainViews(username, role)
+
+        # Membuat Controller Supplier
+        self.supplier_controller = SupplierController(
+            view=self.view.manajemen_sup,
+            model=SupplierModel()
+        )
+
+        # Membuat Controller Stok
+        self.stok_controller = StokController(
+            view=self.view.manajemen_stok,
+            model=StokModel()
+        )
+
+        # Menghubungkan tombol navigasi
+        self.hubungkan_tombol()
+
+    def hubungkan_tombol(self):
+
+        self.view.btn_dashboard.clicked.connect(
+            lambda: self.buka_halaman(self.view.dashboard)
+        )
+
+        self.view.btn_masterBarang.clicked.connect(
+            lambda: self.buka_halaman(self.view.master_barang)
+        )
+
+        self.view.btn_stokIn.clicked.connect(
+            lambda: self.buka_halaman(self.view.stok_in)
+        )
+
+        self.view.btn_stokOut.clicked.connect(
+            lambda: self.buka_halaman(self.view.stok_out)
+        )
+
+        self.view.btn_manajemenGudang.clicked.connect(
+            lambda: self.buka_halaman(self.view.manajemen_gud)
+        )
+
+        self.view.btn_laporan.clicked.connect(
+            lambda: self.buka_halaman(self.view.laporan)
+        )
+
+        self.view.btn_manajemenStok.clicked.connect(
+            self.buka_stok
+        )
+
+        self.view.btn_manajemenSup.clicked.connect(
+            self.buka_supplier
+        )
+
+    def buka_halaman(self, halaman):
+        self.view.stack.setCurrentWidget(halaman)
+
+    def buka_stok(self):
+        self.buka_halaman(self.view.manajemen_stok)
+        self.stok_controller.muat_data_stok()
+
+    def buka_supplier(self):
+        self.buka_halaman(self.view.manajemen_sup)
+        self.supplier_controller.load_data()
+
+    def tampilkan(self):
+        self.view.show()

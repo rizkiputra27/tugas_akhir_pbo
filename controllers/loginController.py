@@ -1,12 +1,12 @@
 from PyQt5.QtWidgets import QMessageBox
-from views.main_view import MainViews
+from controllers.main_controller import MainController
 
 class LoginController:
     def __init__(self, view, model):
         self.view = view
         self.model = model
 
-        self.dashboard = None
+        self.controller = None
 
         self.view.btn_login.clicked.connect(self.proses_login)
 
@@ -35,11 +35,11 @@ class LoginController:
                             "Login berhasil!"
                         )
 
-                        self.dashboard = MainViews(
+                        self.controller = MainController(
                             username=user['username'],
                             role = user['role']
                         )
-                        self.dashboard.show()
+                        self.controller.tampilkan()
                         self.view.close()
                         return
 

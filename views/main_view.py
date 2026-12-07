@@ -148,35 +148,6 @@ class MainViews(QMainWindow):
 
         self.btn_dashboard.setChecked(True)
 
-        def buka_stok():
-            self.stack.setCurrentWidget(self.manajemen_stok)
-            self.stok_controller.muat_data_stok()
-
-        def buka_supplier():
-            self.stack.setCurrentWidget(self.manajemen_sup)
-            self.supplier_controller.load_data()
-
-        self.btn_dashboard.clicked.connect(
-            lambda: self.stack.setCurrentWidget(self.dashboard)
-        )
-        self.btn_masterBarang.clicked.connect(
-            lambda: self.stack.setCurrentWidget(self.master_barang)
-        )
-        self.btn_stokIn.clicked.connect(
-            lambda: self.stack.setCurrentWidget(self.stok_in)
-        )
-        self.btn_stokOut.clicked.connect(
-            lambda: self.stack.setCurrentWidget(self.stok_out)
-        )
-        self.btn_manajemenStok.clicked.connect(buka_stok)
-        self.btn_manajemenSup.clicked.connect(buka_supplier)
-        self.btn_manajemenGudang.clicked.connect(
-            lambda: self.stack.setCurrentWidget(self.manajemen_gud)
-        )
-        self.btn_laporan.clicked.connect(
-            lambda: self.stack.setCurrentWidget(self.laporan)
-        )
-
         layout_sidebar.addStretch()
 
         jam = QLabel()
