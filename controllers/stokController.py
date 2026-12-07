@@ -43,7 +43,7 @@ class StokController:
         nama_barang = self.view.input_nama_barang.text().strip()
         satuan = self.view.input_satuan.text().strip()
         stok_teks = self.view.input_stok.text().strip()
-        id_kategori = self.view.combo_kategori.currentData()
+        # id_kategori = self.view.combo_kategori.currentData()
 
         stok_min_teks = (
             self.view.input_stok_minimum.text().strip()
@@ -59,13 +59,13 @@ class StokController:
             )
             return
 
-        if id_kategori is None:
-            QMessageBox.warning(
-                self.view,
-                "Peringatan",
-                "Pilih kategori barang terlebih dahulu!"
-            )
-            return
+        # if id_kategori is None:
+        #     QMessageBox.warning(
+        #         self.view,
+        #         "Peringatan",
+        #         "Pilih kategori barang terlebih dahulu!"
+        #     )
+        #     return
 
         try:
             stok = int(stok_teks)
@@ -81,7 +81,7 @@ class StokController:
 
             berhasil = self.model.tambah_barang(
                 nama_barang=nama_barang,
-                id_kategori=id_kategori,
+                # id_kategori=id_kategori,
                 stok=stok,
                 satuan=satuan,
                 stok_minimum=stok_minimum

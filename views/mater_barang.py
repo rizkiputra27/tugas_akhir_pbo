@@ -101,10 +101,10 @@ class MasterBarang(QWidget):
         form.setColumnStretch(1,1)
 
 
-        btn_simpan = QPushButton("Tambah")
-        btn_simpan.setMinimumSize(150,50)
+        self.btn_simpan = QPushButton("Tambah")
+        self.btn_simpan.setMinimumSize(150,50)
 
-        btn_simpan.setStyleSheet("""
+        self.btn_simpan.setStyleSheet("""
             QPushButton {
                 background-color: #006994;
                 color: white;
@@ -118,7 +118,7 @@ class MasterBarang(QWidget):
         """)
 
         tombol = QHBoxLayout()
-        tombol.addWidget(btn_simpan)
+        tombol.addWidget(self.btn_simpan)
 
         tombol.addStretch()
 

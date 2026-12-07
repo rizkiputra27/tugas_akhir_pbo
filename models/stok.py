@@ -12,14 +12,11 @@ class StokModel:
             query = """
                 SELECT 
                     b.id_barang, 
-                    b.id_kategori,
                     b.nama_barang, 
                     b.stok, 
                     b.satuan, 
-                    b.stok_minimum,
-                    k.nama_kategori
+                    b.stok_minimum
                 FROM barang b
-                LEFT JOIN kategori k ON b.id_kategori = k.id_kategori
             """
             cursor.execute(query)
 

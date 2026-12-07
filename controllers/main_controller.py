@@ -7,6 +7,9 @@ from controllers.supplierController import SupplierController
 from models.stok import StokModel
 from controllers.stokController import StokController
 
+from models.getBarang import getBarang
+from controllers.barangController import BarangController
+
 
 class MainController:
     def __init__(self, username, role):
@@ -24,6 +27,12 @@ class MainController:
         self.stok_controller = StokController(
             view=self.view.manajemen_stok,
             model=StokModel()
+        )
+
+        # Membuat controller barang
+        self.barang_controller = BarangController(
+            view = self.view.master_barang,
+            model = getBarang()
         )
 
         # Menghubungkan tombol navigasi
@@ -73,6 +82,10 @@ class MainController:
     def buka_supplier(self):
         self.buka_halaman(self.view.manajemen_sup)
         self.supplier_controller.load_data()
+
+    def tambah_barang(self):
+        self.buka_halaman(self.view.master_barang)
+        self.barang_controller.tambahBarang()
 
     def tampilkan(self):
         self.view.show()
