@@ -12,13 +12,6 @@ from views.manajemen_gud import ManajemenGudang
 from views.manajemen_sup import ManajemenSup
 from views.laporan import Laporan
 
-# Import Model & Controller Supplier
-from models.supplier import SupplierModel
-from controllers.supplierController import SupplierController
-
-# Import Model & Controller Stok
-from models.stok import StokModel
-from controllers.stokController import StokController
 
 
 class MainViews(QMainWindow):
@@ -82,19 +75,6 @@ class MainViews(QMainWindow):
         self.manajemen_gud = ManajemenGudang()
         self.laporan = Laporan()
 
-        # Hubungkan Model & Controller Supplier
-        self.supplier_model = SupplierModel()
-        self.supplier_controller = SupplierController(
-            view=self.manajemen_sup,
-            model=self.supplier_model
-        )
-
-        # Hubungkan Model & Controller Stok
-        self.stok_model = StokModel()
-        self.stok_controller = StokController(
-            view=self.manajemen_stok,
-            model=self.stok_model
-        )
 
         # --------- Masukkan halaman ke stack
         self.stack.addWidget(self.dashboard)
