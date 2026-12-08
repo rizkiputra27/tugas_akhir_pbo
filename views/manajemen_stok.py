@@ -1,121 +1,299 @@
+from PyQt5.QtCore import Qt, QRegExp
+from PyQt5.QtGui import QRegExpValidator
 from PyQt5.QtWidgets import (
-    QWidget,
-    QLabel,
-    QLineEdit,
-    QComboBox,
-    QPushButton,
-    QTableWidget,
-    QHeaderView,
+    QWidget, QLabel, QPushButton, QLineEdit, QComboBox,
+    QTableWidget, QTableWidgetItem, QVBoxLayout,
+    QHBoxLayout, QGridLayout, QFrame, QHeaderView,
+    QAbstractItemView
 )
-from PyQt5.QtGui import QFont, QIcon
 
 
 class StokView(QWidget):
     def __init__(self):
         super().__init__()
+        self.selected_id_stok = None
 
-        self.setWindowIcon(QIcon("assets/logo window.png"))
-        self.setWindowTitle("Manajemen Stok - StokPy")
-        self.resize(920, 560)
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(35, 25, 35, 25)
+        layout.setSpacing(18)
 
-        self.fontStyle_judul = QFont("Inter", 14)
-        self.fontStyle_judul.setBold(True)
+        judul = QLabel("Manajemen Stok")
+        judul.setStyleSheet("""
+            font-size: 30px;
+            font-weight: bold;
+            color: #252525;
+        """)
 
-        self.fontStyle_form_label = QFont("Inter", 8)
-        self.fontStyle_form_label.setBold(True)
+        layout.addWidget(judul)
 
-        # Judul Halaman
-        self.label_judul = QLabel("Manajemen Stok Barang", self)
-        self.label_judul.setFont(self.fontStyle_judul)
-        self.label_judul.move(25, 15)
-        self.label_judul.resize(350, 30)
+        card = QFrame()
+        card.setStyleSheet("""
+            QFrame {
+                background-color: white;
+                border: 1px solid #D0D0D0;
+                border-radius: 12px;
+            }
+        """)
 
-        # Form Input - Nama Barang
-        self.label_nama_barang = QLabel("Nama Barang", self)
-        self.label_nama_barang.setFont(self.fontStyle_form_label)
-        self.label_nama_barang.move(25, 60)
+        form = QGridLayout(card)
+        form.setContentsMargins(25, 20, 25, 20)
+        form.setHorizontalSpacing(20)
+        form.setVerticalSpacing(12)
 
-        self.input_nama_barang = QLineEdit(self)
-        self.input_nama_barang.setPlaceholderText("Contoh: Buku Tulis")
-        self.input_nama_barang.setFixedWidth(210)
-        self.input_nama_barang.move(25, 80)
+        self.kode_stok = QLineEdit()
+        self.kode_stok.setPlaceholderText("Masukkan kode stok (contoh: STK-001)")
 
-        # Form Input - Kategori
-        self.label_kategori = QLabel("Kategori", self)
-        self.label_kategori.setFont(self.fontStyle_form_label)
-        self.label_kategori.move(255, 60)
+        self.nama_stok = QLineEdit()
+        self.nama_stok.setPlaceholderText("Masukkan nama stok / barang")
 
-        self.combo_kategori = QComboBox(self)
-        self.combo_kategori.setFixedWidth(180)
-        self.combo_kategori.move(255, 80)
+        self.jumlah_stok = QLineEdit()
+        self.jumlah_stok.setPlaceholderText("Masukkan jumlah stok (angka)")
+        self.jumlah_stok.setValidator(QRegExpValidator(QRegExp(r"[0-9]{0,10}"), self))
 
-        # Form Input - Stok Minimum
-        self.label_stok_minimum = QLabel("Stok Minimum", self)
-        self.label_stok_minimum.setFont(self.fontStyle_form_label)
-        self.label_stok_minimum.move(455, 60)
+        self.satuan = QLineEdit()
+        self.satuan.setPlaceholderText("Satuan (contoh: pcs, box, kg)")
 
-        self.input_stok_minimum = QLineEdit(self)
-        self.input_stok_minimum.setPlaceholderText("Contoh: 5")
-        self.input_stok_minimum.setFixedWidth(140)
-        self.input_stok_minimum.move(455, 80)
+        self.harga_beli = QLineEdit()
+        self.harga_beli.setPlaceholderText("Masukkan harga beli (angka)")
+        self.harga_beli.setValidator(QRegExpValidator(QRegExp(r"[0-9.]{0,18}"), self))
 
-        # Form Input - Stok
-        self.label_stok = QLabel("Jumlah Stok", self)
-        self.label_stok.setFont(self.fontStyle_form_label)
-        self.label_stok.move(25, 115)
+        self.harga_jual = QLineEdit()
+        self.harga_jual.setPlaceholderText("Masukkan harga jual (angka)")
+        self.harga_jual.setValidator(QRegExpValidator(QRegExp(r"[0-9.]{0,18}"), self))
 
-        self.input_stok = QLineEdit(self)
-        self.input_stok.setPlaceholderText("Contoh: 50")
-        self.input_stok.setFixedWidth(120)
-        self.input_stok.move(25, 135)
+        self.combo_supplier = QComboBox()
+        self.combo_supplier.addItem("-- Tanpa Supplier --", None)
 
-        # Form Input - Satuan
-        self.label_satuan = QLabel("Satuan", self)
-        self.label_satuan.setFont(self.fontStyle_form_label)
-        self.label_satuan.move(165, 115)
+        # Alias agar kompatibel dengan StokController
+        self.input_kode_stok = self.kode_stok
+        self.input_nama_stok = self.nama_stok
+        self.input_jumlah_stok = self.jumlah_stok
+        self.input_satuan = self.satuan
+        self.input_harga_beli = self.harga_beli
+        self.input_harga_jual = self.harga_jual
 
-        self.input_satuan = QLineEdit(self)
-        self.input_satuan.setPlaceholderText("Contoh: pcs / box")
-        self.input_satuan.setFixedWidth(120)
-        self.input_satuan.move(165, 135)
+        input_list = [
+            self.kode_stok,
+            self.nama_stok,
+            self.jumlah_stok,
+            self.satuan,
+            self.harga_beli,
+            self.harga_jual,
+            self.combo_supplier,
+        ]
 
-        # Tombol Aksi CRUD
-        self.btn_tambah = QPushButton("Tambah Barang", self)
-        self.btn_tambah.move(310, 134)
-        self.btn_tambah.resize(120, 26)
-
-        self.btn_ubah_stok = QPushButton("Ubah Stok", self)
-        self.btn_ubah_stok.move(440, 134)
-        self.btn_ubah_stok.resize(110, 26)
-
-        self.btn_hapus = QPushButton("Hapus", self)
-        self.btn_hapus.move(560, 134)
-        self.btn_hapus.resize(100, 26)
-
-        self.btn_refresh = QPushButton("Refresh", self)
-        self.btn_refresh.move(670, 134)
-        self.btn_refresh.resize(100, 26)
-
-        # Tabel Data Stok
-        self.tabel_stok = QTableWidget(self)
-        self.tabel_stok.move(25, 180)
-        self.tabel_stok.resize(870, 350)
-        self.tabel_stok.setColumnCount(6)
-        self.tabel_stok.setHorizontalHeaderLabels([
-            "ID",
-            "Nama Barang",
-            "Stok",
+        nama_input = [
+            "Kode Stok",
+            "Nama Stok",
+            "Jumlah Stok",
             "Satuan",
-            "Kategori",
-            "Stok Minimum",
+            "Harga Beli",
+            "Harga Jual",
+            "Supplier",
+        ]
+
+        # Membuat form
+        for i in range(len(input_list)):
+            label = QLabel(nama_input[i])
+            label.setStyleSheet("""
+                font-size: 17px;
+                color: #444444;
+            """)
+
+            input_list[i].setMinimumHeight(42)
+            input_list[i].setStyleSheet("""
+                QLineEdit, QComboBox {
+                    background-color: #FAFAFA;
+                    border: 1px solid #BDBDBD;
+                    padding: 7px;
+                    font-size: 15px;
+                    border-radius: 3px;
+                }
+            """)
+
+            form.addWidget(label, i, 0)
+            form.addWidget(input_list[i], i, 1)
+
+        form.setColumnStretch(1, 1)
+
+        # Tombol
+        self.btn_simpan = QPushButton("Simpan")
+        self.btn_edit = QPushButton("Edit")
+        self.btn_hapus = QPushButton("Hapus")
+        self.btn_reset = QPushButton("Reset")
+
+        # Alias tombol agar controller yang memanggil btn_tambah tetap jalan
+        self.btn_tambah = self.btn_simpan
+
+        for btn in (self.btn_simpan, self.btn_edit, self.btn_hapus, self.btn_reset):
+            btn.setMinimumSize(175, 50)
+
+        self.btn_simpan.setStyleSheet("""
+            QPushButton {
+                background-color: #006994;
+                color: white;
+                border: none;
+                border-radius: 7px;
+                font-size: 17px;
+            }
+
+            QPushButton:hover {
+                background-color: #315B88;
+            }
+        """)
+
+        self.btn_edit.setStyleSheet("""
+            QPushButton {
+                background-color: #1F3F66;
+                color: white;
+                border: none;
+                border-radius: 7px;
+                font-size: 17px;
+            }
+
+            QPushButton:hover {
+                background-color: #315B88;
+            }
+        """)
+
+        self.btn_hapus.setStyleSheet("""
+            QPushButton {
+                background-color: white;
+                color: #A61C1C;
+                border: 1px solid #A61C1C;
+                border-radius: 7px;
+                font-size: 17px;
+            }
+
+            QPushButton:hover {
+                background-color: #FDECEC;
+            }
+        """)
+
+        self.btn_reset.setStyleSheet("""
+            QPushButton {
+                background-color: white;
+                color: #1F3F66;
+                border: 1px solid #1F3F66;
+                border-radius: 7px;
+                font-size: 17px;
+            }
+
+            QPushButton:hover {
+                background-color: #EAF1F8;
+            }
+        """)
+
+        tombol = QHBoxLayout()
+        tombol.addWidget(self.btn_simpan)
+        tombol.addWidget(self.btn_edit)
+        tombol.addWidget(self.btn_hapus)
+        tombol.addWidget(self.btn_reset)
+        tombol.addStretch()
+
+        form.addLayout(tombol, len(input_list), 0, 1, 2)
+
+        layout.addWidget(card)
+
+        keterangan_tabel = QLabel("Tabel daftar stok")
+        keterangan_tabel.setStyleSheet("""
+            color: #888888;
+            font-size: 20px;
+        """)
+
+        layout.addWidget(keterangan_tabel)
+
+        self.tabel = QTableWidget()
+        self.tabel.setColumnCount(8)
+
+        self.tabel.setHorizontalHeaderLabels([
+            "ID Stok",
+            "Kode Stok",
+            "Nama Stok",
+            "Jumlah",
+            "Satuan",
+            "Harga Beli",
+            "Harga Jual",
+            "Supplier",
         ])
-        self.tabel_stok.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
-        self.tabel_stok.setSelectionBehavior(QTableWidget.SelectRows)
-        self.tabel_stok.setEditTriggers(QTableWidget.NoEditTriggers)
 
-        self.muat_pilihan_awal()
+        self.tabel.horizontalHeader().setSectionResizeMode(
+            QHeaderView.Stretch
+        )
 
-    def muat_pilihan_awal(self):
-        self.combo_kategori.clear()
-        self.combo_kategori.addItem("-- Pilih Kategori --", None)
-        self.combo_kategori.addItem("Umum", 1)
+        self.tabel.setSelectionBehavior(QAbstractItemView.SelectRows)
+        self.tabel.setSelectionMode(QAbstractItemView.SingleSelection)
+        self.tabel.setEditTriggers(QAbstractItemView.NoEditTriggers)
+        self.tabel.setAlternatingRowColors(True)
+        self.tabel.setMinimumHeight(175)
+
+        self.tabel.setStyleSheet("""
+            QTableWidget {
+                background-color: white;
+                alternate-background-color: #EAF1F8;
+                gridline-color: #C7CDD4;
+                font-size: 14px;
+            }
+
+            QHeaderView::section {
+                background-color: #1F3F66;
+                color: white;
+                padding: 10px;
+                font-size: 15px;
+                font-weight: bold;
+                border: none;
+            }
+        """)
+
+        # Alias tabel agar kompatibel dengan StokController
+        self.table_stok = self.tabel
+
+        layout.addWidget(self.tabel)
+
+        self.btn_reset.clicked.connect(self.reset_form)
+        self.tabel.cellClicked.connect(self.isi_form_dari_tabel)
+
+    def isi_form_dari_tabel(self, row, _col):
+        """Menyimpan id_stok terpilih ke state dan mengisi form dari baris tabel."""
+        def _teks(c):
+            item = self.tabel.item(row, c)
+            return item.text() if item else ""
+
+        id_teks = _teks(0)
+        self.selected_id_stok = int(id_teks) if id_teks.isdigit() else None
+        self.kode_stok.setText(_teks(1))
+        self.nama_stok.setText(_teks(2))
+        self.jumlah_stok.setText(_teks(3))
+        self.satuan.setText(_teks(4))
+        self.harga_beli.setText(_teks(5))
+        self.harga_jual.setText(_teks(6))
+
+        item_sup = self.tabel.item(row, 7)
+        if item_sup is not None:
+            id_sup = item_sup.data(Qt.UserRole)
+            idx = self.combo_supplier.findData(id_sup)
+            self.combo_supplier.setCurrentIndex(idx if idx >= 0 else 0)
+
+    def reset_form(self):
+        self.selected_id_stok = None
+        self.kode_stok.clear()
+        self.nama_stok.clear()
+        self.jumlah_stok.clear()
+        self.satuan.clear()
+        self.harga_beli.clear()
+        self.harga_jual.clear()
+        if self.combo_supplier.count() > 0:
+            self.combo_supplier.setCurrentIndex(0)
+        self.tabel.clearSelection()
+
+    def muat_tabel(self, rows):
+        """Mengisi tabel dari list/tuple hasil query stok."""
+        self.tabel.setRowCount(0)
+        for row_idx, row_data in enumerate(rows):
+            self.tabel.insertRow(row_idx)
+            for col_idx, val in enumerate(row_data):
+                teks = "" if val is None else str(val)
+                item = QTableWidgetItem(teks)
+                if col_idx in (0, 3):
+                    item.setTextAlignment(Qt.AlignCenter)
+                self.tabel.setItem(row_idx, col_idx, item)

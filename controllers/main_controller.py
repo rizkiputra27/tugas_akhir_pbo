@@ -77,7 +77,7 @@ class MainController:
 
     def buka_stok(self):
         self.buka_halaman(self.view.manajemen_stok)
-        self.stok_controller.muat_data_stok()
+        self.stok_controller.load_data()
 
     def buka_supplier(self):
         self.buka_halaman(self.view.manajemen_sup)

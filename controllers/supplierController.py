@@ -26,15 +26,22 @@ class SupplierController:
             for row_idx, supplier in enumerate(suppliers):
                 self.view.table_supplier.insertRow(row_idx)
 
-                item_id = QTableWidgetItem(str(supplier["id_supplier"]))
-                item_nama = QTableWidgetItem(str(supplier["nama_supplier"]))
+                telp_val = supplier.get("no_telp")
+                alamat_val = supplier.get("alamat")
 
-                # Cegah edit langsung di sel tabel jika diinginkan
-                item_id.setFlags(item_id.flags() & ~Qt.ItemIsEditable)
-                item_nama.setFlags(item_nama.flags() & ~Qt.ItemIsEditable)
+                item_id = QTableWidgetItem(str(supplier.get("id_supplier", "")))
+                item_nama = QTableWidgetItem(str(supplier.get("nama_supplier", "")))
+                item_telp = QTableWidgetItem("" if telp_val is None else str(telp_val))
+                item_alamat = QTableWidgetItem("" if alamat_val is None else str(alamat_val))
+
+                # Cegah edit langsung di sel tabel
+                for item in (item_id, item_nama, item_telp, item_alamat):
+                    item.setFlags(item.flags() & ~Qt.ItemIsEditable)
 
                 self.view.table_supplier.setItem(row_idx, 0, item_id)
                 self.view.table_supplier.setItem(row_idx, 1, item_nama)
+                self.view.table_supplier.setItem(row_idx, 2, item_telp)
+                self.view.table_supplier.setItem(row_idx, 3, item_alamat)
 
         except Exception as e:
             QMessageBox.critical(
@@ -47,12 +54,19 @@ class SupplierController:
         try:
             item_id = self.view.table_supplier.item(row, 0)
             item_nama = self.view.table_supplier.item(row, 1)
+            item_telp = self.view.table_supplier.item(row, 2)
+            item_alamat = self.view.table_supplier.item(row, 3)
 
-            if item_id is not None:
-                self.selected_id = item_id.text().strip()
-
-            if item_nama is not None:
-                self.view.input_nama_supplier.setText(item_nama.text().strip())
+            self.selected_id = item_id.text().strip() if item_id is not None else None
+            self.view.input_nama_supplier.setText(
+                item_nama.text().strip() if item_nama is not None else ""
+            )
+            self.view.no_telp.setText(
+                item_telp.text().strip() if item_telp is not None else ""
+            )
+            self.view.alamat.setText(
+                item_alamat.text().strip() if item_alamat is not None else ""
+            )
 
         except Exception as e:
             QMessageBox.critical(
@@ -61,8 +75,14 @@ class SupplierController:
                 str(e)
             )
 
-    def tambah_supplier(self):
+    def _ambil_input_form(self):
         nama_supplier = self.view.input_nama_supplier.text().strip()
+        no_telp = self.view.no_telp.text().strip()
+        alamat = self.view.alamat.text().strip()
+        return nama_supplier, no_telp, alamat
+
+    def tambah_supplier(self):
+        nama_supplier, no_telp, alamat = self._ambil_input_form()
 
         if not nama_supplier:
             QMessageBox.warning(
@@ -73,7 +93,7 @@ class SupplierController:
             return
 
         try:
-            berhasil = self.model.tambah_supplier(nama_supplier)
+            berhasil = self.model.tambah_supplier(nama_supplier, no_telp, alamat)
 
             if berhasil:
                 QMessageBox.information(
@@ -90,6 +110,12 @@ class SupplierController:
                     "Data supplier gagal ditambahkan!"
                 )
 
+        except ValueError:
+            QMessageBox.warning(
+                self.view,
+                "Peringatan",
+                "Nomor telepon harus berupa angka!"
+            )
         except Exception as e:
             QMessageBox.critical(
                 self.view,
@@ -98,7 +124,7 @@ class SupplierController:
             )
 
     def edit_supplier(self):
-        nama_supplier = self.view.input_nama_supplier.text().strip()
+        nama_supplier, no_telp, alamat = self._ambil_input_form()
 
         if not self.selected_id:
             QMessageBox.warning(
@@ -117,7 +143,9 @@ class SupplierController:
             return
 
         try:
-            berhasil = self.model.edit_supplier(self.selected_id, nama_supplier)
+            berhasil = self.model.edit_supplier(
+                self.selected_id, nama_supplier, no_telp, alamat
+            )
 
             if berhasil:
                 QMessageBox.information(
@@ -134,6 +162,12 @@ class SupplierController:
                     "Data supplier gagal diperbarui!"
                 )
 
+        except ValueError:
+            QMessageBox.warning(
+                self.view,
+                "Peringatan",
+                "Nomor telepon harus berupa angka!"
+            )
         except Exception as e:
             QMessageBox.critical(
                 self.view,
@@ -189,4 +223,6 @@ class SupplierController:
     def reset_form(self):
         self.selected_id = None
         self.view.input_nama_supplier.clear()
+        self.view.no_telp.clear()
+        self.view.alamat.clear()
         self.view.table_supplier.clearSelection()

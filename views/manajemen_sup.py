@@ -1,5 +1,5 @@
-from PyQt5.QtCore import Qt
-from PyQt5.QtGui import QIntValidator
+from PyQt5.QtCore import Qt, QRegExp
+from PyQt5.QtGui import QRegExpValidator
 from PyQt5.QtWidgets import (
     QWidget, QLabel, QPushButton, QLineEdit,
     QTableWidget, QTableWidgetItem, QVBoxLayout,
@@ -45,7 +45,7 @@ class ManajemenSup(QWidget):
 
         self.no_telp = QLineEdit()
         self.no_telp.setPlaceholderText("Masukkan nomor telepon supplier (opsional)")
-        self.no_telp.setValidator(QIntValidator(0, 2147483647, self))
+        self.no_telp.setValidator(QRegExpValidator(QRegExp(r"[0-9]{0,20}"), self))
 
         self.alamat = QLineEdit()
         self.alamat.setPlaceholderText("Masukkan alamat supplier")
