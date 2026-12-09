@@ -34,6 +34,8 @@ class MainController:
             view = self.view.master_barang,
             model = getBarang()
         )
+        #Membuat controller gudang
+        
 
         # Menghubungkan tombol navigasi
         self.hubungkan_tombol()
