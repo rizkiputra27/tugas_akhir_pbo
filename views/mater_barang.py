@@ -55,9 +55,6 @@ class MasterBarang(QWidget):
             "set"
         ])
 
-        self.stok = QLineEdit()
-        self.stok.setPlaceholderText("Masukkan stok barang")
-
         self.stok_min = QLineEdit()
         self.stok_min.setPlaceholderText("Masukkan stok minimum")
 
@@ -65,7 +62,6 @@ class MasterBarang(QWidget):
             self.kategori,
             self.nama_barang,
             self.satuan,
-            self.stok,
             self.stok_min
         ]
 
@@ -73,7 +69,6 @@ class MasterBarang(QWidget):
             "Kategori",
             "Nama",
             "Satuan",
-            "Stok",
             "Stok Minimum"
         ]
 
@@ -138,14 +133,13 @@ class MasterBarang(QWidget):
         layout.addWidget(judul_tabel)
 
         self.tabel = QTableWidget()
-        self.tabel.setColumnCount(6)
+        self.tabel.setColumnCount(5)
 
         self.tabel.setHorizontalHeaderLabels([
             "ID",
             "Kategori",
             "Nama Barang",
             "Satuan",
-            "Stok",
             "Stok Minimum"
         ])
 
