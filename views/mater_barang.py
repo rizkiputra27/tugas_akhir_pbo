@@ -87,7 +87,6 @@ class MasterBarang(QWidget):
             self.kategori,
             self.nama_barang,
             self.satuan,
-            self.stok,
             self.stok_min
         ]
 
@@ -95,7 +94,6 @@ class MasterBarang(QWidget):
             "Kategori",
             "Nama",
             "Satuan",
-            "Stok",
             "Stok Minimum"
         ]
 
@@ -198,14 +196,13 @@ class MasterBarang(QWidget):
         layout.addWidget(judul_tabel)
 
         self.tabel = QTableWidget()
-        self.tabel.setColumnCount(6)
+        self.tabel.setColumnCount(5)
 
         self.tabel.setHorizontalHeaderLabels([
             "ID",
             "Kategori",
             "Nama Barang",
             "Satuan",
-            "Stok",
             "Stok Minimum"
         ])
 

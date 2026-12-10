@@ -23,7 +23,7 @@ class BarangController:
         kategori = self.view.kategori.currentText()
         nama = self.view.nama_barang.text().strip()
         satuan = self.view.satuan.currentText()
-        stok_string = self.view.stok.text().strip()
+        stok_string = str(0)
         stokMin_string = self.view.stok_min.text().strip()
 
         if not nama or not stok_string or not stokMin_string:
@@ -46,7 +46,7 @@ class BarangController:
             stok = int(stok_string)
             stokMin = int(stokMin_string)
 
-            if stok <= 0 or stokMin <= 0:
+            if stok < 0 or stokMin <= 0:
                 QMessageBox.warning(
                     self.view,
                     "Peringatan",
