@@ -6,7 +6,7 @@ from PyQt5.QtWidgets import (
     QHBoxLayout, QStackedWidget,
     QVBoxLayout, QLabel, QGridLayout,
     QLineEdit, QComboBox, QHeaderView,
-    QTableWidget
+    QTableWidget,QRadioButton
 )
 
 class ManajemenGudang(QWidget):
@@ -47,16 +47,12 @@ class ManajemenGudang(QWidget):
         self.alamat = QLineEdit()
         self.alamat.setPlaceholderText("Masukkan alamat gudang")
 
-        self.status = QComboBox()
-        self.status.addItems([
-            "aktif",
-            "nonaktif"
-        ])
+        self.rb_aktif = QRadioButton("aktif")
+        self.rb_nonaktif = QRadioButton("nonaktif")
 
         input_list = [
             self.nama_gd,
-            self.alamat,
-            self.status
+            self.alamat
         ]
 
         label_input = [
@@ -86,6 +82,8 @@ class ManajemenGudang(QWidget):
             form.addWidget(label,i,0)
             form.addWidget(input_list[i],i,1)
 
+        form.addWidget(self.rb_aktif)
+        form.addWidget(self.rb_nonaktif)
         form.setColumnStretch(1,1)
 
         self.btn_simpan = QPushButton("Tambah")
