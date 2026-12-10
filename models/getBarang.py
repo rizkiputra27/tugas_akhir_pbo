@@ -69,7 +69,8 @@ class getBarang:
             if db is not None and db.is_connected():
                 db.close()
     
-    def updateBarang(self, id_barang, nama, satuan, stok, stok_minimum):
+    
+    def updateBarang(self, id_barang, nama, satuan, stok_minimum):
 
         db = koneksi()
         cursor = None
@@ -81,7 +82,6 @@ class getBarang:
                 UPDATE barang
                 SET nama_barang = %s,
                     satuan = %s,
-                    stok = %s,
                     stok_minimum = %s
                 WHERE id_barang = %s
             """
@@ -89,7 +89,6 @@ class getBarang:
             data = (
                 nama,
                 satuan,
-                stok,
                 stok_minimum,
                 id_barang
             )

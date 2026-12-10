@@ -198,6 +198,8 @@ class MasterBarang(QWidget):
         self.tabel = QTableWidget()
         self.tabel.setColumnCount(5)
 
+        self.tabel.setColumnCount(5)
+
         self.tabel.setHorizontalHeaderLabels([
             "ID",
             "Kategori",
@@ -272,19 +274,15 @@ class MasterBarang(QWidget):
 
         self.nama_barang.setText(_teks(2))
         self.satuan.setCurrentText(_teks(3))
-        self.stok.setText(_teks(4))
-        self.stok_min.setText(_teks(5))
+        self.stok_min.setText(_teks(4))
 
     # Mengisi Tabel dari Database
     
     def muat_tabel(self, rows):
 
-        print("Data diterima View:", rows)
-
         self.tabel.setRowCount(0)
 
         if not rows:
-            print("Tidak ada data barang.")
             return
 
         for row_idx, row_data in enumerate(rows):
@@ -296,7 +294,6 @@ class MasterBarang(QWidget):
                 row_data.get("id_kategori"),
                 row_data.get("nama_barang"),
                 row_data.get("satuan"),
-                row_data.get("stok"),
                 row_data.get("stok_minimum")
             ]
 
@@ -310,5 +307,3 @@ class MasterBarang(QWidget):
                     item.setTextAlignment(Qt.AlignCenter)
 
                 self.tabel.setItem(row_idx, col_idx, item)
-
-        print("Jumlah baris tabel:", self.tabel.rowCount())

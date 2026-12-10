@@ -26,11 +26,11 @@ class BarangController:
         stok_string = str(0)
         stokMin_string = self.view.stok_min.text().strip()
 
-        if not nama or not stok_string or not stokMin_string:
+        if not nama or not stokMin_string:
             QMessageBox.warning(
                 self.view,
                 "Peringatan",
-                "Nama barang, stok dan stok minimum harus diisi"
+                "Nama barang dan stok minimum harus diisi"
             )
             return
 
@@ -50,7 +50,7 @@ class BarangController:
                 QMessageBox.warning(
                     self.view,
                     "Peringatan",
-                    "Stok dan stok minimum harus lebih dari 0"
+                    "Stok tidak boleh negatif dan stok minimum harus lebih dari 0"
                 )
                 return
 
@@ -83,7 +83,7 @@ class BarangController:
             QMessageBox.warning(
                 self.view,
                 "Peringatan",
-                "Stok dan stok minimum harus berupa angka"
+                "Stok minimum harus berupa angka"
             )
 
         except Exception as e:
@@ -102,6 +102,9 @@ class BarangController:
             data = self.model.ambil_barang()
 
             print("Data diterima Controller:", data)
+
+            if isinstance(data, str):
+                raise Exception(data)
 
             self.view.muat_tabel(data)
 
@@ -134,10 +137,9 @@ class BarangController:
 
         nama = self.view.nama_barang.text().strip()
         satuan = self.view.satuan.currentText()
-        stok_string = self.view.stok.text().strip()
         stok_min_string = self.view.stok_min.text().strip()
 
-        if not nama or not stok_string or not stok_min_string:
+        if not nama or not stok_min_string:
             QMessageBox.warning(
                 self.view,
                 "Peringatan",
@@ -146,14 +148,13 @@ class BarangController:
             return
 
         try:
-            stok = int(stok_string)
             stok_min = int(stok_min_string)
 
-            if stok <= 0 or stok_min <= 0:
+            if stok_min <= 0:
                 QMessageBox.warning(
                     self.view,
                     "Peringatan",
-                    "Stok dan stok minimum harus lebih dari 0"
+                    "Stok minimum harus lebih dari 0"
                 )
                 return
 
@@ -172,7 +173,6 @@ class BarangController:
                 id_barang,
                 nama,
                 satuan,
-                stok,
                 stok_min
             )
 
@@ -197,7 +197,7 @@ class BarangController:
             QMessageBox.warning(
                 self.view,
                 "Peringatan",
-                "Stok dan stok minimum harus berupa angka"
+                "Stok minimum harus berupa angka"
             )
 
         except Exception as e:
@@ -266,7 +266,6 @@ class BarangController:
     def kosongkan_form(self):
 
         self.view.nama_barang.clear()
-        self.view.stok.clear()
         self.view.stok_min.clear()
 
         self.view.selected_id_barang = None
