@@ -1,28 +1,24 @@
-import sys
-from PyQt5.QtWidgets import (QStackedWidget, QWidget, QFrame, QLabel, QPushButton,
-QVBoxLayout, QHBoxLayout)
-from PyQt5.QtCore import Qt
-from PyQt5.QtGui import QIcon
-
-
-
+from PyQt5.QtWidgets import (
+    QWidget, QLabel, QFrame, QVBoxLayout,
+    QGridLayout, QTableWidget, QHeaderView
+)
 
 
 class DashboardView(QWidget):
     def __init__(self):
         super().__init__()
+
         layout = QVBoxLayout(self)
+        layout.setContentsMargins(10, 10, 10, 10)
+        layout.setSpacing(20)
 
-
-        self.label1 = QLabel("DASHBOARD GUDANG",self)
-        self.label1.setStyleSheet("""
-            QLabel {
-                font-family: "Segoe UI",Arial, sans-serif;
-                font-size: 25px;
-                font-weight: bold;
-                color: black;
-                font-style: normal;
-            }
+        judul = QLabel("DASHBOARD GUDANG")
+        judul.setStyleSheet("""
+            font-size: 28px;
+            font-weight: bold;
+            color: #252525;
         """)
-        self.label1.setFixedWidth(300)
-        self.label1.move(10,10)
+
+        layout.addWidget(judul)
+
+ 

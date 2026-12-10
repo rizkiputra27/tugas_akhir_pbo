@@ -151,7 +151,7 @@ class MainViews(QMainWindow):
         akun.setStyleSheet("""
             QLabel {
                 color: #EDEDDE;
-                font-size:25px;
+                font-size:20px;
                 font-weight: bold;
             }
         """)
