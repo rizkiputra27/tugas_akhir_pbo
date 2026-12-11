@@ -39,8 +39,8 @@ class StokOut(QWidget):
         self.tanggal = QLineEdit()
         self.tanggal.setPlaceholderText("Masukkan tanggal Barang Keluar")
 
-        self.barang = QLineEdit()
-        self.barang.setPlaceholderText("barang yang keluar")
+        self.barang = QComboBox()
+        self.barang.addItem("pilih barang")
 
         self.gudang = QComboBox()
         self.gudang.addItem("Pilih gudang")
