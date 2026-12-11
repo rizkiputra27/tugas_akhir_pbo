@@ -39,8 +39,8 @@ class StokIn(QWidget):
         self.tanggal = QLineEdit()
         self.tanggal.setPlaceholderText("Masukkan tanggal Barang Masuk")
 
-        self.barang = QLineEdit()
-        self.barang.setPlaceholderText("barang Yang masuk")
+        self.barang = QComboBox()
+        self.barang.addItem("Pilih barang")
 
         self.supplier = QComboBox()
         self.supplier.addItem("Pilih supplier")
@@ -191,9 +191,8 @@ class StokIn(QWidget):
 
     def reset_form(self):
         self.tanggal.clear()
-        self.barang.setCurrentIndex(0)
+        self.barang.clear()
         self.supplier.setCurrentIndex(0)
         self.gudang.setCurrentIndex(0)
-        self.rak.setCurrentIndex(0)
         self.jumlah.clear()
         self.keterangan.clear()
