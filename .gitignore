@@ -1,6 +1,6 @@
 # Mengabaikan file spesifik (di folder mana pun dalam proyek)
 tempCodeRunnerFile.py
-test_code.py
+test.py
 
 # Mengabaikan semua file dengan akhiran .tempCodeRunnerFile.py (opsional, untuk jaga-jaga)
 *tempCodeRunnerFile.py
