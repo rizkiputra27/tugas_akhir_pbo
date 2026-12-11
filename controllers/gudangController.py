@@ -10,6 +10,8 @@ class GudangController:
         self.view.btn_simpan.clicked.connect(
             self.tambah_gudang
         )
+        self.view.btn_edit.clicked.connect(self.edit_gudang)
+        self.view.btn_hapus.clicked.connect(self.hapus_gudang)
 
         # Memuat data ketika controller dibuat
         self.load_data()
@@ -98,6 +100,129 @@ class GudangController:
                 "Kesalahan",
                 f"Gagal memuat data gudang: {e}"
             )
+
+    def edit_gudang(self):
+    
+            id_gudang = self.view.selected_id_gudang
+    
+            if id_gudang is None:
+                QMessageBox.warning(
+                    self.view,
+                    "Peringatan",
+                    "Pilih barang dari tabel terlebih dahulu"
+                )
+                return
+    
+            nama = self.view.nama_gd.text().strip()
+            alamat = self.view.alamat.text().strip()
+            if self.view.rb_aktif.isChecked():
+                status = "Aktif"
+            elif self.view.rb_nonaktif.isChecked():
+                status = "Nonaktif"
+            else:
+                status = "" 
+    
+            if not nama or not alamat:
+                QMessageBox.warning(
+                    self.view,
+                    "Peringatan",
+                    "Lengkapi semua input terlebih dahulu"
+                )
+                return
+    
+            try:
+    
+                konfirmasi = QMessageBox.question(
+                    self.view,
+                    "Konfirmasi",
+                    "Apakah kamu yakin ingin mengubah data gudang ini?",
+                    QMessageBox.Yes | QMessageBox.No,
+                    QMessageBox.No
+                )
+    
+                if konfirmasi != QMessageBox.Yes:
+                    return
+    
+                berhasil = self.model.updateGudang(
+                    id_gudang,
+                    nama,
+                    alamat,
+                    status
+                )
+    
+                if berhasil:
+                    QMessageBox.information(
+                        self.view,
+                        "Berhasil",
+                        "Data gudang berhasil diperbarui"
+                    )
+    
+                    self.kosongkan_form()
+                    self.load_data()
+    
+                else:
+                    QMessageBox.warning(
+                        self.view,
+                        "Gagal",
+                        "Data gudang gagal diperbarui"
+                    )
+    
+            except Exception as e:
+                QMessageBox.critical(
+                    self.view,
+                    "Kesalahan",
+                    str(e)
+                )
+
+    def hapus_gudang(self):
+    
+            id_gudang = self.view.selected_id_gudang
+    
+            if id_gudang is None:
+                QMessageBox.warning(
+                    self.view,
+                    "Peringatan",
+                    "Pilih barang yang ingin dihapus"
+                )
+                return
+    
+            konfirmasi = QMessageBox.question(
+                self.view,
+                "Konfirmasi Hapus",
+                "Apakah kamu yakin ingin menghapus gudang ini?",
+                QMessageBox.Yes | QMessageBox.No,
+                QMessageBox.No
+            )
+    
+            if konfirmasi != QMessageBox.Yes:
+                return
+    
+            try:
+                berhasil = self.model.hapusGudang(id_gudang)
+    
+                if berhasil:
+                    QMessageBox.information(
+                        self.view,
+                        "Berhasil",
+                        "Gudang berhasil dihapus"
+                    )
+    
+                    self.kosongkan_form()
+                    self.load_data()
+    
+                else:
+                    QMessageBox.warning(
+                        self.view,
+                        "Gagal",
+                        "Gudang gagal dihapus"
+                    )
+    
+            except Exception as e:
+                QMessageBox.critical(
+                    self.view,
+                    "Kesalahan",
+                    str(e)
+                )
 
     def kosongkan_form(self):
         self.view.nama_gd.clear()

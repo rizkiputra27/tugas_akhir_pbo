@@ -48,3 +48,77 @@ class getGudang:
 
             if db is not None and db.is_connected():
                 db.close()
+
+    def updateGudang(self,id_gd, nama, alamat, status):
+            db = koneksi()
+            cursor = None
+    
+            try:
+                cursor = db.cursor()
+    
+                query = """
+                    UPDATE gudang
+                    SET nama = %s,
+                        alamat = %s,
+                        status = %s
+                    WHERE id_gd = %s
+                """
+    
+                data = (
+                    nama,
+                    alamat,
+                    status,
+                    id_gd
+                )
+    
+                cursor.execute(query, data)
+                db.commit()
+    
+                return cursor.rowcount > 0
+    
+            except Exception as e:
+                if db is not None and db.is_connected():
+                    db.rollback()
+    
+                print("Error update Gudang:", e)
+                return False
+    
+            finally:
+                if cursor is not None:
+                    cursor.close()
+    
+                if db is not None and db.is_connected():
+                    db.close()
+
+    def hapusGudang(self, id_gd):
+    
+            db = koneksi()
+            cursor = None
+    
+            try:
+                cursor = db.cursor()
+    
+                query = """
+                    DELETE FROM gudang
+                    WHERE id_gd = %s
+                """
+    
+                cursor.execute(query, (id_gd,))
+                db.commit()
+    
+                return cursor.rowcount > 0
+    
+            except Exception as e:
+                if db is not None and db.is_connected():
+                    db.rollback()
+    
+                print("Error hapus Gudang:", e)
+                return False
+    
+            finally:
+                if cursor is not None:
+                    cursor.close()
+    
+                if db is not None and db.is_connected():
+                    db.close()
+    
