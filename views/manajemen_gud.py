@@ -165,7 +165,7 @@ class ManajemenGudang(QWidget):
             self.tabel.insertRow(row_idx)
             nilai_kolom = [
                 row_data.get("id_gd", ""),
-                row_data.get("nama_gd", ""),
+                row_data.get("nama", ""),
                 row_data.get("alamat", ""),
                 row_data.get("status", "")
             ]
