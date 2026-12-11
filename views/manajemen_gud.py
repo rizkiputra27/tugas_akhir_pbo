@@ -3,10 +3,9 @@ import sys
 from PyQt5.QtWidgets import (
     QApplication, QWidget, QFrame,
     QPushButton, QVBoxLayout,
-    QHBoxLayout, QStackedWidget,
-    QVBoxLayout, QLabel, QGridLayout,
-    QLineEdit, QComboBox, QHeaderView,
-    QTableWidget,QRadioButton
+    QHBoxLayout, QLabel, QGridLayout,
+    QLineEdit, QHeaderView,
+    QTableWidget, QTableWidgetItem, QRadioButton
 )
 
 class ManajemenGudang(QWidget):
@@ -14,7 +13,7 @@ class ManajemenGudang(QWidget):
         super().__init__()
 
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(35,25,35,25)
+        layout.setContentsMargins(35, 25, 35, 25)
         layout.setSpacing(18)
 
         judul = QLabel("Manajemen Gudang")
@@ -35,20 +34,20 @@ class ManajemenGudang(QWidget):
         """)
 
         form = QGridLayout(frameInput)
-        form.setContentsMargins(25,20,25,20)
+        form.setContentsMargins(25, 20, 25, 20)
         form.setHorizontalSpacing(20)
         form.setVerticalSpacing(12)
 
         self.nama_gd = QLineEdit()
         self.nama_gd.textChanged.connect(lambda text: self.nama_gd.setText(text.upper()))
-
         self.nama_gd.setPlaceholderText("Masukkan nama Gudang mis: A,B,C dst")
 
         self.alamat = QLineEdit()
         self.alamat.setPlaceholderText("Masukkan alamat gudang")
 
-        self.rb_aktif = QRadioButton("aktif")
-        self.rb_nonaktif = QRadioButton("nonaktif")
+        self.rb_aktif = QRadioButton("Aktif")
+        self.rb_nonaktif = QRadioButton("Nonaktif")
+        self.rb_aktif.setChecked(True)
 
         input_list = [
             self.nama_gd,
@@ -57,8 +56,7 @@ class ManajemenGudang(QWidget):
 
         label_input = [
             "Nama",
-            "Alamat",
-            "Status"
+            "Alamat"
         ]
 
         for i in range(len(input_list)):
@@ -66,11 +64,12 @@ class ManajemenGudang(QWidget):
             label.setStyleSheet("""
                 font-size: 17px;
                 color: #444444;
+                border: none;
             """)
 
             input_list[i].setMinimumHeight(42)
             input_list[i].setStyleSheet("""
-                QLineEdit, QComboBox {
+                QLineEdit {
                     background-color: #FAFAFA;
                     border: 1px solid #BDBDBD;
                     padding: 7px;
@@ -79,16 +78,27 @@ class ManajemenGudang(QWidget):
                 }
             """)
 
-            form.addWidget(label,i,0)
-            form.addWidget(input_list[i],i,1)
+            form.addWidget(label, i, 0)
+            form.addWidget(input_list[i], i, 1)
 
-        form.addWidget(self.rb_aktif)
-        form.addWidget(self.rb_nonaktif)
-        form.setColumnStretch(1,1)
+        label_status = QLabel("Status")
+        label_status.setStyleSheet("""
+            font-size: 17px;
+            color: #444444;
+            border: none;
+        """)
+
+        layout_rb = QHBoxLayout()
+        layout_rb.addWidget(self.rb_aktif)
+        layout_rb.addWidget(self.rb_nonaktif)
+        layout_rb.addStretch()
+
+        form.addWidget(label_status, 2, 0)
+        form.addLayout(layout_rb, 2, 1)
+        form.setColumnStretch(1, 1)
 
         self.btn_simpan = QPushButton("Tambah")
-        self.btn_simpan.setMinimumSize(150,50)
-
+        self.btn_simpan.setMinimumSize(150, 50)
         self.btn_simpan.setStyleSheet("""
             QPushButton {
                 background-color: #006994;
@@ -104,41 +114,30 @@ class ManajemenGudang(QWidget):
 
         tombol = QHBoxLayout()
         tombol.addWidget(self.btn_simpan)
-
         tombol.addStretch()
 
-        form.addLayout(tombol, 7, 0, 1, 2)
-
+        form.addLayout(tombol, 3, 0, 1, 2)
         layout.addWidget(frameInput)
 
-                # Tabel
-
+        # Tabel
         judul_tabel = QLabel("Daftar Gudang")
-
         judul_tabel.setStyleSheet("""
             color: #888888;
             font-size: 20px;
         """)
-
         layout.addWidget(judul_tabel)
 
         self.tabel = QTableWidget()
         self.tabel.setColumnCount(4)
-
         self.tabel.setHorizontalHeaderLabels([
             "ID",
             "Nama",
             "Alamat",
             "Status"
         ])
-
-        self.tabel.horizontalHeader().setSectionResizeMode(
-            QHeaderView.Stretch
-        )
-
+        self.tabel.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
         self.tabel.setAlternatingRowColors(True)
         self.tabel.setMinimumHeight(175)
-
         self.tabel.setStyleSheet("""
             QTableWidget {
                 background-color: white;
@@ -146,7 +145,6 @@ class ManajemenGudang(QWidget):
                 gridline-color: #C7CDD4;
                 font-size: 14px;
             }
-
             QHeaderView::section {
                 background-color: #1F3F66;
                 color: white;
@@ -156,5 +154,20 @@ class ManajemenGudang(QWidget):
                 border: none;
             }
         """)
-
         layout.addWidget(self.tabel)
+
+    def muat_tabel(self, data):
+        self.tabel.setRowCount(0)
+        if not isinstance(data, list):
+            return
+
+        for row_idx, row_data in enumerate(data):
+            self.tabel.insertRow(row_idx)
+            nilai_kolom = [
+                row_data.get("id_gd", ""),
+                row_data.get("nama_gd", ""),
+                row_data.get("alamat", ""),
+                row_data.get("status", "")
+            ]
+            for col_idx, nilai in enumerate(nilai_kolom):
+                self.tabel.setItem(row_idx, col_idx, QTableWidgetItem(str(nilai)))

@@ -19,7 +19,13 @@ class GudangController:
         # Mengambil data dari View
         nama = self.view.nama_gd.text().strip()
         alamat = self.view.alamat.text().strip()
-        status = self.view.status.currentText()
+        if self.view.rb_aktif.isChecked():
+            status = "Aktif"
+        elif self.view.rb_nonaktif.isChecked():
+            status = "Nonaktif"
+        else:
+            status = ""  # Atau tampilkan peringatan jika belum ada yang dipilih
+
 
         # Validasi nama gudang
         if not nama:
@@ -38,6 +44,16 @@ class GudangController:
                 "Masukkan alamat gudang terlebih dahulu"
             )
             return
+
+        # Validasi status
+        if not status:
+            QMessageBox.warning(
+                self.view,
+                "Peringatan",
+                "Pilih status gudang terlebih dahulu"
+            )
+            return
+
 
         try:
             # Memanggil Model
@@ -73,7 +89,7 @@ class GudangController:
 
     def load_data(self):
         try:
-            data = self.model.getGudang()
+            data = self.model.ambil_gudang()
             self.view.muat_tabel(data)
 
         except Exception as e:
@@ -86,4 +102,4 @@ class GudangController:
     def kosongkan_form(self):
         self.view.nama_gd.clear()
         self.view.alamat.clear()
-        self.view.status.setCurrentIndex(0)
+        self.view.rb_aktif.setChecked(True)

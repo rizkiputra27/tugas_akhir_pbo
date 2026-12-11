@@ -10,6 +10,9 @@ from controllers.stokController import StokController
 from models.getBarang import getBarang
 from controllers.barangController import BarangController
 
+from models.getGudang import getGudang
+from controllers.gudangController import GudangController
+
 
 class MainController:
     def __init__(self, username, role):
@@ -35,6 +38,10 @@ class MainController:
             model = getBarang()
         )
         #Membuat controller gudang
+        self.gudang_controller = GudangController(
+            view = self.view.manajemen_gud,
+            model = getGudang()
+        )
         
 
         # Menghubungkan tombol navigasi
@@ -59,7 +66,7 @@ class MainController:
         )
 
         self.view.btn_manajemenGudang.clicked.connect(
-            lambda: self.buka_halaman(self.view.manajemen_gud)
+            self.buka_gudang
         )
 
         self.view.btn_laporan.clicked.connect(
@@ -88,6 +95,10 @@ class MainController:
     def tambah_barang(self):
         self.buka_halaman(self.view.master_barang)
         self.barang_controller.tambahBarang()
+
+    def buka_gudang(self):
+        self.buka_halaman(self.view.manajemen_gud)
+        self.gudang_controller.load_data()
 
     def tampilkan(self):
         self.view.show()
