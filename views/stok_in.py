@@ -1,8 +1,12 @@
 from PyQt5.QtWidgets import (
     QWidget, QLabel, QPushButton, QLineEdit,
     QComboBox, QTableWidget, QVBoxLayout,
-    QHBoxLayout, QGridLayout, QFrame, QHeaderView
+    QHBoxLayout, QGridLayout, QFrame, QHeaderView,
+    QCompleter
 )
+from PyQt5.QtCore import Qt
+from datetime import datetime
+
 
 
 class StokIn(QWidget):
@@ -37,16 +41,42 @@ class StokIn(QWidget):
         form.setVerticalSpacing(12)
 
         self.tanggal = QLineEdit()
-        self.tanggal.setPlaceholderText("Masukkan tanggal Barang Masuk")
+        self.tanggal.setText(datetime.now().strftime("%Y-%m-%d"))
+        self.tanggal.setReadOnly(True)
 
         self.barang = QComboBox()
-        self.barang.addItem("Pilih barang")
+        self.barang.setEditable(True)  # Mengizinkan ketik manual
+        self.barang.setInsertPolicy(QComboBox.NoInsert)
+        self.barang.lineEdit().setPlaceholderText("Pilih atau ketik nama barang")
+
+        # Mengaktifkan saran otomatis (Auto-Complete) saat mengetik
+        completer_barang = QCompleter(self.barang.model(), self.barang)
+        completer_barang.setCaseSensitivity(Qt.CaseInsensitive)  # Tidak peduli huruf besar/kecil
+        completer_barang.setFilterMode(Qt.MatchContains)         # Mencari kecocokan di tengah/awal kata
+        completer_barang.setCompletionMode(QCompleter.PopupCompletion) # Munculkan popup daftar pilihan
+        self.barang.setCompleter(completer_barang)
 
         self.supplier = QComboBox()
-        self.supplier.addItem("Pilih supplier")
+        self.supplier.setEditable(True)  # Mengizinkan ketik manual
+        self.supplier.setInsertPolicy(QComboBox.NoInsert)
+        self.supplier.lineEdit().setPlaceholderText("Pilih atau ketik nama supplier")
+
+        completer_supplier = QCompleter(self.supplier.model(), self.supplier)
+        completer_supplier.setCaseSensitivity(Qt.CaseInsensitive)  # Tidak peduli huruf besar/kecil
+        completer_supplier.setFilterMode(Qt.MatchContains)         # Mencari kecocokan di tengah/awal kata
+        completer_supplier.setCompletionMode(QCompleter.PopupCompletion) # Munculkan popup daftar pilihan
+        self.supplier.setCompleter(completer_supplier)
 
         self.gudang = QComboBox()
-        self.gudang.addItem("Pilih gudang")
+        self.gudang.setEditable(True)  # Mengizinkan ketik manual
+        self.gudang.setInsertPolicy(QComboBox.NoInsert)
+        self.gudang.lineEdit().setPlaceholderText("Pilih atau ketik nama gudang")
+
+        completer_gudang = QCompleter(self.gudang.model(), self.gudang)
+        completer_gudang.setCaseSensitivity(Qt.CaseInsensitive)  # Tidak peduli huruf besar/kecil
+        completer_gudang.setFilterMode(Qt.MatchContains)         # Mencari kecocokan di tengah/awal kata
+        completer_gudang.setCompletionMode(QCompleter.PopupCompletion) # Munculkan popup daftar pilihan
+        self.gudang.setCompleter(completer_gudang)
 
         self.jumlah = QLineEdit()
         self.jumlah.setPlaceholderText("Masukkan jumlah barang yang masuk")
@@ -99,13 +129,13 @@ class StokIn(QWidget):
         form.setColumnStretch(1, 1)
 
         # Tombol
-        btn_simpan = QPushButton("Simpan")
-        btn_reset = QPushButton("Reset")
+        self.btn_simpan = QPushButton("Simpan")
+        self.btn_reset = QPushButton("Reset")
 
-        btn_simpan.setMinimumSize(175, 50)
-        btn_reset.setMinimumSize(175, 50)
+        self.btn_simpan.setMinimumSize(175, 50)
+        self.btn_reset.setMinimumSize(175, 50)
 
-        btn_simpan.setStyleSheet("""
+        self.btn_simpan.setStyleSheet("""
             QPushButton {
                 background-color: #006994;
                 color: white;
@@ -119,7 +149,7 @@ class StokIn(QWidget):
             }
         """)
 
-        btn_reset.setStyleSheet("""
+        self.btn_reset.setStyleSheet("""
             QPushButton {
                 background-color: white;
                 color: #1F3F66;
@@ -134,8 +164,8 @@ class StokIn(QWidget):
         """)
 
         tombol = QHBoxLayout()
-        tombol.addWidget(btn_simpan)
-        tombol.addWidget(btn_reset)
+        tombol.addWidget(self.btn_simpan)
+        tombol.addWidget(self.btn_reset)
         tombol.addStretch()
 
         form.addLayout(tombol, 7, 0, 1, 2)
@@ -187,7 +217,7 @@ class StokIn(QWidget):
 
         layout.addWidget(self.tabel)
 
-        btn_reset.clicked.connect(self.reset_form)
+        self.btn_reset.clicked.connect(self.reset_form)
 
     def reset_form(self):
         self.tanggal.clear()

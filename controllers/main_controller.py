@@ -13,6 +13,9 @@ from controllers.barangController import BarangController
 from models.getGudang import getGudang
 from controllers.gudangController import GudangController
 
+from models.getStokIn import getIn
+from controllers.stokInController import StokInController
+
 
 class MainController:
     def __init__(self, username, role):
@@ -41,6 +44,11 @@ class MainController:
         self.gudang_controller = GudangController(
             view = self.view.manajemen_gud,
             model = getGudang()
+        )
+
+        self.stokIn_controller = StokInController(
+            view = self.view.stok_in,
+            model = getIn()
         )
         
 
