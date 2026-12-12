@@ -37,7 +37,8 @@ class LoginController:
 
                         self.controller = MainController(
                             username=user['username'],
-                            role = user['role']
+                            role = user['role'],
+                            id_user = user['id_user']
                         )
                         self.controller.tampilkan()
                         self.view.close()

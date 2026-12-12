@@ -15,7 +15,7 @@ from views.laporan import Laporan
 
 
 class MainViews(QMainWindow):
-    def __init__(self, username, role):
+    def __init__(self, username, role, id_user):
         super().__init__()
         self.setWindowTitle("Aplikasi Inventaris barang dan Gudang")
         self.showMaximized()

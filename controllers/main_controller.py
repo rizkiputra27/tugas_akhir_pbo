@@ -18,10 +18,10 @@ from controllers.stokInController import StokInController
 
 
 class MainController:
-    def __init__(self, username, role):
+    def __init__(self, username, role, id_user):
 
         # Membuat View
-        self.view = MainViews(username, role)
+        self.view = MainViews(username, role, id_user)
 
         # Membuat Controller Supplier
         self.supplier_controller = SupplierController(
@@ -48,7 +48,7 @@ class MainController:
 
         self.stokIn_controller = StokInController(
             view = self.view.stok_in,
-            model = getIn()
+            model = getIn(id_user)
         )
         
 
@@ -66,7 +66,7 @@ class MainController:
         )
 
         self.view.btn_stokIn.clicked.connect(
-            lambda: self.buka_halaman(self.view.stok_in)
+            lambda: self.buka_stok_in()
         )
 
         self.view.btn_stokOut.clicked.connect(
@@ -99,6 +99,12 @@ class MainController:
     def buka_supplier(self):
         self.buka_halaman(self.view.manajemen_sup)
         self.supplier_controller.load_data()
+
+    def buka_stok_in(self):
+        self.buka_halaman(self.view.stok_in)
+
+        # Perbarui dropdown
+        self.stokIn_controller.muat_data_dropdown()
 
     def tambah_barang(self):
         self.buka_halaman(self.view.master_barang)

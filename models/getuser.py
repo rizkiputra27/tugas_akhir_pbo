@@ -8,7 +8,7 @@ class LoginModel:
         try:
             cursor = db.cursor(dictionary=True)
 
-            query = "SELECT username, password, role FROM users"
+            query = "SELECT id_user,username, password, role FROM users"
             cursor.execute(query)
 
             hasil = cursor.fetchall()
