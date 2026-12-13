@@ -1,5 +1,5 @@
 from PyQt5.QtWidgets import QMainWindow, QWidget, QStackedWidget, QPushButton, QVBoxLayout, QHBoxLayout, QLabel, QFrame
-from PyQt5.QtCore import QTimer
+from PyQt5.QtCore import QTimer, Qt
 from datetime import datetime
 
 # Import Halaman
@@ -12,6 +12,12 @@ from views.manajemen_gud import ManajemenGudang
 from views.manajemen_sup import ManajemenSup
 from views.laporan import Laporan
 
+
+# Warna tema (sama dengan halaman login)
+WARNA_UTAMA = "#1F3F66"
+WARNA_UTAMA_GELAP = "#0A0448"
+WARNA_AKSEN = "#C7D2FE"
+WARNA_LATAR = "#F8FAFC"
 
 
 class MainViews(QMainWindow):
@@ -30,29 +36,40 @@ class MainViews(QMainWindow):
 
         # ----------- Sidebar----------
         sidebar = QFrame()
-        sidebar.setFixedWidth(300)
-        sidebar.setStyleSheet("""
-            QFrame {
-                background-color : #1F3F66;
-            }
+        sidebar.setObjectName("sidebar")
+        sidebar.setFixedWidth(280)
+        sidebar.setStyleSheet(f"""
+            #sidebar {{
+                background-color : {WARNA_UTAMA};
+            }}
+            #sidebar QLabel {{
+                background: transparent;
+            }}
         """)
 
         layout_sidebar = QVBoxLayout(sidebar)
-        layout_sidebar.setContentsMargins(15, 20, 15, 20)
+        layout_sidebar.setContentsMargins(18, 28, 18, 24)
+        layout_sidebar.setSpacing(4)
 
         judul = QLabel("Stok Py")
-        judul.setStyleSheet("""
-            color : #FFD93A;
-            font-size : 30px;
+        judul.setStyleSheet(f"""
+            color : #FFFFFF;
+            font-size : 28px;
             font-weight : bold;
+            padding-left: 8px;
         """)
+
+        # Garis pemisah di bawah judul
+        garis = QFrame()
+        garis.setFixedHeight(1)
+        garis.setStyleSheet("background-color: rgba(255, 255, 255, 0.22);")
 
         # ----------Content Area
         self.stack = QStackedWidget()
-        self.stack.setStyleSheet("""
-            QStackedWidget {
-                background-color : #F4F6F9;
-            }
+        self.stack.setStyleSheet(f"""
+            QStackedWidget {{
+                background-color : {WARNA_LATAR};
+            }}
         """)
 
         # --------- Tombol sidebar
@@ -60,8 +77,8 @@ class MainViews(QMainWindow):
         self.btn_masterBarang = QPushButton("🎁 Master Barang") #2
         self.btn_stokIn = QPushButton("➕ Stok In") #3
         self.btn_stokOut = QPushButton("➖ Stock Out") #4
-        self.btn_manajemenStok = QPushButton(" Manajemen Stok") #5
-        self.btn_manajemenSup = QPushButton("Manajemen Suplier") #6
+        self.btn_manajemenStok = QPushButton("📦 Manajemen Stok") #5
+        self.btn_manajemenSup = QPushButton("🚚 Manajemen Suplier") #6
         self.btn_manajemenGudang = QPushButton("🏪 Manajemen Gudang") #7
         self.btn_laporan = QPushButton("💬 Laporan") #8
 
@@ -98,31 +115,35 @@ class MainViews(QMainWindow):
         ]
 
         layout_sidebar.addWidget(judul)
-        layout_sidebar.addSpacing(40)
+        layout_sidebar.addSpacing(14)
+        layout_sidebar.addWidget(garis)
+        layout_sidebar.addSpacing(22)
 
         for tombol in daftar_tombol:
             tombol.setCheckable(True)
             tombol.setAutoExclusive(True)
-            tombol.setStyleSheet("""
-                QPushButton {
-                    color : white;
-                    background-color : #1F3F66;
+            tombol.setCursor(Qt.PointingHandCursor)
+            tombol.setMinimumHeight(46)
+            tombol.setStyleSheet(f"""
+                QPushButton {{
+                    color : #EEF2FF;
+                    background-color : transparent;
                     border : none;
-                    padding : 12px;
+                    border-radius: 12px;
+                    padding : 0 16px;
                     text-align: left;
                     font-size: 14px;
-                }
+                }}
 
-                QPushButton:hover {
-                    background-color: #3F5A7C;
-                    border-radius: 5px;
-                }
+                QPushButton:hover {{
+                    background-color: rgba(255, 255, 255, 0.14);
+                }}
 
-                QPushButton:checked {
-                    background-color: #3F5A7C;
-                    border-radius: 5px;
+                QPushButton:checked {{
+                    background-color: #FFFFFF;
+                    color: {WARNA_UTAMA};
                     font-weight: bold;
-                }
+                }}
             """)
             layout_sidebar.addWidget(tombol)
 
@@ -130,13 +151,27 @@ class MainViews(QMainWindow):
 
         layout_sidebar.addStretch()
 
-        jam = QLabel()
-        jam.setStyleSheet("""
-            font-size: 15px;
-            color: #EDEDDE;
-            font-weight: bold;
+        # Kartu info bawah (jam + akun)
+        kartu = QFrame()
+        kartu.setObjectName("kartuInfo")
+        kartu.setStyleSheet(f"""
+            #kartuInfo {{
+                background-color: {WARNA_UTAMA_GELAP};
+                border-radius: 14px;
+            }}
         """)
-        layout_sidebar.addWidget(jam)
+        layout_kartu = QVBoxLayout(kartu)
+        layout_kartu.setContentsMargins(16, 14, 16, 14)
+        layout_kartu.setSpacing(10)
+
+        jam = QLabel()
+        jam.setStyleSheet(f"""
+            font-size: 15px;
+            color: {WARNA_AKSEN};
+            font-weight: bold;
+            background: transparent;
+        """)
+        layout_kartu.addWidget(jam)
 
         def update_jam():
             waktu = datetime.now()
@@ -147,15 +182,19 @@ class MainViews(QMainWindow):
         self.timer.start(1000)
         update_jam()
 
-        akun = QLabel(f"Selamat datang,{username}")
+        akun = QLabel(f"Selamat datang,\n{username}")
+        akun.setWordWrap(True)
         akun.setStyleSheet("""
             QLabel {
-                color: #EDEDDE;
-                font-size:20px;
+                color: #FFFFFF;
+                font-size: 15px;
                 font-weight: bold;
+                background: transparent;
             }
         """)
-        layout_sidebar.addWidget(akun)
+        layout_kartu.addWidget(akun)
+
+        layout_sidebar.addWidget(kartu)
 
         # Gabungkan halaman
         layout_utama.addWidget(sidebar)
