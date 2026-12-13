@@ -180,13 +180,15 @@ class StokIn(QWidget):
 
         layout.addWidget(keterangan_tabel)
         self.tabel = QTableWidget()
-        self.tabel.setColumnCount(5)
+        self.tabel.setColumnCount(7)
 
         self.tabel.setHorizontalHeaderLabels([
-            "Tanggal",
-            "Barang",
+            "ID Masuk",
             "Supplier",
-            "Gudang/Rak",
+            "User",
+            "Tanggal",
+            "Nama Barang",
+            "Keterangan",
             "Jumlah"
         ])
 
@@ -217,12 +219,16 @@ class StokIn(QWidget):
 
         layout.addWidget(self.tabel)
 
-        self.btn_reset.clicked.connect(self.reset_form)
 
-    def reset_form(self):
-        self.tanggal.clear()
-        self.barang.clear()
-        self.supplier.setCurrentIndex(0)
-        self.gudang.setCurrentIndex(0)
-        self.jumlah.clear()
-        self.keterangan.clear()
+    def muat_tabel(self,rows):
+        self.tabel.setRowCount(0)
+
+        if not rows:
+            return
+
+        for row_idx, row_data in enumerate(rows):
+            self.tabel.insertRow(row_idx)
+
+            data = [
+                row_data.get("")
+            ]

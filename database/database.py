@@ -15,7 +15,6 @@
 import mysql.connector
 
 def koneksi():
-    print("DB 1: Memulai koneksi", flush=True)
 
     db = mysql.connector.connect(
         host="127.0.0.1",
@@ -26,7 +25,5 @@ def koneksi():
         connection_timeout=5,
         use_pure=True
     )
-
-    print("DB 2: Koneksi berhasil", flush=True)
 
     return db

@@ -6,29 +6,43 @@ class getIn:
     def __init__(self,id_user):
         self.id_user = id_user
 
-    def ambil_sokIn(self):
+    def ambil_stokIn(self):
         db = koneksi()
         cursor = None
 
         try:
             cursor = db.cursor(dictionary=True)
 
-            query = "SELECT * FROM barang_masuk"
+            query = """
+                SELECT
+                    bm.id_masuk,
+                    s.nama_supplier,
+                    u.username,
+                    bm.tanggal,
+                    b.nama_barang,
+                    bm.keterangan,
+                    bm.jumlah
+                FROM barang_masuk bm
+                JOIN supplier s
+                    ON bm.id_supplier = s.id_supplier
+                JOIN users u
+                    ON bm.id_user = u.id_user
+                JOIN barang b
+                    ON bm.id_barang = b.id_barang
+                ORDER BY bm.id_masuk DESC
+            """
+
             cursor.execute(query)
-
-            hasil = cursor.fetchall()
-
-            return hasil
+            return cursor.fetchall()
 
         except Exception as e:
             print(f"Error mengambil barang masuk: {e}")
             return []
 
         finally:
-            if cursor is not None:
+            if cursor:
                 cursor.close()
-
-            if db is not None and db.is_connected():
+            if db:
                 db.close()
 
     def tambah_barang_masuk(self,id_supplier,tanggal,id_barang,keterangan,jumlah):

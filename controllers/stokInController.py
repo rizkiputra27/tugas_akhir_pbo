@@ -1,6 +1,5 @@
-from PyQt5.QtWidgets import QMessageBox
+from PyQt5.QtWidgets import QMessageBox,QTableWidgetItem
 from PyQt5.QtCore import Qt
-
 
 from models.getBarang import getBarang
 from models.supplier import SupplierModel
@@ -13,6 +12,7 @@ class StokInController:
         self.getBarang = getBarang()
         self.getSup = SupplierModel()
         self.getGudang = getGudang()
+        self.muat_data_stokIn()
         
         self.muat_data_dropdown()
 
@@ -45,10 +45,7 @@ class StokInController:
         self.view.gudang.setCurrentIndex(-1)
 
 
-
-
     def barang_masuk(self):
-        # 1. Mengambil data dari QLineEdit (.text())
         tanggal = self.view.tanggal.text().strip()
         jumlah = self.view.jumlah.text().strip()
         keterangan = self.view.keterangan.text().strip()
@@ -69,8 +66,8 @@ class StokInController:
             QMessageBox.warning(self.view, "Peringatan", "Barang tidak ditemukan di daftar!")
             return
         
-        supplier = self.view.supplier.currentText()
-        gudang = self.view.gudang.currentText()
+        supplier = self.view.supplier.currentData()
+        gudang = self.view.gudang.currentData()
 
         if not tanggal or not jumlah or not keterangan:
             QMessageBox.warning(
@@ -91,17 +88,83 @@ class StokInController:
                 )
                 return
 
-        except:
-            pass
+            insert_stok = self.model.tambah_barang_masuk(
+                supplier,
+                tanggal,
+                id_barang,
+                keterangan,
+                jumlah
+            )
+
+            if insert_stok:
+                QMessageBox.information(
+                    self.view,
+                    "Infromasi",
+                    "Data berhasil disimpan"
+                )
+                self.muat_data_stokIn()
+            else:
+                QMessageBox.warning(
+                    self.view,
+                    "Peringatan",
+                    "Barang gagal ditambahkan"
+                )
+
+        except ValueError:
+            QMessageBox.warning(
+                self.view,
+                "Peringatan",
+                "Jumlah harus berupa angka"
+            )
+        except Exception as e:
+            QMessageBox.warning(
+                self.view,
+                "Kesalahan",
+                str(e)
+            )
+
+    def muat_data_stokIn(self):
+        data = self.model.ambil_stokIn()
+
+        self.view.tabel.setRowCount(len(data))
+
+        for baris, item in enumerate(data):
+            self.view.tabel.setItem(
+                baris, 0,
+                QTableWidgetItem(str(item["id_masuk"]))
+            )
+            self.view.tabel.setItem(
+                baris, 1,
+                QTableWidgetItem(item["nama_supplier"])
+            )
+            self.view.tabel.setItem(
+                baris, 2,
+                QTableWidgetItem(item["username"])
+            )
+            self.view.tabel.setItem(
+                baris, 3,
+                QTableWidgetItem(str(item["tanggal"]))
+            )
+            self.view.tabel.setItem(
+                baris, 4,
+                QTableWidgetItem(item["nama_barang"])
+            )
+            self.view.tabel.setItem(
+                baris, 5,
+                QTableWidgetItem(item["keterangan"])
+            )
+            self.view.tabel.setItem(
+                baris, 6,
+                QTableWidgetItem(str(item["jumlah"]))
+            )
 
 
     def kosongkan_form(self):
+        self.view.barang.setCurrentIndex(-1)
+        self.view.supplier.setCurrentIndex(-1)
+        self.view.gudang.setCurrentIndex(-1)
 
-        self.view.tanggal.clear()
         self.view.jumlah.clear()
         self.view.keterangan.clear()
-        self.view.barang.clear(0)
-        self.view.supplier.clear(0)
-        self.view.gudang.clear(0)
 
         self.view.tabel.clearSelection()

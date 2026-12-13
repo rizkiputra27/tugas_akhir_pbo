@@ -101,7 +101,6 @@ class BarangController:
         try:
             data = self.model.ambil_barang()
 
-            print("Data diterima Controller:", data)
 
             if isinstance(data, str):
                 raise Exception(data)
