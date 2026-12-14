@@ -185,7 +185,7 @@ class StokOutController:
 
             self.view.tabel.setItem(
                 baris, 2,
-                QTableWidgetItem(item["nama"])
+                QTableWidgetItem(item["username"])
             )
 
             self.view.tabel.setItem(
@@ -198,9 +198,13 @@ class StokOutController:
                 QTableWidgetItem(item["tujuan"])
             )
 
+            self.view.tabel.setItem(
+                baris,5,
+                QTableWidgetItem(item["keterangan"])
+            )
+
 
     def kosongkan_form(self):
-        self.view.tanggal.clear()
 
         self.view.barang.setCurrentIndex(-1)
         self.view.gudang.setCurrentIndex(-1)

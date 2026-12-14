@@ -176,14 +176,15 @@ class StokOut(QWidget):
 
         # Tabel
         self.tabel = QTableWidget()
-        self.tabel.setColumnCount(5)
+        self.tabel.setColumnCount(6)
 
         self.tabel.setHorizontalHeaderLabels([
             "Tanggal",
             "Barang",
-            "Gudang",
+            "User",
             "Jumlah",
-            "Tujuan"
+            "Tujuan",
+            "Keterangan"
         ])
 
         self.tabel.horizontalHeader().setSectionResizeMode(
