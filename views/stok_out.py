@@ -13,21 +13,23 @@ class StokOut(QWidget):
         layout.setContentsMargins(35, 25, 35, 25)
         layout.setSpacing(18)
 
-        judul = QLabel("Stok OUT")
+        # Judul
+        judul = QLabel("STOK OUT")
         judul.setStyleSheet("""
-            font-size: 30px;
+            font-size: 28px;
             font-weight: bold;
-            color: #252525;
+            color: #1F3F66;
         """)
 
         layout.addWidget(judul)
 
+        # Card Form
         card = QFrame()
         card.setStyleSheet("""
             QFrame {
                 background-color: white;
                 border: 1px solid #D0D0D0;
-                border-radius: 12px;
+                border-radius: 10px;
             }
         """)
 
@@ -36,82 +38,83 @@ class StokOut(QWidget):
         form.setHorizontalSpacing(20)
         form.setVerticalSpacing(12)
 
+        # Tanggal
         self.tanggal = QLineEdit()
-        self.tanggal.setPlaceholderText("Masukkan tanggal Barang Keluar")
+        self.tanggal.setPlaceholderText("Masukkan tanggal")
 
+        # Barang
         self.barang = QComboBox()
-        self.barang.addItem("pilih barang")
+        self.barang.addItem("Pilih barang")
 
+        # Gudang
         self.gudang = QComboBox()
         self.gudang.addItem("Pilih gudang")
 
+        # Jumlah
         self.jumlah = QLineEdit()
-        self.jumlah.setPlaceholderText("Masukkan jumlah barang yang keluar")
+        self.jumlah.setPlaceholderText("Masukkan jumlah")
 
+        # Tujuan
         self.tujuan = QLineEdit()
-        self.tujuan.setPlaceholderText("Masukkan tujuan barang keluar")
+        self.tujuan.setPlaceholderText("Masukkan tujuan")
 
+        # Keterangan
         self.keterangan = QLineEdit()
-        self.keterangan.setPlaceholderText("Tuliskan keterangan")
+        self.keterangan.setPlaceholderText("Masukkan keterangan")
 
         input_list = [
-            self.tanggal,
-            self.barang,
-            self.gudang,
-            self.jumlah,
-            self.tujuan,
-            self.keterangan
+            ("Tanggal", self.tanggal),
+            ("Barang", self.barang),
+            ("Gudang", self.gudang),
+            ("Jumlah", self.jumlah),
+            ("Tujuan", self.tujuan),
+            ("Keterangan", self.keterangan)
         ]
 
-        nama_input = [
-            "Tanggal",
-            "Barang",
-            "Gudang",
-            "Jumlah",
-            "Tujuan",
-            "Keterangan"
-        ]
-
-        # Membuat form
-        for i in range(len(input_list)):
-
-            label = QLabel(nama_input[i])
+        for i, (nama, widget) in enumerate(input_list):
+            label = QLabel(nama)
             label.setStyleSheet("""
-                font-size: 17px;
+                font-size: 15px;
                 color: #444444;
+                border: none;
             """)
 
-            input_list[i].setMinimumHeight(42)
-
-            input_list[i].setStyleSheet("""
+            widget.setMinimumHeight(40)
+            widget.setStyleSheet("""
                 QLineEdit, QComboBox {
                     background-color: #FAFAFA;
                     border: 1px solid #BDBDBD;
+                    border-radius: 5px;
                     padding: 7px;
-                    font-size: 15px;
-                    border-radius: 3px;
+                    font-size: 14px;
+                }
+
+                QLineEdit:focus, QComboBox:focus {
+                    border: 1px solid #006994;
                 }
             """)
 
             form.addWidget(label, i, 0)
-            form.addWidget(input_list[i], i, 1)
+            form.addWidget(widget, i, 1)
 
-        form.setColumnStretch(1, 1)
+        layout.addWidget(card)
 
         # Tombol
-        btn_simpan = QPushButton("Simpan")
-        btn_reset = QPushButton("Reset")
+        tombol_layout = QHBoxLayout()
 
-        btn_simpan.setMinimumSize(175, 50)
-        btn_reset.setMinimumSize(175, 50)
+        self.btn_simpan = QPushButton("Simpan")
+        self.btn_reset = QPushButton("Reset")
 
-        btn_simpan.setStyleSheet("""
+        self.btn_simpan.setMinimumHeight(40)
+        self.btn_reset.setMinimumHeight(40)
+
+        self.btn_simpan.setStyleSheet("""
             QPushButton {
-                background-color: #006994;
+                background-color: #1F3F66;
                 color: white;
-                border: none;
-                border-radius: 7px;
-                font-size: 17px;
+                border-radius: 5px;
+                font-size: 14px;
+                padding: 8px 20px;
             }
 
             QPushButton:hover {
@@ -119,44 +122,44 @@ class StokOut(QWidget):
             }
         """)
 
-        btn_reset.setStyleSheet("""
+        self.btn_reset.setStyleSheet("""
             QPushButton {
-                background-color: white;
-                color: #1F3F66;
-                border: 1px solid #1F3F66;
-                border-radius: 7px;
-                font-size: 17px;
+                background-color: #E0E0E0;
+                color: #333333;
+                border-radius: 5px;
+                font-size: 14px;
+                padding: 8px 20px;
             }
 
             QPushButton:hover {
-                background-color: #EAF1F8;
+                background-color: #CCCCCC;
             }
         """)
 
-        tombol = QHBoxLayout()
-        tombol.addWidget(btn_simpan)
-        tombol.addWidget(btn_reset)
-        tombol.addStretch()
+        tombol_layout.addWidget(self.btn_simpan)
+        tombol_layout.addWidget(self.btn_reset)
+        tombol_layout.addStretch()
 
-        form.addLayout(tombol, 7, 0, 1, 2)
+        layout.addLayout(tombol_layout)
 
-        layout.addWidget(card)
-
-        keterangan_tabel = QLabel("Tabel riwayat barang keluar")
-        keterangan_tabel.setStyleSheet("""
-            color: #888888;
-            font-size: 20px;
+        # Judul tabel
+        judul_tabel = QLabel("Riwayat Barang Keluar")
+        judul_tabel.setStyleSheet("""
+            font-size: 18px;
+            font-weight: bold;
+            color: #1F3F66;
         """)
 
-        layout.addWidget(keterangan_tabel)
+        layout.addWidget(judul_tabel)
 
+        # Tabel
         self.tabel = QTableWidget()
         self.tabel.setColumnCount(5)
 
         self.tabel.setHorizontalHeaderLabels([
             "Tanggal",
             "Barang",
-            "Gudang/Rak",
+            "Gudang",
             "Jumlah",
             "Tujuan"
         ])
@@ -165,36 +168,33 @@ class StokOut(QWidget):
             QHeaderView.Stretch
         )
 
-        self.tabel.setAlternatingRowColors(True)
-        self.tabel.setMinimumHeight(175)
+        self.tabel.setEditTriggers(
+            QTableWidget.NoEditTriggers
+        )
 
         self.tabel.setStyleSheet("""
             QTableWidget {
                 background-color: white;
-                alternate-background-color: #EAF1F8;
-                gridline-color: #C7CDD4;
-                font-size: 14px;
+                border: 1px solid #D0D0D0;
+                gridline-color: #E0E0E0;
+                font-size: 13px;
             }
 
             QHeaderView::section {
                 background-color: #1F3F66;
                 color: white;
-                padding: 10px;
-                font-size: 15px;
-                font-weight: bold;
+                padding: 8px;
                 border: none;
+                font-weight: bold;
             }
         """)
 
         layout.addWidget(self.tabel)
 
-        btn_reset.clicked.connect(self.reset_form)
-
     def reset_form(self):
         self.tanggal.clear()
         self.barang.setCurrentIndex(0)
         self.gudang.setCurrentIndex(0)
-        self.rak.setCurrentIndex(0)
         self.jumlah.clear()
         self.tujuan.clear()
         self.keterangan.clear()
