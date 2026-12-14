@@ -70,7 +70,6 @@ class PanelKiri(QWidget):
 class LoginView(QWidget):
     def __init__(self):
         super().__init__()
-        self.showMaximized()
 
         self.setWindowIcon(QIcon("assets/logo window.png"))
 
@@ -200,11 +199,12 @@ class LoginView(QWidget):
         utama.setSpacing(0)
         utama.addWidget(self.panel_kiri, 1)
         utama.addWidget(self.panel_kanan, 1)
-
         self.setStyleSheet(self.stylesheet())
-        self.setWindowTitle("Halaman Login.")
-        self.resize(1100, 700)
+        self.setWindowTitle("Halaman Login")
         self.setMinimumSize(900, 600)
+
+        # Tampilkan form login dalam keadaan maksimal
+        self.showMaximized()
 
     def stylesheet(self):
         return """
