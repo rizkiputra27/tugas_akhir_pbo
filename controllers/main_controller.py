@@ -90,6 +90,10 @@ class MainController:
         )
 
     def buka_halaman(self, halaman):
+        # Jika meninggalkan halaman Stok In
+        if self.view.stack.currentWidget() == self.view.stok_in:
+            self.stokIn_controller.kosongkan_form()
+
         self.view.stack.setCurrentWidget(halaman)
 
     def buka_stok(self):
