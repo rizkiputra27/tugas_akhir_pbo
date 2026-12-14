@@ -43,8 +43,9 @@ class StokOut(QWidget):
 
         # Tanggal
         self.tanggal = QLineEdit()
-        self.tanggal.setPlaceholderText("Masukkan tanggal")
-
+        self.tanggal.setText(datetime.now().strftime("%Y-%m-%d"))
+        self.tanggal.setReadOnly(True)
+        
         # Barang
         self.barang = QComboBox()
         self.barang.setEditable(True)  # Mengizinkan ketik manual
