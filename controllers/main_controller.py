@@ -19,6 +19,9 @@ from controllers.stokInController import StokInController
 from models.getStokout import getOut
 from controllers.stokoutController import StokOutController
 
+from models.getDashboard import getDashboard
+from controllers.dashboardController import dashboardController
+
 
 class MainController:
     def __init__(self, username, role, id_user):
@@ -58,6 +61,11 @@ class MainController:
             view = self.view.stok_out,
             model = getOut(id_user)
         )
+
+        self.dashboard_controller = dashboardController(
+            view = self.view.dashboard,
+            model = getDashboard()
+        )
         
 
         # Menghubungkan tombol navigasi
@@ -84,10 +92,6 @@ class MainController:
 
         self.view.btn_manajemenGudang.clicked.connect(
             self.buka_gudang
-        )
-
-        self.view.btn_laporan.clicked.connect(
-            lambda: self.buka_halaman(self.view.laporan)
         )
 
         self.view.btn_manajemenStok.clicked.connect(

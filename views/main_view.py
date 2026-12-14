@@ -10,7 +10,6 @@ from views.stok_out import StokOut
 from views.manajemen_stok import StokView
 from views.manajemen_gud import ManajemenGudang
 from views.manajemen_sup import ManajemenSup
-from views.laporan import Laporan
 
 
 # Warna tema (sama dengan halaman login)
@@ -80,7 +79,6 @@ class MainViews(QMainWindow):
         self.btn_manajemenStok = QPushButton("📦 Manajemen Stok") #5
         self.btn_manajemenSup = QPushButton("🚚 Manajemen Suplier") #6
         self.btn_manajemenGudang = QPushButton("🏪 Manajemen Gudang") #7
-        self.btn_laporan = QPushButton("💬 Laporan") #8
 
         # Inisialisasi semua class view
         self.dashboard = DashboardView()
@@ -90,7 +88,6 @@ class MainViews(QMainWindow):
         self.manajemen_stok = StokView()
         self.manajemen_sup = ManajemenSup()
         self.manajemen_gud = ManajemenGudang()
-        self.laporan = Laporan()
 
 
         # --------- Masukkan halaman ke stack
@@ -101,7 +98,6 @@ class MainViews(QMainWindow):
         self.stack.addWidget(self.manajemen_stok)
         self.stack.addWidget(self.manajemen_sup)
         self.stack.addWidget(self.manajemen_gud)
-        self.stack.addWidget(self.laporan)
 
         daftar_tombol = [
             self.btn_dashboard,
@@ -110,8 +106,7 @@ class MainViews(QMainWindow):
             self.btn_stokOut,
             self.btn_manajemenStok,
             self.btn_manajemenSup,
-            self.btn_manajemenGudang,
-            self.btn_laporan
+            self.btn_manajemenGudang
         ]
 
         layout_sidebar.addWidget(judul)
