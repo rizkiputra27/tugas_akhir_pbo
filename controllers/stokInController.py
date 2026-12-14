@@ -51,24 +51,89 @@ class StokInController:
         keterangan = self.view.keterangan.text().strip()
 
         # 2. Mengambil data teks dari QComboBox (.currentText())
-        id_barang = self.view.barang.currentData()
 
-        # Cadangan: Jika user mengetik manual / klik dari popup auto-complete
-        # cari indeks berdasarkan teks yang diketik
-        if id_barang is None:
-            teks_barang = self.view.barang.currentText().strip()
-            index_barang = self.view.barang.findText(teks_barang, Qt.MatchFixedString)
-            if index_barang >= 0:
-                id_barang = self.view.barang.itemData(index_barang)
+        # Validasi Barang
+        teks_barang = self.view.barang.currentText().strip()
 
-        # Validasi jika barang benar-benar tidak ada di database
+        index_barang = self.view.barang.findText(
+            teks_barang,
+            Qt.MatchExactly | Qt.MatchCaseSensitive
+        )
+
+        if index_barang == -1:
+            QMessageBox.warning(
+                self.view,
+                "Peringatan",
+                "Barang tidak ditemukan di daftar!"
+            )
+            return
+
+        id_barang = self.view.barang.itemData(index_barang)
+
         if id_barang is None:
-            QMessageBox.warning(self.view, "Peringatan", "Barang tidak ditemukan di daftar!")
+            QMessageBox.warning(
+                self.view,
+                "Peringatan",
+                "ID Barang tidak ditemukan!"
+            )
+            return
+
+
+        # Ambil teks supplier yang terlihat
+        teks_supplier = self.view.supplier.currentText().strip()
+
+        # Cari teks yang sama persis di daftar ComboBox
+        index_supplier = self.view.supplier.findText(
+            teks_supplier,
+            Qt.MatchExactly | Qt.MatchCaseSensitive
+        )
+
+        # Jika tidak ditemukan
+        if index_supplier == -1:
+            QMessageBox.warning(
+                self.view,
+                "Peringatan",
+                "Supplier tidak ditemukan dalam daftar!"
+            )
+            return
+
+        # Ambil ID berdasarkan indeks yang ditemukan
+        supplier = self.view.supplier.itemData(index_supplier)
+
+        if supplier is None:
+            QMessageBox.warning(
+                self.view,
+                "Peringatan",
+                "ID Supplier tidak ditemukan!"
+            )
             return
         
-        supplier = self.view.supplier.currentData()
-        gudang = self.view.gudang.currentData()
+        # Validasi Gudang
+        teks_gudang = self.view.gudang.currentText().strip()
 
+        index_gudang = self.view.gudang.findText(
+            teks_gudang,
+            Qt.MatchExactly | Qt.MatchCaseSensitive
+        )
+
+        if index_gudang == -1:
+            QMessageBox.warning(
+                self.view,
+                "Peringatan",
+                "Gudang tidak ditemukan di daftar!"
+            )
+            return
+
+        id_gudang = self.view.gudang.itemData(index_gudang)
+
+        if id_gudang is None:
+            QMessageBox.warning(
+                self.view,
+                "Peringatan",
+                "ID Gudang tidak ditemukan!"
+            )
+            return
+        
         if not tanggal or not jumlah or not keterangan:
             QMessageBox.warning(
                 self.view,
