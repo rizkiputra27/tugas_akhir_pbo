@@ -68,6 +68,19 @@ class getIn:
             )
 
             cursor.execute(query, data)
+
+            query_stok = """
+            UPDATE barang
+            SET stok = stok + %s
+            WHERE id_barang = %s
+        """
+
+            cursor.execute(query_stok, (jumlah, id_barang))
+
+            # Validasi apakah barang ditemukan
+            if cursor.rowcount == 0:
+                raise Exception("Barang tidak ditemukan!")
+            
             db.commit()
 
             return cursor.rowcount > 0
