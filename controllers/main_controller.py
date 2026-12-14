@@ -78,8 +78,9 @@ class MainController:
         )
 
         self.view.btn_stokOut.clicked.connect(
-            lambda: self.buka_halaman()
+            lambda: self.buka_halaman(self.view.stok_out)
         )
+
 
         self.view.btn_manajemenGudang.clicked.connect(
             self.buka_gudang

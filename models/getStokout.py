@@ -1,5 +1,5 @@
 from database.database import koneksi
-from models.getuser import LoginModel
+
 
 class getOut:
     def __init__(self, id_user):
@@ -18,14 +18,17 @@ class getOut:
                     u.username,
                     bk.tanggal,
                     b.nama_barang,
-                    dk.jumlah
+                    g.nama,
+                    bk.jumlah,
+                    bk.tujuan,
+                    bk.keterangan
                 FROM barang_keluar bk
                 JOIN users u
                     ON bk.id_user = u.id_user
-                JOIN detail_keluar dk
-                    ON bk.id_keluar = dk.id_keluar
                 JOIN barang b
-                    ON dk.id_barang = b.id_barang
+                    ON bk.id_barang = b.id_barang
+                JOIN gudang g
+                    ON bk.id_gd = g.id_gd
                 ORDER BY bk.id_keluar DESC
             """
 
@@ -42,7 +45,8 @@ class getOut:
             if db:
                 db.close()
 
-    def tambah_barang_keluar(self, tanggal, id_barang, jumlah):
+
+    def tambah_barang_keluar(self, tanggal, id_barang, id_gd, jumlah, tujuan, keterangan):
         db = koneksi()
         cursor = None
 
@@ -58,64 +62,48 @@ class getOut:
             """
 
             cursor.execute(query_stok, (id_barang,))
-            data_barang = cursor.fetchone()
+            data = cursor.fetchone()
 
-            if data_barang is None:
-                db.rollback()
-                return False
+            if data is None:
+                raise Exception("Barang tidak ditemukan!")
 
-            stok_sekarang = data_barang["stok"]
+            if jumlah <= 0:
+                raise Exception("Jumlah harus lebih dari 0!")
 
-            if jumlah <= 0 or jumlah > stok_sekarang:
-                db.rollback()
-                return False
+            if jumlah > data["stok"]:
+                raise Exception("Stok barang tidak mencukupi!")
 
-            # Menyimpan transaksi barang keluar
+            # Menyimpan barang keluar
             query = """
                 INSERT INTO barang_keluar
-                (id_user, tanggal)
-                VALUES (%s, %s)
+                (id_user, tanggal, id_barang, id_gd, jumlah, tujuan, keterangan)
+                VALUES (%s, %s, %s, %s, %s, %s, %s)
             """
 
             data = (
                 self.id_user,
-                tanggal
+                tanggal,
+                id_barang,
+                id_gd,
+                jumlah,
+                tujuan,
+                keterangan
             )
 
             cursor.execute(query, data)
 
-            id_keluar = cursor.lastrowid
-
-            # Menyimpan detail barang keluar
-            query_detail = """
-                INSERT INTO detail_keluar
-                (id_keluar, id_barang, jumlah)
-                VALUES (%s, %s, %s)
-            """
-
-            data_detail = (
-                id_keluar,
-                id_barang,
-                jumlah
-            )
-
-            cursor.execute(query_detail, data_detail)
-
             # Mengurangi stok barang
-            query_update = """
+            query_stok = """
                 UPDATE barang
                 SET stok = stok - %s
                 WHERE id_barang = %s
             """
 
-            cursor.execute(
-                query_update,
-                (jumlah, id_barang)
-            )
+            cursor.execute(query_stok, (jumlah, id_barang))
 
             db.commit()
 
-            return cursor.rowcount > 0
+            return True
 
         except Exception as e:
             if db is not None and db.is_connected():

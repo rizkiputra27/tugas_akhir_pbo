@@ -1,4 +1,5 @@
 from PyQt5.QtWidgets import QMessageBox, QTableWidgetItem
+from PyQt5.QtCore import Qt
 
 from models.getBarang import getBarang
 from models.getGudang import getGudang
@@ -20,25 +21,31 @@ class StokOutController:
 
 
     def muat_data_dropdown(self):
-        # 1. Isi ComboBox Barang
+        # 1. Mengambil data barang dan gudang
         data = self.getBarang.ambil_barang()
         data_gudang = self.getGudang.ambil_gudang()
+
         self.view.barang.clear()
-        self.view.supplier.clear()
         self.view.gudang.clear()
 
+        # 2. Mengisi ComboBox Barang
         for row in data:
-            # Gunakan nama kolom dari database Anda
-            self.view.barang.addItem(str(row['nama_barang']), row['id_barang'])
+            self.view.barang.addItem(
+                str(row["nama_barang"]),
+                row["id_barang"]
+            )
 
         self.view.barang.setCurrentIndex(-1)
 
-        self.view.supplier.setCurrentIndex(-1)
-
+        # 3. Mengisi ComboBox Gudang
         for row in data_gudang:
-            self.view.gudang.addItem(str(row["nama"]), row["id_gd"])
+            self.view.gudang.addItem(
+                str(row["nama"]),
+                row["id_gd"]
+            )
 
         self.view.gudang.setCurrentIndex(-1)
+
 
     def barang_keluar(self):
         tanggal = self.view.tanggal.text().strip()
@@ -46,33 +53,64 @@ class StokOutController:
         tujuan = self.view.tujuan.text().strip()
         keterangan = self.view.keterangan.text().strip()
 
-        # Mengambil ID barang dari ComboBox
-        id_barang = self.view.barang.currentData()
+        # Validasi Barang
+        teks_barang = self.view.barang.currentText().strip()
 
-        gudang = self.view.gudang.currentData()
+        index_barang = self.view.barang.findText(
+            teks_barang,
+            Qt.MatchExactly | Qt.MatchCaseSensitive
+        )
 
-        # Validasi data
-        if not tanggal or not jumlah:
+        if index_barang == -1:
             QMessageBox.warning(
                 self.view,
                 "Peringatan",
-                "Lengkapi tanggal dan jumlah terlebih dahulu"
+                "Barang tidak ditemukan di daftar!"
             )
             return
+
+        id_barang = self.view.barang.itemData(index_barang)
 
         if id_barang is None:
             QMessageBox.warning(
                 self.view,
                 "Peringatan",
-                "Silakan pilih barang terlebih dahulu"
+                "ID Barang tidak ditemukan!"
             )
             return
 
-        if gudang is None:
+        # Validasi Gudang
+        teks_gudang = self.view.gudang.currentText().strip()
+
+        index_gudang = self.view.gudang.findText(
+            teks_gudang,
+            Qt.MatchExactly | Qt.MatchCaseSensitive
+        )
+
+        if index_gudang == -1:
             QMessageBox.warning(
                 self.view,
                 "Peringatan",
-                "Silakan pilih gudang terlebih dahulu"
+                "Gudang tidak ditemukan di daftar!"
+            )
+            return
+
+        id_gudang = self.view.gudang.itemData(index_gudang)
+
+        if id_gudang is None:
+            QMessageBox.warning(
+                self.view,
+                "Peringatan",
+                "ID Gudang tidak ditemukan!"
+            )
+            return
+
+        # Validasi Form
+        if not tanggal or not jumlah or not tujuan or not keterangan:
+            QMessageBox.warning(
+                self.view,
+                "Peringatan",
+                "Lengkapi informasi terlebih dahulu"
             )
             return
 
@@ -83,15 +121,18 @@ class StokOutController:
                 QMessageBox.warning(
                     self.view,
                     "Peringatan",
-                    "Jumlah barang keluar harus lebih dari 0"
+                    "Stok keluar harus lebih dari 0"
                 )
                 return
 
-            # Menyimpan transaksi barang keluar
+            # Menyimpan barang keluar
             insert_stok = self.model.tambah_barang_keluar(
                 tanggal,
                 id_barang,
-                stokKeluar
+                id_gudang,
+                stokKeluar,
+                tujuan,
+                keterangan
             )
 
             if insert_stok:
@@ -144,7 +185,7 @@ class StokOutController:
 
             self.view.tabel.setItem(
                 baris, 2,
-                QTableWidgetItem("-")
+                QTableWidgetItem(item["nama"])
             )
 
             self.view.tabel.setItem(
@@ -154,7 +195,7 @@ class StokOutController:
 
             self.view.tabel.setItem(
                 baris, 4,
-                QTableWidgetItem("-")
+                QTableWidgetItem(item["tujuan"])
             )
 
 
