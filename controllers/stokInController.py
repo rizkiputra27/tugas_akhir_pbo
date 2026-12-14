@@ -10,10 +10,9 @@ class StokInController:
         self.view = view
         self.model = model
         self.getBarang = getBarang()
-        self.getSup = SupplierModel()
         self.getGudang = getGudang()
+
         self.muat_data_stokIn()
-        
         self.muat_data_dropdown()
 
         self.view.btn_simpan.clicked.connect(self.barang_masuk)
@@ -22,7 +21,6 @@ class StokInController:
     def muat_data_dropdown(self):
         # 1. Isi ComboBox Barang
         data = self.getBarang.ambil_barang()
-        data_sup = self.getSup.get_all()
         data_gudang = self.getGudang.ambil_gudang()
         self.view.barang.clear()
         self.view.supplier.clear()
@@ -34,10 +32,6 @@ class StokInController:
 
         self.view.barang.setCurrentIndex(-1)
 
-        for row in data_sup:
-            self.view.supplier.addItem(str(row["nama_supplier"]), row["id_supplier"])
-
-        self.view.supplier.setCurrentIndex(-1)
 
         for row in data_gudang:
             self.view.gudang.addItem(str(row["nama"]), row["id_gd"])

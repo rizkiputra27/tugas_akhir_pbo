@@ -19,17 +19,26 @@ class StokOutController:
         self.view.btn_reset.clicked.connect(self.kosongkan_form)
 
 
-    
+    def muat_data_dropdown(self):
+        # 1. Isi ComboBox Barang
+        data = self.getBarang.ambil_barang()
+        data_gudang = self.getGudang.ambil_gudang()
+        self.view.barang.clear()
+        self.view.supplier.clear()
+        self.view.gudang.clear()
 
-        # 3. Mengisi ComboBox Gudang
+        for row in data:
+            # Gunakan nama kolom dari database Anda
+            self.view.barang.addItem(str(row['nama_barang']), row['id_barang'])
+
+        self.view.barang.setCurrentIndex(-1)
+
+        self.view.supplier.setCurrentIndex(-1)
+
         for row in data_gudang:
-            self.view.gudang.addItem(
-                str(row["nama"]),
-                row["id_gd"]
-            )
+            self.view.gudang.addItem(str(row["nama"]), row["id_gd"])
 
         self.view.gudang.setCurrentIndex(-1)
-
 
     def barang_keluar(self):
         tanggal = self.view.tanggal.text().strip()

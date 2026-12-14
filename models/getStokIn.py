@@ -1,5 +1,4 @@
 from database.database import koneksi
-from models.getuser import LoginModel
 
 
 class getIn:

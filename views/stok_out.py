@@ -1,8 +1,11 @@
 from PyQt5.QtWidgets import (
     QWidget, QLabel, QPushButton, QLineEdit,
     QComboBox, QTableWidget, QVBoxLayout,
-    QHBoxLayout, QGridLayout, QFrame, QHeaderView
+    QHBoxLayout, QGridLayout, QFrame, QHeaderView,
+    QCompleter
 )
+from PyQt5.QtCore import Qt
+from datetime import datetime
 
 
 class StokOut(QWidget):
@@ -44,11 +47,28 @@ class StokOut(QWidget):
 
         # Barang
         self.barang = QComboBox()
-        self.barang.addItem("Pilih barang")
+        self.barang.setEditable(True)  # Mengizinkan ketik manual
+        self.barang.setInsertPolicy(QComboBox.NoInsert)
+        self.barang.lineEdit().setPlaceholderText("Pilih atau ketik nama barang")
+
+        # Mengaktifkan saran otomatis (Auto-Complete) saat mengetik
+        completer_barang = QCompleter(self.barang.model(), self.barang)
+        completer_barang.setCaseSensitivity(Qt.CaseInsensitive)  # Tidak peduli huruf besar/kecil
+        completer_barang.setFilterMode(Qt.MatchContains)         # Mencari kecocokan di tengah/awal kata
+        completer_barang.setCompletionMode(QCompleter.PopupCompletion) # Munculkan popup daftar pilihan
+        self.barang.setCompleter(completer_barang)
 
         # Gudang
         self.gudang = QComboBox()
-        self.gudang.addItem("Pilih gudang")
+        self.gudang.setEditable(True)  # Mengizinkan ketik manual
+        self.gudang.setInsertPolicy(QComboBox.NoInsert)
+        self.gudang.lineEdit().setPlaceholderText("Pilih atau ketik nama gudang")
+
+        completer_gudang = QCompleter(self.gudang.model(), self.gudang)
+        completer_gudang.setCaseSensitivity(Qt.CaseInsensitive)  # Tidak peduli huruf besar/kecil
+        completer_gudang.setFilterMode(Qt.MatchContains)         # Mencari kecocokan di tengah/awal kata
+        completer_gudang.setCompletionMode(QCompleter.PopupCompletion) # Munculkan popup daftar pilihan
+        self.gudang.setCompleter(completer_gudang)
 
         # Jumlah
         self.jumlah = QLineEdit()
@@ -105,16 +125,16 @@ class StokOut(QWidget):
         self.btn_simpan = QPushButton("Simpan")
         self.btn_reset = QPushButton("Reset")
 
-        self.btn_simpan.setMinimumHeight(40)
-        self.btn_reset.setMinimumHeight(40)
+        self.btn_simpan.setMinimumSize(175, 50)
+        self.btn_reset.setMinimumSize(175, 50)
 
         self.btn_simpan.setStyleSheet("""
             QPushButton {
-                background-color: #1F3F66;
+                background-color: #006994;
                 color: white;
-                border-radius: 5px;
-                font-size: 14px;
-                padding: 8px 20px;
+                border: none;
+                border-radius: 7px;
+                font-size: 17px;
             }
 
             QPushButton:hover {
@@ -124,23 +144,24 @@ class StokOut(QWidget):
 
         self.btn_reset.setStyleSheet("""
             QPushButton {
-                background-color: #E0E0E0;
-                color: #333333;
-                border-radius: 5px;
-                font-size: 14px;
-                padding: 8px 20px;
+                background-color: white;
+                color: #1F3F66;
+                border: 1px solid #1F3F66;
+                border-radius: 7px;
+                font-size: 17px;
             }
 
             QPushButton:hover {
-                background-color: #CCCCCC;
+                background-color: #EAF1F8;
             }
         """)
 
-        tombol_layout.addWidget(self.btn_simpan)
-        tombol_layout.addWidget(self.btn_reset)
-        tombol_layout.addStretch()
+        tombol = QHBoxLayout()
+        tombol.addWidget(self.btn_simpan)
+        tombol.addWidget(self.btn_reset)
+        tombol.addStretch()
 
-        layout.addLayout(tombol_layout)
+        form.addLayout(tombol, 7, 0, 1, 2)
 
         # Judul tabel
         judul_tabel = QLabel("Riwayat Barang Keluar")
@@ -190,6 +211,19 @@ class StokOut(QWidget):
         """)
 
         layout.addWidget(self.tabel)
+
+    def muat_tabel(self,rows):
+        self.tabel.setRowCount(0)
+
+        if not rows:
+            return
+
+        for row_idx, row_data in enumerate(rows):
+            self.tabel.insertRow(row_idx)
+
+            data = [
+                row_data.get("")
+            ]
 
     def reset_form(self):
         self.tanggal.clear()

@@ -16,6 +16,9 @@ from controllers.gudangController import GudangController
 from models.getStokIn import getIn
 from controllers.stokInController import StokInController
 
+from models.getStokout import getOut
+from controllers.stokoutController import StokOutController
+
 
 class MainController:
     def __init__(self, username, role, id_user):
@@ -50,6 +53,11 @@ class MainController:
             view = self.view.stok_in,
             model = getIn(id_user)
         )
+
+        self.stokOut_controller = StokOutController(
+            view = self.view.stok_out,
+            model = getOut(id_user)
+        )
         
 
         # Menghubungkan tombol navigasi
@@ -70,7 +78,7 @@ class MainController:
         )
 
         self.view.btn_stokOut.clicked.connect(
-            lambda: self.buka_halaman(self.view.stok_out)
+            lambda: self.buka_halaman()
         )
 
         self.view.btn_manajemenGudang.clicked.connect(
@@ -106,9 +114,13 @@ class MainController:
 
     def buka_stok_in(self):
         self.buka_halaman(self.view.stok_in)
-
         # Perbarui dropdown
         self.stokIn_controller.muat_data_dropdown()
+
+    def buka_stok_out(self):
+        self.buka_halaman(self.view.stok_out)
+        # Perbarui dropdown
+        self.stokOut_controller.muat_data_dropdown()
 
     def tambah_barang(self):
         self.buka_halaman(self.view.master_barang)
