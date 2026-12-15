@@ -20,7 +20,7 @@ from models.getStokout import getOut
 from controllers.stokoutController import StokOutController
 
 from models.getDashboard import getDashboard
-from controllers.dashboardController import dashboardController
+from controllers.dashboardController import DashboardController
 
 
 class MainController:
@@ -67,11 +67,11 @@ class MainController:
                 model = getOut(id_user)
             )
 
-            self.dashboard_controller = dashboardController(
-                view = self.view.dashboard,
-                model = getDashboard()
-            )
-
+            self.model_dashboard = getDashboard()
+            self.controller_dashboard = DashboardController(
+            self.view.dashboard,
+            self.model_dashboard
+)
             # Menghubungkan tombol navigasi
             self.hubungkan_tombol()
         except Exception:

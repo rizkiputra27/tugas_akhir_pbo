@@ -8,7 +8,6 @@ class DashboardView(QWidget):
     def __init__(self):
         super().__init__()
 
-        # Layout utama
         layout = QVBoxLayout(self)
         layout.setContentsMargins(20, 15, 20, 15)
         layout.setSpacing(18)
@@ -27,10 +26,10 @@ class DashboardView(QWidget):
         kartu_layout = QGridLayout()
         kartu_layout.setSpacing(15)
 
-        self.kartu_barang = self.buat_kartu("Total Barang")
-        self.kartu_stok = self.buat_kartu("Total Stok")
-        self.kartu_menipis = self.buat_kartu("Stok Menipis")
-        self.kartu_gudang = self.buat_kartu("Total Gudang")
+        self.kartu_barang, self.nilai_barang = self.buat_kartu("Total Barang")
+        self.kartu_stok, self.nilai_stok = self.buat_kartu("Total Stok")
+        self.kartu_menipis, self.nilai_menipis = self.buat_kartu("Stok Menipis")
+        self.kartu_gudang, self.nilai_gudang = self.buat_kartu("Total Gudang")
 
         kartu_layout.addWidget(self.kartu_barang, 0, 0)
         kartu_layout.addWidget(self.kartu_stok, 0, 1)
@@ -49,9 +48,8 @@ class DashboardView(QWidget):
 
         layout.addWidget(judul_tabel)
 
-        # Tabel stok barang
+        # Tabel stok
         self.tabel_stok = QTableWidget()
-
         self.tabel_stok.setColumnCount(5)
 
         self.tabel_stok.setHorizontalHeaderLabels([
@@ -113,7 +111,7 @@ class DashboardView(QWidget):
             border: none;
         """)
 
-        label_jumlah = QLabel("")
+        label_jumlah = QLabel("0")
         label_jumlah.setStyleSheet("""
             font-size: 28px;
             font-weight: bold;
@@ -124,4 +122,4 @@ class DashboardView(QWidget):
         isi.addWidget(label_nama)
         isi.addWidget(label_jumlah)
 
-        return kartu
+        return kartu, label_jumlah

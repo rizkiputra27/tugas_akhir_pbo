@@ -1,23 +1,69 @@
-from PyQt5.QtWidgets import QMessageBox
-import traceback
+from PyQt5.QtWidgets import QTableWidgetItem
+from PyQt5.QtCore import Qt
 
+class DashboardController:
 
-class dashboardController:
-    def __init__(self,view,model):
+    def __init__(self, view, model):
+
         self.view = view
         self.model = model
 
-        self.load_data()
+        self.muat_dashboard()
 
-    def load_data(self):
-        try:
-            data = self.model.ambil_barang_dashboard()
-            total_data = len(data)
-            print(total_data)
 
-            if isinstance(data, str):
-                raise Exception(data)
+    # Memuat seluruh dashboard
+    def muat_dashboard(self):
 
-            self.view.kartu_barang(total_data)
-        except Exception as e:
-            traceback.print_exc() 
+        self.muat_ringkasan()
+        self.muat_data_stok()
+
+
+    # Mengisi kartu informasi
+    def muat_ringkasan(self):
+
+        data = self.model.ambil_ringkasan()
+
+        if data is None:
+            return
+
+        self.view.nilai_barang.setText(str(data["total_barang"]))
+        self.view.nilai_stok.setText(str(data["total_stok"]))
+        self.view.nilai_menipis.setText(str(data["stok_menipis"]))
+        self.view.nilai_gudang.setText(str(data["total_gudang"]))
+
+
+    # Mengisi tabel informasi stok
+    def muat_data_stok(self):
+
+        data = self.model.ambil_data_stok()
+
+        self.view.tabel_stok.setRowCount(len(data))
+
+        for baris, item in enumerate(data):
+
+            self.view.tabel_stok.setItem(
+                baris, 0,
+                QTableWidgetItem(str(item["nama_barang"]))
+            )
+
+            self.view.tabel_stok.setItem(
+                baris, 1,
+                QTableWidgetItem(str(item["stok"]))
+            )
+
+            self.view.tabel_stok.setItem(
+                baris, 2,
+                QTableWidgetItem(str(item["satuan"]))
+            )
+
+            self.view.tabel_stok.setItem(
+                baris, 3,
+                QTableWidgetItem(str(item["stok_minimum"]))
+            )
+
+            self.view.tabel_stok.setItem(
+                baris, 4,
+                QTableWidgetItem(str(item["status"]))
+            )
+
+        self.view.tabel_stok.resizeRowsToContents()
