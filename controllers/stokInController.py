@@ -1,5 +1,6 @@
 from PyQt5.QtWidgets import QMessageBox,QTableWidgetItem
 from PyQt5.QtCore import Qt
+import traceback
 
 from models.getBarang import getBarang
 from models.supplier import SupplierModel
@@ -7,17 +8,20 @@ from models.getGudang import getGudang
 
 class StokInController:
     def __init__(self, view, model):
-        self.view = view
-        self.model = model
-        self.getBarang = getBarang()
-        self.getGudang = getGudang()
-        self.getSup = SupplierModel()
+        try:
+            self.view = view
+            self.model = model
+            self.getBarang = getBarang()
+            self.getGudang = getGudang()
+            self.getSup = SupplierModel()
 
-        self.muat_data_stokIn()
-        self.muat_data_dropdown()
+            self.muat_data_stokIn()
+            self.muat_data_dropdown()
 
-        self.view.btn_simpan.clicked.connect(self.barang_masuk)
-        self.view.btn_reset.clicked.connect(self.kosongkan_form)
+            self.view.btn_simpan.clicked.connect(self.barang_masuk)
+            self.view.btn_reset.clicked.connect(self.kosongkan_form)
+        except Exception:
+            traceback.print_exc()
 
     def muat_data_dropdown(self):
         # 1. Isi ComboBox Barang
@@ -186,7 +190,8 @@ class StokInController:
             QMessageBox.warning(
                 self.view,
                 "Kesalahan",
-                str(e)
+                str(e),
+                traceback.print_exc() 
             )
 
     def muat_data_stokIn(self):
@@ -195,34 +200,24 @@ class StokInController:
         self.view.tabel.setRowCount(len(data))
 
         for baris, item in enumerate(data):
-            self.view.tabel.setItem(
-                baris, 0,
-                QTableWidgetItem(str(item["id_masuk"]))
-            )
-            self.view.tabel.setItem(
-                baris, 1,
-                QTableWidgetItem(item["nama_supplier"])
-            )
-            self.view.tabel.setItem(
-                baris, 2,
-                QTableWidgetItem(item["username"])
-            )
-            self.view.tabel.setItem(
-                baris, 3,
-                QTableWidgetItem(str(item["tanggal"]))
-            )
-            self.view.tabel.setItem(
-                baris, 4,
-                QTableWidgetItem(item["nama_barang"])
-            )
-            self.view.tabel.setItem(
-                baris, 5,
-                QTableWidgetItem(item["keterangan"])
-            )
-            self.view.tabel.setItem(
-                baris, 6,
-                QTableWidgetItem(str(item["jumlah"]))
-            )
+            kolom = [
+                "id_masuk",
+                "nama_supplier",
+                "username",
+                "tanggal",
+                "nama_barang",
+                "keterangan",
+                "jumlah"
+            ]
+
+            for index, nama_kolom in enumerate(kolom):
+                nilai = item.get(nama_kolom)
+
+                self.view.tabel.setItem(
+                    baris,
+                    index,
+                    QTableWidgetItem("" if nilai is None else str(nilai))
+                )
 
 
     def kosongkan_form(self):

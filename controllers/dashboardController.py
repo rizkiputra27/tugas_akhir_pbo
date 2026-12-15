@@ -1,4 +1,5 @@
 from PyQt5.QtWidgets import QMessageBox
+import traceback
 
 
 class dashboardController:
@@ -19,4 +20,4 @@ class dashboardController:
 
             self.view.kartu_barang(total_data)
         except Exception as e:
-            print(e)
+            traceback.print_exc() 

@@ -1,5 +1,6 @@
 
 from PyQt5.QtWidgets import QMessageBox
+import traceback
 
 
 class BarangController:
@@ -90,7 +91,7 @@ class BarangController:
             QMessageBox.critical(
                 self.view,
                 "Kesalahan",
-                str(e)
+                traceback.print_exc() 
             )
 
     # =========================
@@ -116,7 +117,8 @@ class BarangController:
             QMessageBox.critical(
                 self.view,
                 "Kesalahan",
-                f"Gagal memuat data barang: {e}"
+                f"Gagal memuat data barang: {e}",
+                traceback.print_exc() 
             )
 
     # =========================
@@ -203,7 +205,8 @@ class BarangController:
             QMessageBox.critical(
                 self.view,
                 "Kesalahan",
-                str(e)
+                str(e),
+                traceback.print_exc() 
             )
 
     # =========================
@@ -256,7 +259,8 @@ class BarangController:
             QMessageBox.critical(
                 self.view,
                 "Kesalahan",
-                str(e)
+                str(e),
+                traceback.print_exc() 
             )
 
     # =========================

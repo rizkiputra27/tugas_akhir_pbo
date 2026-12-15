@@ -1,8 +1,9 @@
 from database.database import koneksi
+import traceback
 
 
 class getIn:
-    def __init__(self,id_user):
+    def __init__(self, id_user):
         self.id_user = id_user
 
     def ambil_stokIn(self):
@@ -36,6 +37,7 @@ class getIn:
 
         except Exception as e:
             print(f"Error mengambil barang masuk: {e}")
+            traceback.print_exc()
             return []
 
         finally:
@@ -44,7 +46,7 @@ class getIn:
             if db:
                 db.close()
 
-    def tambah_barang_masuk(self,id_supplier,tanggal,id_barang,keterangan,jumlah):
+    def tambah_barang_masuk(self, id_supplier, tanggal, id_barang, keterangan, jumlah):
         db = koneksi()
         cursor = None
 
@@ -53,7 +55,7 @@ class getIn:
 
             query = """
                 INSERT INTO barang_masuk
-                (id_supplier,id_user,tanggal,id_barang,keterangan,jumlah)
+                (id_supplier, id_user, tanggal, id_barang, keterangan, jumlah)
                 VALUES (%s, %s, %s, %s, %s, %s)
             """
 
@@ -68,27 +70,30 @@ class getIn:
 
             cursor.execute(query, data)
 
+            if cursor.rowcount == 0:
+                raise Exception("Gagal menyimpan barang masuk!")
+
             query_stok = """
-            UPDATE barang
-            SET stok = stok + %s
-            WHERE id_barang = %s
-        """
+                UPDATE barang
+                SET stok = stok + %s
+                WHERE id_barang = %s
+            """
 
             cursor.execute(query_stok, (jumlah, id_barang))
 
-            # Validasi apakah barang ditemukan
             if cursor.rowcount == 0:
-                raise Exception("Barang tidak ditemukan!")
-            
-            db.commit()
+                raise Exception("Stok barang gagal diperbarui!")
 
-            return cursor.rowcount > 0
+            db.commit()
+            return True
 
         except Exception as e:
+            print(f"Error menambahkan barang: {e}")
+            traceback.print_exc()
+
             if db is not None and db.is_connected():
                 db.rollback()
 
-            print(f"Error menambahkan barang: {e}")
             return False
 
         finally:
