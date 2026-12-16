@@ -85,3 +85,52 @@ class getDashboard:
 
             if db:
                 db.close()
+
+    
+    # Mengambil data transaksi barang masuk dan keluar selama 7 hari
+    def ambil_grafik_transaksi(self):
+
+        db = koneksi()
+        cursor = None
+
+        try:
+            cursor = db.cursor(dictionary=True)
+
+            query = """
+                SELECT
+                    tanggal,
+                    'Masuk' AS jenis,
+                    SUM(jumlah) AS total
+                FROM barang_masuk
+                WHERE tanggal >= DATE_SUB(CURDATE(), INTERVAL 6 DAY)
+                  AND tanggal <= CURDATE()
+                GROUP BY tanggal
+
+                UNION ALL
+
+                SELECT
+                    tanggal,
+                    'Keluar' AS jenis,
+                    SUM(jumlah) AS total
+                FROM barang_keluar
+                WHERE tanggal >= DATE_SUB(CURDATE(), INTERVAL 6 DAY)
+                  AND tanggal <= CURDATE()
+                GROUP BY tanggal
+
+                ORDER BY tanggal ASC
+            """
+
+            cursor.execute(query)
+
+            return cursor.fetchall()
+
+        except Exception as e:
+            print("Error mengambil grafik transaksi:", e)
+            return []
+
+        finally:
+            if cursor:
+                cursor.close()
+
+            if db:
+                db.close()

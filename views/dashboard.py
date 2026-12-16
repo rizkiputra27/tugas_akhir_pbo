@@ -1,7 +1,11 @@
+
 from PyQt5.QtWidgets import (
     QWidget, QLabel, QFrame, QVBoxLayout,
     QGridLayout, QTableWidget, QHeaderView
 )
+
+from matplotlib.figure import Figure
+from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg as FigureCanvas
 
 
 class DashboardView(QWidget):
@@ -19,7 +23,6 @@ class DashboardView(QWidget):
             font-weight: bold;
             color: #252525;
         """)
-
         layout.addWidget(judul)
 
         # Kartu informasi
@@ -38,6 +41,23 @@ class DashboardView(QWidget):
 
         layout.addLayout(kartu_layout)
 
+        # Judul grafik
+        judul_grafik = QLabel("Grafik Barang Masuk dan Keluar")
+        judul_grafik.setStyleSheet("""
+            font-size: 20px;
+            font-weight: bold;
+            color: #252525;
+        """)
+        layout.addWidget(judul_grafik)
+
+        # Grafik Matplotlib
+        self.figure = Figure(figsize=(8, 3))
+        self.canvas = FigureCanvas(self.figure)
+        self.canvas.setMinimumHeight(260)
+        self.canvas.setMaximumHeight(300)
+
+        layout.addWidget(self.canvas)
+
         # Judul tabel
         judul_tabel = QLabel("Informasi Stok Barang Menipis")
         judul_tabel.setStyleSheet("""
@@ -45,7 +65,6 @@ class DashboardView(QWidget):
             font-weight: bold;
             color: #252525;
         """)
-
         layout.addWidget(judul_tabel)
 
         # Tabel stok
@@ -86,7 +105,49 @@ class DashboardView(QWidget):
 
         layout.addWidget(self.tabel_stok)
 
-        layout.addStretch()
+    # Fungsi untuk menggambar grafik
+    def gambar_grafik(self, tanggal, barang_masuk, barang_keluar):
+
+        self.figure.clear()
+
+        ax = self.figure.add_subplot(111)
+
+        posisi = list(range(len(tanggal)))
+        lebar = 0.35
+
+        posisi_masuk = [x - lebar / 2 for x in posisi]
+        posisi_keluar = [x + lebar / 2 for x in posisi]
+
+        ax.bar(
+            posisi_masuk,
+            barang_masuk,
+            width=lebar,
+            label="Barang Masuk",
+            color="#2196A6"
+        )
+
+        ax.bar(
+            posisi_keluar,
+            barang_keluar,
+            width=lebar,
+            label="Barang Keluar",
+            color="#1F3F66"
+        )
+
+        ax.set_xticks(posisi)
+        ax.set_xticklabels(tanggal)
+
+        ax.set_ylabel("Jumlah Barang")
+        ax.set_xlabel("Tanggal")
+
+        ax.legend()
+        ax.grid(axis="y", linestyle="--", alpha=0.3)
+
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+
+        self.figure.tight_layout()
+        self.canvas.draw()
 
     # Fungsi membuat kartu
     def buat_kartu(self, nama):
@@ -123,3 +184,52 @@ class DashboardView(QWidget):
         isi.addWidget(label_jumlah)
 
         return kartu, label_jumlah
+
+    def gambar_grafik(self, tanggal, barang_masuk, barang_keluar):
+
+        self.figure.clear()
+
+        ax = self.figure.add_subplot(111)
+
+        posisi = list(range(len(tanggal)))
+        lebar = 0.35
+
+        posisi_masuk = [x - lebar / 2 for x in posisi]
+        posisi_keluar = [x + lebar / 2 for x in posisi]
+
+        # Grafik barang masuk
+        grafik_masuk = ax.bar(
+            posisi_masuk,
+            barang_masuk,
+            width=lebar,
+            label="Barang Masuk",
+            color="#2196A6"
+        )
+
+        # Grafik barang keluar
+        grafik_keluar = ax.bar(
+            posisi_keluar,
+            barang_keluar,
+            width=lebar,
+            label="Barang Keluar",
+            color="#1F3F66"
+        )
+
+        # Menampilkan angka di atas grafik
+        ax.bar_label(grafik_masuk, padding=3, fontsize=9)
+        ax.bar_label(grafik_keluar, padding=3, fontsize=9)
+
+        ax.set_xticks(posisi)
+        ax.set_xticklabels(tanggal)
+
+        ax.set_ylabel("Jumlah Barang")
+        ax.set_xlabel("Tanggal")
+
+        ax.legend()
+        ax.grid(axis="y", linestyle="--", alpha=0.3)
+
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+
+        self.figure.tight_layout()
+        self.canvas.draw()

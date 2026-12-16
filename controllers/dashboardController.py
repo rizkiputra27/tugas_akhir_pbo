@@ -1,6 +1,6 @@
 
 from PyQt5.QtWidgets import QTableWidgetItem
-from PyQt5.QtCore import Qt
+from datetime import date, timedelta
 
 
 class DashboardController:
@@ -17,6 +17,7 @@ class DashboardController:
 
         self.muat_ringkasan()
         self.muat_data_stok()
+        self.muat_grafik()
 
     # Memperbarui seluruh dashboard
     def update_dashboard(self):
@@ -71,3 +72,57 @@ class DashboardController:
             )
 
         self.view.tabel_stok.resizeRowsToContents()
+
+    # Mengisi grafik barang masuk dan keluar
+    def muat_grafik(self):
+
+        data = self.model.ambil_grafik_transaksi()
+
+        # Membuat daftar 7 tanggal terakhir
+        daftar_tanggal = [
+            date.today() - timedelta(days=i)
+            for i in range(6, -1, -1)
+        ]
+
+        # Nilai awal setiap tanggal adalah 0
+        data_masuk = {tanggal: 0 for tanggal in daftar_tanggal}
+        data_keluar = {tanggal: 0 for tanggal in daftar_tanggal}
+
+        # Memasukkan hasil query ke dictionary
+        for item in data:
+
+            tanggal = item["tanggal"]
+            jenis = item["jenis"]
+            total = int(item["total"] or 0)
+
+            if jenis == "Masuk" and tanggal in data_masuk:
+                data_masuk[tanggal] = total
+
+            elif jenis == "Keluar" and tanggal in data_keluar:
+                data_keluar[tanggal] = total
+
+        # Menyiapkan data untuk grafik
+        label_tanggal = [
+            tanggal.strftime("%d/%m")
+            for tanggal in daftar_tanggal
+        ]
+
+        jumlah_masuk = [
+            data_masuk[tanggal]
+            for tanggal in daftar_tanggal
+        ]
+
+        jumlah_keluar = [
+            data_keluar[tanggal]
+            for tanggal in daftar_tanggal
+        ]
+
+        # Mengirim data ke View
+        self.view.gambar_grafik(
+            label_tanggal,
+            jumlah_masuk,
+            jumlah_keluar
+        )
+
+
+
