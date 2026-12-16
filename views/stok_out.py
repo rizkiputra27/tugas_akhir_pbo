@@ -59,18 +59,6 @@ class StokOut(QWidget):
         completer_barang.setCompletionMode(QCompleter.PopupCompletion) # Munculkan popup daftar pilihan
         self.barang.setCompleter(completer_barang)
 
-        # Gudang
-        self.gudang = QComboBox()
-        self.gudang.setEditable(True)  # Mengizinkan ketik manual
-        self.gudang.setInsertPolicy(QComboBox.NoInsert)
-        self.gudang.lineEdit().setPlaceholderText("Pilih atau ketik nama gudang")
-
-        completer_gudang = QCompleter(self.gudang.model(), self.gudang)
-        completer_gudang.setCaseSensitivity(Qt.CaseInsensitive)  # Tidak peduli huruf besar/kecil
-        completer_gudang.setFilterMode(Qt.MatchContains)         # Mencari kecocokan di tengah/awal kata
-        completer_gudang.setCompletionMode(QCompleter.PopupCompletion) # Munculkan popup daftar pilihan
-        self.gudang.setCompleter(completer_gudang)
-
         # Jumlah
         self.jumlah = QLineEdit()
         self.jumlah.setPlaceholderText("Masukkan jumlah")
@@ -86,7 +74,6 @@ class StokOut(QWidget):
         input_list = [
             ("Tanggal", self.tanggal),
             ("Barang", self.barang),
-            ("Gudang", self.gudang),
             ("Jumlah", self.jumlah),
             ("Tujuan", self.tujuan),
             ("Keterangan", self.keterangan)
@@ -230,7 +217,6 @@ class StokOut(QWidget):
     def reset_form(self):
         self.tanggal.clear()
         self.barang.setCurrentIndex(0)
-        self.gudang.setCurrentIndex(0)
         self.jumlah.clear()
         self.tujuan.clear()
         self.keterangan.clear()

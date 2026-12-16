@@ -4,7 +4,6 @@ import traceback
 
 from models.getBarang import getBarang
 from models.supplier import SupplierModel
-from models.getGudang import getGudang
 
 class StokInController:
     def __init__(self, view, model,main_controller):
@@ -14,7 +13,6 @@ class StokInController:
             self.main_controller = main_controller
 
             self.getBarang = getBarang()
-            self.getGudang = getGudang()
             self.getSup = SupplierModel()
 
             self.muat_data_stokIn()
@@ -28,23 +26,15 @@ class StokInController:
     def muat_data_dropdown(self):
         # 1. Isi ComboBox Barang
         data = self.getBarang.ambil_barang()
-        data_gudang = self.getGudang.ambil_gudang()
         data_supplier = self.getSup.get_all()
         self.view.barang.clear()
         self.view.supplier.clear()
-        self.view.gudang.clear()
 
         for row in data:
             # Gunakan nama kolom dari database Anda
             self.view.barang.addItem(str(row['nama_barang']), row['id_barang'])
 
         self.view.barang.setCurrentIndex(-1)
-
-
-        for row in data_gudang:
-            self.view.gudang.addItem(str(row["nama"]), row["id_gd"])
-
-        self.view.gudang.setCurrentIndex(-1)
 
         for row in data_supplier:
             self.view.supplier.addItem(str(row["nama_supplier"]),row["id_supplier"])
@@ -112,32 +102,6 @@ class StokInController:
                 self.view,
                 "Peringatan",
                 "ID Supplier tidak ditemukan!"
-            )
-            return
-        
-        # Validasi Gudang
-        teks_gudang = self.view.gudang.currentText().strip()
-
-        index_gudang = self.view.gudang.findText(
-            teks_gudang,
-            Qt.MatchExactly | Qt.MatchCaseSensitive
-        )
-
-        if index_gudang == -1:
-            QMessageBox.warning(
-                self.view,
-                "Peringatan",
-                "Gudang tidak ditemukan di daftar!"
-            )
-            return
-
-        id_gudang = self.view.gudang.itemData(index_gudang)
-
-        if id_gudang is None:
-            QMessageBox.warning(
-                self.view,
-                "Peringatan",
-                "ID Gudang tidak ditemukan!"
             )
             return
         
@@ -226,7 +190,6 @@ class StokInController:
     def kosongkan_form(self):
         self.view.barang.setCurrentIndex(-1)
         self.view.supplier.setCurrentIndex(-1)
-        self.view.gudang.setCurrentIndex(-1)
 
         self.view.jumlah.clear()
         self.view.keterangan.clear()

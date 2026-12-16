@@ -67,17 +67,6 @@ class StokIn(QWidget):
         completer_supplier.setCompletionMode(QCompleter.PopupCompletion) # Munculkan popup daftar pilihan
         self.supplier.setCompleter(completer_supplier)
 
-        self.gudang = QComboBox()
-        self.gudang.setEditable(True)  # Mengizinkan ketik manual
-        self.gudang.setInsertPolicy(QComboBox.NoInsert)
-        self.gudang.lineEdit().setPlaceholderText("Pilih atau ketik nama gudang")
-
-        completer_gudang = QCompleter(self.gudang.model(), self.gudang)
-        completer_gudang.setCaseSensitivity(Qt.CaseInsensitive)  # Tidak peduli huruf besar/kecil
-        completer_gudang.setFilterMode(Qt.MatchContains)         # Mencari kecocokan di tengah/awal kata
-        completer_gudang.setCompletionMode(QCompleter.PopupCompletion) # Munculkan popup daftar pilihan
-        self.gudang.setCompleter(completer_gudang)
-
         self.jumlah = QLineEdit()
         self.jumlah.setPlaceholderText("Masukkan jumlah barang yang masuk")
 
@@ -88,7 +77,6 @@ class StokIn(QWidget):
             self.tanggal,
             self.barang,
             self.supplier,
-            self.gudang,
             self.jumlah,
             self.keterangan
         ]
@@ -97,7 +85,6 @@ class StokIn(QWidget):
             "Tanggal",
             "Barang",
             "Supplier",
-            "Gudang",
             "Jumlah",
             "Keterangan"
         ]

@@ -18,7 +18,6 @@ class getOut:
                     u.username,
                     bk.tanggal,
                     b.nama_barang,
-                    g.nama,
                     bk.jumlah,
                     bk.tujuan,
                     bk.keterangan
@@ -27,8 +26,6 @@ class getOut:
                     ON bk.id_user = u.id_user
                 JOIN barang b
                     ON bk.id_barang = b.id_barang
-                JOIN gudang g
-                    ON bk.id_gd = g.id_gd
                 ORDER BY bk.id_keluar DESC
             """
 

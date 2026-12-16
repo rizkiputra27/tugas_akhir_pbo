@@ -2,7 +2,6 @@ from PyQt5.QtWidgets import QMessageBox, QTableWidgetItem
 from PyQt5.QtCore import Qt
 
 from models.getBarang import getBarang
-from models.getGudang import getGudang
 
 
 class StokOutController:
@@ -12,7 +11,6 @@ class StokOutController:
         self.main_controller = main_controller
 
         self.getBarang = getBarang()
-        self.getGudang = getGudang()
 
         self.muat_data_stokOut()
         self.muat_data_dropdown()
@@ -22,12 +20,10 @@ class StokOutController:
 
 
     def muat_data_dropdown(self):
-        # 1. Mengambil data barang dan gudang
+        # 1. Mengambil data barang
         data = self.getBarang.ambil_barang()
-        data_gudang = self.getGudang.ambil_gudang()
 
         self.view.barang.clear()
-        self.view.gudang.clear()
 
         # 2. Mengisi ComboBox Barang
         for row in data:
@@ -37,15 +33,6 @@ class StokOutController:
             )
 
         self.view.barang.setCurrentIndex(-1)
-
-        # 3. Mengisi ComboBox Gudang
-        for row in data_gudang:
-            self.view.gudang.addItem(
-                str(row["nama"]),
-                row["id_gd"]
-            )
-
-        self.view.gudang.setCurrentIndex(-1)
 
 
     def barang_keluar(self):
@@ -80,32 +67,6 @@ class StokOutController:
             )
             return
 
-        # Validasi Gudang
-        teks_gudang = self.view.gudang.currentText().strip()
-
-        index_gudang = self.view.gudang.findText(
-            teks_gudang,
-            Qt.MatchExactly | Qt.MatchCaseSensitive
-        )
-
-        if index_gudang == -1:
-            QMessageBox.warning(
-                self.view,
-                "Peringatan",
-                "Gudang tidak ditemukan di daftar!"
-            )
-            return
-
-        id_gudang = self.view.gudang.itemData(index_gudang)
-
-        if id_gudang is None:
-            QMessageBox.warning(
-                self.view,
-                "Peringatan",
-                "ID Gudang tidak ditemukan!"
-            )
-            return
-
         # Validasi Form
         if not tanggal or not jumlah or not tujuan or not keterangan:
             QMessageBox.warning(
@@ -130,7 +91,6 @@ class StokOutController:
             insert_stok = self.model.tambah_barang_keluar(
                 tanggal,
                 id_barang,
-                id_gudang,
                 stokKeluar,
                 tujuan,
                 keterangan
@@ -209,7 +169,6 @@ class StokOutController:
     def kosongkan_form(self):
 
         self.view.barang.setCurrentIndex(-1)
-        self.view.gudang.setCurrentIndex(-1)
 
         self.view.jumlah.clear()
         self.view.tujuan.clear()
