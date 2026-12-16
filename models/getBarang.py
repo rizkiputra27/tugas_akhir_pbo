@@ -40,8 +40,8 @@ class getBarang:
                 db.close()
 
 
-    def tambahBarang(self, kategori, nama, satuan, gudang, stok, stok_minimum):
-
+# Ubah baris pertama fungsi ini menjadi:
+    def tambahBarang(self, kategori, nama, satuan, stok, stok_minimum, gudang):
         db = koneksi()
         cursor = None
 

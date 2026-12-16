@@ -43,7 +43,7 @@ class getOut:
                 db.close()
 
 
-    def tambah_barang_keluar(self, tanggal, id_barang, id_gd, jumlah, tujuan, keterangan):
+    def tambah_barang_keluar(self, tanggal, id_barang, jumlah, tujuan, keterangan):
         db = koneksi()
         cursor = None
 
@@ -73,15 +73,14 @@ class getOut:
             # Menyimpan barang keluar
             query = """
                 INSERT INTO barang_keluar
-                (id_user, tanggal, id_barang, id_gd, jumlah, tujuan, keterangan)
-                VALUES (%s, %s, %s, %s, %s, %s, %s)
+                (id_user, tanggal, id_barang, jumlah, tujuan, keterangan)
+                VALUES (%s, %s, %s, %s, %s, %s)
             """
 
             data = (
                 self.id_user,
                 tanggal,
                 id_barang,
-                id_gd,
                 jumlah,
                 tujuan,
                 keterangan
