@@ -4,9 +4,10 @@ import traceback
 
 
 class BarangController:
-    def __init__(self, view, model):
+    def __init__(self, view, model,main_controller):
         self.view = view
         self.model = model
+        self.main_controller = main_controller
 
         # Menghubungkan tombol
         self.view.btn_simpan.clicked.connect(self.tambah_barang)
@@ -72,6 +73,7 @@ class BarangController:
 
                 self.kosongkan_form()
                 self.load_data()
+                self.main_controller.controller_dashboard.update_dashboard()
 
             else:
                 QMessageBox.warning(

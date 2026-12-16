@@ -1,5 +1,7 @@
+
 from PyQt5.QtWidgets import QTableWidgetItem
 from PyQt5.QtCore import Qt
+
 
 class DashboardController:
 
@@ -10,13 +12,16 @@ class DashboardController:
 
         self.muat_dashboard()
 
-
     # Memuat seluruh dashboard
     def muat_dashboard(self):
 
         self.muat_ringkasan()
         self.muat_data_stok()
 
+    # Memperbarui seluruh dashboard
+    def update_dashboard(self):
+
+        self.muat_dashboard()
 
     # Mengisi kartu informasi
     def muat_ringkasan(self):
@@ -30,7 +35,6 @@ class DashboardController:
         self.view.nilai_stok.setText(str(data["total_stok"]))
         self.view.nilai_menipis.setText(str(data["stok_menipis"]))
         self.view.nilai_gudang.setText(str(data["total_gudang"]))
-
 
     # Mengisi tabel informasi stok
     def muat_data_stok(self):

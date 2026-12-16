@@ -6,9 +6,10 @@ from models.getGudang import getGudang
 
 
 class StokOutController:
-    def __init__(self, view, model):
+    def __init__(self, view, model,main_controller):
         self.view = view
         self.model = model
+        self.main_controller = main_controller
 
         self.getBarang = getBarang()
         self.getGudang = getGudang()
@@ -144,6 +145,7 @@ class StokOutController:
 
                 self.kosongkan_form()
                 self.muat_data_stokOut()
+                self.main_controller.controller_dashboard.update_dashboard()
 
             else:
                 QMessageBox.warning(

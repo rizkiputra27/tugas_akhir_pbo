@@ -7,10 +7,12 @@ from models.supplier import SupplierModel
 from models.getGudang import getGudang
 
 class StokInController:
-    def __init__(self, view, model):
+    def __init__(self, view, model,main_controller):
         try:
             self.view = view
             self.model = model
+            self.main_controller = main_controller
+
             self.getBarang = getBarang()
             self.getGudang = getGudang()
             self.getSup = SupplierModel()
@@ -173,6 +175,7 @@ class StokInController:
                     "Data berhasil disimpan"
                 )
                 self.muat_data_stokIn()
+                self.main_controller.controller_dashboard.update_dashboard()
             else:
                 QMessageBox.warning(
                     self.view,
