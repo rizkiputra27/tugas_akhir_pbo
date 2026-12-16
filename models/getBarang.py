@@ -10,19 +10,18 @@ class getBarang:
             cursor = db.cursor(dictionary=True)
 
             query = """
-                    SELECT
-                        b.id_barang,
-                        b.id_kategori,
-                        b.nama_barang,
-                        b.satuan,
-                        b.stok,
-                        b.stok_minimum,
-                        g.nama AS gudang
-                    FROM barang b
-                    LEFT JOIN gudang g
-                        ON b.gudang = g.id_gd
-                """
-            cursor.execute(query)
+                SELECT
+                    b.id_barang,
+                    b.id_kategori,
+                    b.nama_barang,
+                    b.satuan,
+                    b.stok,
+                    b.stok_minimum,
+                    g.nama AS gudang
+                FROM barang b
+                LEFT JOIN gudang g
+                    ON b.gudang = g.id_gd
+            """
 
             cursor.execute(query)
             hasil = cursor.fetchall()
