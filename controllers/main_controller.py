@@ -49,7 +49,8 @@ class MainController:
             # Controller Barang
             self.barang_controller = BarangController(
                 view=self.view.master_barang,
-                model=getBarang()
+                model=getBarang(),
+                main_controller = self
             )
 
             # Controller Gudang
