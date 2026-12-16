@@ -339,7 +339,7 @@ class BarangController:
             # Mencegah data dropdown bertambah berulang
             self.view.gudang.clear()
 
-            data_gudang = self.getGudang.ambil_gudang()
+            data_gudang = self.getGudang.ambil_gudang_barang()
 
             for row in data_gudang:
 

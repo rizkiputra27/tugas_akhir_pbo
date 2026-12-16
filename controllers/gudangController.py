@@ -3,9 +3,10 @@ from PyQt5.QtWidgets import QMessageBox
 
 
 class GudangController:
-    def __init__(self, view, model):
+    def __init__(self, view, model,main_controller):
         self.view = view
         self.model = model
+        self.main_controller = main_controller
 
         self.view.btn_simpan.clicked.connect(
             self.tambah_gudang
@@ -158,6 +159,7 @@ class GudangController:
                     )
     
                     self.kosongkan_form()
+                    self.main_controller.barang_controller.muat_data_dropdown()
                     self.load_data()
     
                 else:

@@ -106,48 +106,6 @@ class DashboardView(QWidget):
         layout.addWidget(self.tabel_stok)
 
     # Fungsi untuk menggambar grafik
-    def gambar_grafik(self, tanggal, barang_masuk, barang_keluar):
-
-        self.figure.clear()
-
-        ax = self.figure.add_subplot(111)
-
-        posisi = list(range(len(tanggal)))
-        lebar = 0.35
-
-        posisi_masuk = [x - lebar / 2 for x in posisi]
-        posisi_keluar = [x + lebar / 2 for x in posisi]
-
-        ax.bar(
-            posisi_masuk,
-            barang_masuk,
-            width=lebar,
-            label="Barang Masuk",
-            color="#2196A6"
-        )
-
-        ax.bar(
-            posisi_keluar,
-            barang_keluar,
-            width=lebar,
-            label="Barang Keluar",
-            color="#1F3F66"
-        )
-
-        ax.set_xticks(posisi)
-        ax.set_xticklabels(tanggal)
-
-        ax.set_ylabel("Jumlah Barang")
-        ax.set_xlabel("Tanggal")
-
-        ax.legend()
-        ax.grid(axis="y", linestyle="--", alpha=0.3)
-
-        ax.spines["top"].set_visible(False)
-        ax.spines["right"].set_visible(False)
-
-        self.figure.tight_layout()
-        self.canvas.draw()
 
     # Fungsi membuat kartu
     def buat_kartu(self, nama):

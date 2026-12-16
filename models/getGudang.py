@@ -8,7 +8,7 @@ class getGudang:
         try:
             cursor = db.cursor(dictionary=True)
 
-            query = "SELECT * FROM gudang"
+            query = "select * from gudang"
             cursor.execute(query)
 
             hasil = cursor.fetchall()
@@ -22,6 +22,33 @@ class getGudang:
 
             if db is not None and db.is_connected():
                 db.close()
+
+    def ambil_gudang_barang(self):
+        db = koneksi()
+        cursor = None
+
+        try:
+            cursor = db.cursor(dictionary=True)
+
+            query = """
+                SELECT id_gd, nama
+                FROM gudang
+                WHERE status = 'aktif'
+            """
+            cursor.execute(query)
+
+            hasil = cursor.fetchall()
+            return hasil
+        except Exception as e:
+            print(e)
+            return []
+        finally:
+            if cursor is not None:
+                cursor.close()
+
+            if db is not None and db.is_connected():
+                db.close()
+
 
     def tambahGudang(self, nama, alamat, status):
         db = koneksi()

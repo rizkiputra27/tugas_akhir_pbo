@@ -56,7 +56,8 @@ class MainController:
             # Controller Gudang
             self.gudang_controller = GudangController(
                 view=self.view.manajemen_gud,
-                model=getGudang()
+                model=getGudang(),
+                main_controller = self
             )
 
             # Controller Dashboard
