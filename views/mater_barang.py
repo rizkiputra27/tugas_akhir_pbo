@@ -70,6 +70,9 @@ class MasterBarang(QWidget):
             "set"
         ])
 
+        self.gudang = QComboBox()
+        self.gudang.setPlaceholderText("Masukkan gudang")
+
         # Stok
         self.stok = QLineEdit()
         self.stok.setPlaceholderText(
@@ -87,14 +90,16 @@ class MasterBarang(QWidget):
             self.kategori,
             self.nama_barang,
             self.satuan,
-            self.stok_min
+            self.stok_min,
+            self.gudang
         ]
 
         label_input = [
             "Kategori",
             "Nama",
             "Satuan",
-            "Stok Minimum"
+            "Stok Minimum",
+            "Gudang"
         ]
 
         for i in range(len(input_list)):
@@ -198,14 +203,15 @@ class MasterBarang(QWidget):
         self.tabel = QTableWidget()
         self.tabel.setColumnCount(5)
 
-        self.tabel.setColumnCount(5)
+        self.tabel.setColumnCount(6)
 
         self.tabel.setHorizontalHeaderLabels([
             "ID",
             "Kategori",
             "Nama Barang",
             "Satuan",
-            "Stok Minimum"
+            "Stok Minimum",
+            "Gudang"
         ])
 
         self.tabel.horizontalHeader().setSectionResizeMode(
@@ -275,6 +281,7 @@ class MasterBarang(QWidget):
         self.nama_barang.setText(_teks(2))
         self.satuan.setCurrentText(_teks(3))
         self.stok_min.setText(_teks(4))
+        self.gudang.setCurrentText(_teks(5))
 
     # Mengisi Tabel dari Database
     
@@ -294,7 +301,8 @@ class MasterBarang(QWidget):
                 row_data.get("id_kategori"),
                 row_data.get("nama_barang"),
                 row_data.get("satuan"),
-                row_data.get("stok_minimum")
+                row_data.get("stok_minimum"),
+                row_data.get("gudang")
             ]
 
             for col_idx, val in enumerate(data):
