@@ -10,18 +10,19 @@ class getBarang:
             cursor = db.cursor(dictionary=True)
 
             query = """
-                SELECT
-                    b.id_barang,
-                    b.id_kategori,
-                    b.nama_barang,
-                    g.nama AS nama_gudang,
-                    b.satuan,
-                    b.stok,
-                    b.stok_minimum
-                FROM barang b
-                LEFT JOIN gudang g ON b.id_gd = g.id_gd
-                ORDER BY b.id_barang ASC
-            """
+                    SELECT
+                        b.id_barang,
+                        b.id_kategori,
+                        b.nama_barang,
+                        b.satuan,
+                        b.stok,
+                        b.stok_minimum,
+                        g.nama AS gudang
+                    FROM barang b
+                    LEFT JOIN gudang g
+                        ON b.gudang = g.id_gd
+                """
+            cursor.execute(query)
 
             cursor.execute(query)
             hasil = cursor.fetchall()
@@ -40,7 +41,7 @@ class getBarang:
                 db.close()
 
 
-    def tambahBarang(self, kategori, nama, satuan, stok, stok_minimum):
+    def tambahBarang(self, kategori, nama, satuan, gudang, stok, stok_minimum):
 
         db = koneksi()
         cursor = None
@@ -50,8 +51,8 @@ class getBarang:
 
             query = """
                 INSERT INTO barang
-                (id_kategori, nama_barang, satuan, stok, stok_minimum)
-                VALUES (%s, %s, %s, %s, %s)
+                (id_kategori, nama_barang, satuan, stok, stok_minimum, gudang)
+                VALUES (%s, %s, %s, %s, %s, %s)
             """
 
             data = (
@@ -59,7 +60,8 @@ class getBarang:
                 nama,
                 satuan,
                 stok,
-                stok_minimum
+                stok_minimum,
+                gudang
             )
 
             cursor.execute(query, data)
@@ -82,7 +84,7 @@ class getBarang:
                 db.close()
     
     
-    def updateBarang(self, id_barang, nama, satuan, stok_minimum):
+    def updateBarang(self, id_barang, nama, satuan, stok_minimum, gudang):
 
         db = koneksi()
         cursor = None
@@ -94,7 +96,8 @@ class getBarang:
                 UPDATE barang
                 SET nama_barang = %s,
                     satuan = %s,
-                    stok_minimum = %s
+                    stok_minimum = %s,
+                    gudang = %s
                 WHERE id_barang = %s
             """
 
@@ -102,6 +105,7 @@ class getBarang:
                 nama,
                 satuan,
                 stok_minimum,
+                gudang,
                 id_barang
             )
 

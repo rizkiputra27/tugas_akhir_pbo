@@ -1,21 +1,29 @@
 
+from PyQt5.QtCore import Qt
 from PyQt5.QtWidgets import QMessageBox
 import traceback
 
+from models.getGudang import getGudang
+
 
 class BarangController:
-    def __init__(self, view, model,main_controller):
+
+    def __init__(self, view, model, main_controller):
+
         self.view = view
         self.model = model
         self.main_controller = main_controller
+
+        self.getGudang = getGudang()
 
         # Menghubungkan tombol
         self.view.btn_simpan.clicked.connect(self.tambah_barang)
         self.view.btn_edit.clicked.connect(self.edit_barang)
         self.view.btn_hapus.clicked.connect(self.hapus_barang)
 
-        # Memuat data ketika halaman dibuka
+        # Memuat data
         self.load_data()
+        self.muat_data_dropdown()
 
     # =========================
     # TAMBAH BARANG
@@ -27,6 +35,16 @@ class BarangController:
         satuan = self.view.satuan.currentText()
         stok_string = str(0)
         stokMin_string = self.view.stok_min.text().strip()
+
+        id_gudang = self.view.gudang.currentData()
+
+        if id_gudang is None:
+            QMessageBox.warning(
+                self.view,
+                "Peringatan",
+                "Pilih gudang terlebih dahulu"
+            )
+            return
 
         if not nama or not stokMin_string:
             QMessageBox.warning(
@@ -45,6 +63,7 @@ class BarangController:
             return
 
         try:
+
             stok = int(stok_string)
             stokMin = int(stokMin_string)
 
@@ -61,10 +80,12 @@ class BarangController:
                 nama,
                 satuan,
                 stok,
-                stokMin
+                stokMin,
+                id_gudang
             )
 
             if insert_barang:
+
                 QMessageBox.information(
                     self.view,
                     "Informasi",
@@ -73,9 +94,12 @@ class BarangController:
 
                 self.kosongkan_form()
                 self.load_data()
+
+                # Update dashboard
                 self.main_controller.controller_dashboard.update_dashboard()
 
             else:
+
                 QMessageBox.warning(
                     self.view,
                     "Informasi",
@@ -83,6 +107,7 @@ class BarangController:
                 )
 
         except ValueError:
+
             QMessageBox.warning(
                 self.view,
                 "Peringatan",
@@ -90,10 +115,13 @@ class BarangController:
             )
 
         except Exception as e:
+
+            traceback.print_exc()
+
             QMessageBox.critical(
                 self.view,
                 "Kesalahan",
-                traceback.print_exc() 
+                str(e)
             )
 
     # =========================
@@ -102,8 +130,8 @@ class BarangController:
     def load_data(self):
 
         try:
-            data = self.model.ambil_barang()
 
+            data = self.model.ambil_barang()
 
             if isinstance(data, str):
                 raise Exception(data)
@@ -116,11 +144,13 @@ class BarangController:
             )
 
         except Exception as e:
+
+            traceback.print_exc()
+
             QMessageBox.critical(
                 self.view,
                 "Kesalahan",
-                f"Gagal memuat data barang: {e}",
-                traceback.print_exc() 
+                f"Gagal memuat data barang: {e}"
             )
 
     # =========================
@@ -131,6 +161,7 @@ class BarangController:
         id_barang = self.view.selected_id_barang
 
         if id_barang is None:
+
             QMessageBox.warning(
                 self.view,
                 "Peringatan",
@@ -142,7 +173,11 @@ class BarangController:
         satuan = self.view.satuan.currentText()
         stok_min_string = self.view.stok_min.text().strip()
 
+        # Mengambil ID gudang, bukan nama gudang
+        id_gudang = self.view.gudang.currentData()
+
         if not nama or not stok_min_string:
+
             QMessageBox.warning(
                 self.view,
                 "Peringatan",
@@ -150,10 +185,21 @@ class BarangController:
             )
             return
 
+        if id_gudang is None:
+
+            QMessageBox.warning(
+                self.view,
+                "Peringatan",
+                "Pilih gudang terlebih dahulu"
+            )
+            return
+
         try:
+
             stok_min = int(stok_min_string)
 
             if stok_min <= 0:
+
                 QMessageBox.warning(
                     self.view,
                     "Peringatan",
@@ -176,10 +222,12 @@ class BarangController:
                 id_barang,
                 nama,
                 satuan,
-                stok_min
+                stok_min,
+                id_gudang
             )
 
             if berhasil:
+
                 QMessageBox.information(
                     self.view,
                     "Berhasil",
@@ -189,7 +237,11 @@ class BarangController:
                 self.kosongkan_form()
                 self.load_data()
 
+                # Update dashboard
+                self.main_controller.controller_dashboard.update_dashboard()
+
             else:
+
                 QMessageBox.warning(
                     self.view,
                     "Gagal",
@@ -197,6 +249,7 @@ class BarangController:
                 )
 
         except ValueError:
+
             QMessageBox.warning(
                 self.view,
                 "Peringatan",
@@ -204,11 +257,13 @@ class BarangController:
             )
 
         except Exception as e:
+
+            traceback.print_exc()
+
             QMessageBox.critical(
                 self.view,
                 "Kesalahan",
-                str(e),
-                traceback.print_exc() 
+                str(e)
             )
 
     # =========================
@@ -219,6 +274,7 @@ class BarangController:
         id_barang = self.view.selected_id_barang
 
         if id_barang is None:
+
             QMessageBox.warning(
                 self.view,
                 "Peringatan",
@@ -238,9 +294,11 @@ class BarangController:
             return
 
         try:
+
             berhasil = self.model.hapusBarang(id_barang)
 
             if berhasil:
+
                 QMessageBox.information(
                     self.view,
                     "Berhasil",
@@ -250,7 +308,11 @@ class BarangController:
                 self.kosongkan_form()
                 self.load_data()
 
+                # Update dashboard
+                self.main_controller.controller_dashboard.update_dashboard()
+
             else:
+
                 QMessageBox.warning(
                     self.view,
                     "Gagal",
@@ -258,11 +320,44 @@ class BarangController:
                 )
 
         except Exception as e:
+
+            traceback.print_exc()
+
             QMessageBox.critical(
                 self.view,
                 "Kesalahan",
-                str(e),
-                traceback.print_exc() 
+                str(e)
+            )
+
+    # =========================
+    # DROPDOWN GUDANG
+    # =========================
+    def muat_data_dropdown(self):
+
+        try:
+
+            # Mencegah data dropdown bertambah berulang
+            self.view.gudang.clear()
+
+            data_gudang = self.getGudang.ambil_gudang()
+
+            for row in data_gudang:
+
+                self.view.gudang.addItem(
+                    str(row["nama"]),
+                    row["id_gd"]
+                )
+
+            self.view.gudang.setCurrentIndex(-1)
+
+        except Exception as e:
+
+            traceback.print_exc()
+
+            QMessageBox.critical(
+                self.view,
+                "Kesalahan",
+                f"Gagal memuat dropdown gudang: {e}"
             )
 
     # =========================
@@ -275,5 +370,7 @@ class BarangController:
 
         self.view.selected_id_barang = None
         self.view.selected_id_kategori = None
+
+        self.view.gudang.setCurrentIndex(-1)
 
         self.view.tabel.clearSelection()
