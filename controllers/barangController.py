@@ -28,16 +28,29 @@ class BarangController:
     # =========================
     # TAMBAH BARANG
     # =========================
+    
     def tambah_barang(self):
 
+        # Mengambil data dari View
+        kd_brg = self.view.kode_barang.text().strip().upper()
         kategori = self.view.kategori.currentText()
         nama = self.view.nama_barang.text().strip()
         satuan = self.view.satuan.currentText()
-        stok_string = str(0)
+        stok_string = "0"
         stokMin_string = self.view.stok_min.text().strip()
 
         id_gudang = self.view.gudang.currentData()
 
+        # Validasi kode barang
+        if not kd_brg:
+            QMessageBox.warning(
+                self.view,
+                "Peringatan",
+                "Kode barang harus diisi"
+            )
+            return
+
+        # Validasi gudang
         if id_gudang is None:
             QMessageBox.warning(
                 self.view,
@@ -46,6 +59,7 @@ class BarangController:
             )
             return
 
+        # Validasi input
         if not nama or not stokMin_string:
             QMessageBox.warning(
                 self.view,
@@ -75,7 +89,9 @@ class BarangController:
                 )
                 return
 
+            # Mengirim data ke Model
             insert_barang = self.model.tambahBarang(
+                kd_brg,
                 kategori,
                 nama,
                 satuan,
@@ -89,7 +105,7 @@ class BarangController:
                 QMessageBox.information(
                     self.view,
                     "Informasi",
-                    "Barang berhasil ditambahkan"
+                    "Barang berhasil ditambahkan beserta QR Code"
                 )
 
                 self.kosongkan_form()
@@ -103,7 +119,7 @@ class BarangController:
                 QMessageBox.warning(
                     self.view,
                     "Informasi",
-                    "Barang gagal ditambahkan"
+                    "Barang gagal ditambahkan. Periksa kode barang apakah sudah digunakan."
                 )
 
         except ValueError:
@@ -168,6 +184,7 @@ class BarangController:
                 "Pilih barang dari tabel terlebih dahulu"
             )
             return
+        kd_brg = self.view.kode_barang.text().strip().upper()
 
         nama = self.view.nama_barang.text().strip()
         satuan = self.view.satuan.currentText()
@@ -218,8 +235,10 @@ class BarangController:
             if konfirmasi != QMessageBox.Yes:
                 return
 
+
             berhasil = self.model.updateBarang(
                 id_barang,
+                kd_brg,
                 nama,
                 satuan,
                 stok_min,
@@ -363,8 +382,10 @@ class BarangController:
     # =========================
     # KOSONGKAN FORM
     # =========================
+
     def kosongkan_form(self):
 
+        self.view.kode_barang.clear()
         self.view.nama_barang.clear()
         self.view.stok_min.clear()
 
@@ -373,4 +394,8 @@ class BarangController:
 
         self.view.gudang.setCurrentIndex(-1)
 
+        # Menghilangkan pilihan pada tabel
         self.view.tabel.clearSelection()
+
+        # Mengosongkan preview QR Code
+        self.view.tampilkan_qrcode(None, None)

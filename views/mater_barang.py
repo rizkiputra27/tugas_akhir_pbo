@@ -6,6 +6,7 @@ from PyQt5.QtWidgets import (
     QAbstractItemView
 )
 from PyQt5.QtCore import Qt
+from PyQt5.QtGui import QPixmap
 
 
 class MasterBarang(QWidget):
@@ -42,6 +43,12 @@ class MasterBarang(QWidget):
         form.setHorizontalSpacing(20)
         form.setVerticalSpacing(12)
 
+        # Kode Barang
+        self.kode_barang = QLineEdit()
+        self.kode_barang.textChanged.connect(lambda text: self.kode_barang.setText(text.upper()))
+        self.kode_barang.setPlaceholderText(
+            "Masukkan nama barang"
+        )
         # Kategori
         self.kategori = QComboBox()
         self.kategori.addItems([
@@ -87,6 +94,7 @@ class MasterBarang(QWidget):
 
         # Daftar Input
         input_list = [
+            self.kode_barang,
             self.kategori,
             self.nama_barang,
             self.satuan,
@@ -95,6 +103,7 @@ class MasterBarang(QWidget):
         ]
 
         label_input = [
+            "Kode Barang",
             "Kategori",
             "Nama",
             "Satuan",
@@ -126,6 +135,62 @@ class MasterBarang(QWidget):
             form.addWidget(input_list[i], i, 1)
 
         form.setColumnStretch(1, 1)
+
+        # Frame QR Code
+        qr_frame = QFrame()
+
+        qr_frame.setStyleSheet("""
+            QFrame {
+                background-color: white;
+                border: 1px solid #D0D0D0;
+                border-radius: 12px;
+            }
+        """)
+
+        qr_layout = QVBoxLayout(qr_frame)
+        qr_layout.setContentsMargins(15, 20, 15, 20)
+        qr_layout.setSpacing(12)
+
+        # Judul QR
+        judul_qr = QLabel("QR Code Barang")
+        judul_qr.setAlignment(Qt.AlignCenter)
+
+        judul_qr.setStyleSheet("""
+            font-size: 19px;
+            font-weight: bold;
+            color: #252525;
+            border: none;
+        """)
+
+        # Preview QR
+        self.qr_code = QLabel("Pilih barang")
+        self.qr_code.setAlignment(Qt.AlignCenter)
+        self.qr_code.setMinimumSize(200, 200)
+
+        self.qr_code.setStyleSheet("""
+            QLabel {
+                background-color: #FAFAFA;
+                border: 1px dashed #BDBDBD;
+                border-radius: 8px;
+                color: #888888;
+                font-size: 15px;
+            }
+        """)
+
+        # Kode Barang
+        self.label_kode_qr = QLabel("Kode: -")
+        self.label_kode_qr.setAlignment(Qt.AlignCenter)
+
+        self.label_kode_qr.setStyleSheet("""
+            font-size: 15px;
+            font-weight: bold;
+            color: #1F3F66;
+            border: none;
+        """)
+
+        qr_layout.addWidget(judul_qr)
+        qr_layout.addWidget(self.qr_code, 1)
+        qr_layout.addWidget(self.label_kode_qr)
 
         # Tombol Tambah
         
@@ -188,7 +253,14 @@ class MasterBarang(QWidget):
         form.addLayout(tombol, 6, 0, 1, 2)
 
 
-        layout.addWidget(frameInput)
+        # Container Form dan QR Code
+        container_input = QHBoxLayout()
+        container_input.setSpacing(18)
+
+        container_input.addWidget(frameInput, 3)
+        container_input.addWidget(qr_frame, 1)
+
+        layout.addLayout(container_input)
 
         # Tabel
         judul_tabel = QLabel("Daftar Barang")
@@ -203,10 +275,11 @@ class MasterBarang(QWidget):
         self.tabel = QTableWidget()
         self.tabel.setColumnCount(5)
 
-        self.tabel.setColumnCount(6)
+        self.tabel.setColumnCount(7)
 
         self.tabel.setHorizontalHeaderLabels([
             "ID",
+            "Kode Barang",
             "Kategori",
             "Nama Barang",
             "Satuan",
@@ -270,18 +343,29 @@ class MasterBarang(QWidget):
             int(id_teks) if id_teks.isdigit() else None
         )
 
-        kategori_teks = _teks(1)
+        self.kode_barang.setText(_teks(1))
 
-        self.selected_id_kategori = (
-            int(kategori_teks)
-            if kategori_teks.isdigit()
-            else None
+        kategori_teks = _teks(2)
+
+        self.selected_id_kategori = kategori_teks or None
+        
+        self.nama_barang.setText(_teks(3))
+        self.satuan.setCurrentText(_teks(4))
+        self.stok_min.setText(_teks(5))
+        self.gudang.setCurrentText(_teks(6))
+
+        # Mengambil gambar QR dari tabel
+        item_id = self.tabel.item(row, 0)
+
+        gambar_qr = item_id.data(Qt.UserRole)
+
+        kode_barang = _teks(1)
+
+        # Menampilkan QR Code
+        self.tampilkan_qrcode(
+            gambar_qr,
+            kode_barang
         )
-
-        self.nama_barang.setText(_teks(2))
-        self.satuan.setCurrentText(_teks(3))
-        self.stok_min.setText(_teks(4))
-        self.gudang.setCurrentText(_teks(5))
 
     # Mengisi Tabel dari Database
     
@@ -298,6 +382,7 @@ class MasterBarang(QWidget):
 
             data = [
                 row_data.get("id_barang"),
+                row_data.get("kode_barang"),
                 row_data.get("id_kategori"),
                 row_data.get("nama_barang"),
                 row_data.get("satuan"),
@@ -312,6 +397,40 @@ class MasterBarang(QWidget):
                 item = QTableWidgetItem(teks)
 
                 if col_idx == 0:
+
                     item.setTextAlignment(Qt.AlignCenter)
 
+                    # Simpan gambar QR Code
+                    item.setData(
+                        Qt.UserRole,
+                        row_data.get("qr_code")
+                    )
+
                 self.tabel.setItem(row_idx, col_idx, item)
+
+    def tampilkan_qrcode(self, gambar_qr, kode_barang):
+        if gambar_qr:
+
+            pixmap = QPixmap()
+
+            pixmap.loadFromData(bytes(gambar_qr))
+
+            self.qr_code.setPixmap(
+                pixmap.scaled(
+                    180,
+                    180,
+                    Qt.KeepAspectRatio,
+                    Qt.SmoothTransformation
+                )
+            )
+
+            self.label_kode_qr.setText(
+                f"Kode: {kode_barang}"
+            )
+
+        else:
+
+            self.qr_code.clear()
+            self.qr_code.setText("QR Code tidak tersedia")
+
+            self.label_kode_qr.setText("Kode: -")
