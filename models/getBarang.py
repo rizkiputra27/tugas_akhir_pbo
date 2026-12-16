@@ -9,9 +9,21 @@ class getBarang:
         try:
             cursor = db.cursor(dictionary=True)
 
-            query = "SELECT * FROM barang"
-            cursor.execute(query)
+            query = """
+                SELECT
+                    b.id_barang,
+                    b.id_kategori,
+                    b.nama_barang,
+                    g.nama AS nama_gudang,
+                    b.satuan,
+                    b.stok,
+                    b.stok_minimum
+                FROM barang b
+                LEFT JOIN gudang g ON b.id_gd = g.id_gd
+                ORDER BY b.id_barang ASC
+            """
 
+            cursor.execute(query)
             hasil = cursor.fetchall()
 
             return hasil

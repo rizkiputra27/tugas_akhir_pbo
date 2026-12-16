@@ -5,9 +5,8 @@ from PyQt5.QtWidgets import (
     QHBoxLayout, QFrame, QHeaderView, QAbstractItemView
 )
 
-
 class StokView(QWidget):
-    """Tampilan tabel barang (read-only) dengan kolom dan tombol pencarian."""
+    """Tampilan tabel barang dengan pencarian."""
 
     def __init__(self):
         super().__init__()
@@ -16,6 +15,7 @@ class StokView(QWidget):
         layout.setContentsMargins(35, 25, 35, 25)
         layout.setSpacing(18)
 
+        # Judul halaman
         judul = QLabel("Manajemen Stok")
         judul.setStyleSheet("""
             font-size: 30px;
@@ -24,7 +24,7 @@ class StokView(QWidget):
         """)
         layout.addWidget(judul)
 
-        # Panel pencarian saja (tanpa form input tambah/edit/hapus)
+        # Panel pencarian
         card = QFrame()
         card.setStyleSheet("""
             QFrame {
@@ -33,12 +33,15 @@ class StokView(QWidget):
                 border-radius: 12px;
             }
         """)
+
         search_layout = QHBoxLayout(card)
         search_layout.setContentsMargins(20, 15, 20, 15)
         search_layout.setSpacing(12)
 
         self.input_cari = QLineEdit()
-        self.input_cari.setPlaceholderText("Cari barang (nama, satuan, kategori, stok)...")
+        self.input_cari.setPlaceholderText(
+            "Cari barang (nama, gudang, satuan, kategori, stok)..."
+        )
         self.input_cari.setMinimumHeight(42)
         self.input_cari.setStyleSheet("""
             QLineEdit {
@@ -70,6 +73,7 @@ class StokView(QWidget):
         search_layout.addWidget(self.btn_cari)
         layout.addWidget(card)
 
+        # Keterangan tabel
         keterangan_tabel = QLabel("Tabel daftar barang")
         keterangan_tabel.setStyleSheet("""
             color: #888888;
@@ -77,22 +81,36 @@ class StokView(QWidget):
         """)
         layout.addWidget(keterangan_tabel)
 
+        # Tabel barang
         self.tabel = QTableWidget()
-        self.tabel.setColumnCount(6)
+        self.tabel.setColumnCount(7)
+
         self.tabel.setHorizontalHeaderLabels([
             "ID Barang",
             "ID Kategori",
             "Nama Barang",
+            "Gudang",
             "Satuan",
             "Stok",
             "Stok Minimum",
         ])
-        self.tabel.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
-        self.tabel.setSelectionBehavior(QAbstractItemView.SelectRows)
-        self.tabel.setSelectionMode(QAbstractItemView.SingleSelection)
-        self.tabel.setEditTriggers(QAbstractItemView.NoEditTriggers)
+
+        self.tabel.horizontalHeader().setSectionResizeMode(
+            QHeaderView.Stretch
+        )
+
+        self.tabel.setSelectionBehavior(
+            QAbstractItemView.SelectRows
+        )
+        self.tabel.setSelectionMode(
+            QAbstractItemView.SingleSelection
+        )
+        self.tabel.setEditTriggers(
+            QAbstractItemView.NoEditTriggers
+        )
         self.tabel.setAlternatingRowColors(True)
         self.tabel.setMinimumHeight(220)
+
         self.tabel.setStyleSheet("""
             QTableWidget {
                 background-color: white;
@@ -100,6 +118,7 @@ class StokView(QWidget):
                 gridline-color: #C7CDD4;
                 font-size: 14px;
             }
+
             QHeaderView::section {
                 background-color: #1F3F66;
                 color: white;
@@ -109,31 +128,44 @@ class StokView(QWidget):
                 border: none;
             }
         """)
+
         self.table_stok = self.tabel
         layout.addWidget(self.tabel)
 
     def muat_tabel(self, rows):
-        """Mengisi tabel dari list of dict (hasil getBarang.ambil_barang()) atau list/tuple."""
+        """Mengisi tabel berdasarkan data barang dari database."""
+
         kolom_urutan = [
             "id_barang",
             "id_kategori",
             "nama_barang",
+            "nama_gudang",
             "satuan",
             "stok",
             "stok_minimum",
         ]
 
         self.tabel.blockSignals(True)
+
         try:
             self.tabel.setRowCount(0)
+
             if not rows:
                 return
 
             for row_data in rows:
+
                 if isinstance(row_data, dict):
-                    nilai_baris = [row_data.get(col, "") for col in kolom_urutan]
+                    nilai_baris = [
+                        row_data.get(col, "")
+                        for col in kolom_urutan
+                    ]
+
                 elif isinstance(row_data, (list, tuple)):
-                    nilai_baris = list(row_data[: len(kolom_urutan)])
+                    nilai_baris = list(
+                        row_data[:len(kolom_urutan)]
+                    )
+
                 else:
                     continue
 
@@ -141,10 +173,19 @@ class StokView(QWidget):
                 self.tabel.insertRow(row_idx)
 
                 for col_idx, val in enumerate(nilai_baris):
+
                     teks = "" if val is None else str(val)
+
                     item = QTableWidgetItem(teks)
-                    if col_idx in (0, 1, 4, 5):
+
+                    if col_idx in (0, 1, 5, 6):
                         item.setTextAlignment(Qt.AlignCenter)
-                    self.tabel.setItem(row_idx, col_idx, item)
+
+                    self.tabel.setItem(
+                        row_idx,
+                        col_idx,
+                        item
+                    )
+
         finally:
             self.tabel.blockSignals(False)

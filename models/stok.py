@@ -55,6 +55,7 @@ class StokTabelBarangModel:
             "id_barang",
             "id_kategori",
             "nama_barang",
+            "Gudang",
             "satuan",
             "stok",
             "stok_minimum",
