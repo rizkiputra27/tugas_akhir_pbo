@@ -67,6 +67,7 @@ class getDashboard:
                     END AS status
 
                 FROM barang
+                WHERE stok < stok_minimum
                 ORDER BY nama_barang ASC
             """
 

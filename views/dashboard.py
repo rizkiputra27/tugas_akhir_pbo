@@ -39,7 +39,7 @@ class DashboardView(QWidget):
         layout.addLayout(kartu_layout)
 
         # Judul tabel
-        judul_tabel = QLabel("Informasi Stok Barang")
+        judul_tabel = QLabel("Informasi Stok Barang Menipis")
         judul_tabel.setStyleSheet("""
             font-size: 20px;
             font-weight: bold;
