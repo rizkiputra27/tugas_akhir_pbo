@@ -176,35 +176,35 @@ class getBarang:
 
 
     # Menghapus barang
-    def hapusBarang(self, id_barang):
+    # def hapusBarang(self, id_barang):
 
-        db = koneksi()
-        cursor = None
+    #     db = koneksi()
+    #     cursor = None
 
-        try:
-            cursor = db.cursor()
+    #     try:
+    #         cursor = db.cursor()
 
-            query = """
-                DELETE FROM barang
-                WHERE id_barang = %s
-            """
+    #         query = """
+    #             DELETE FROM barang
+    #             WHERE id_barang = %s
+    #         """
 
-            cursor.execute(query, (id_barang,))
-            db.commit()
+    #         cursor.execute(query, (id_barang,))
+    #         db.commit()
 
-            return cursor.rowcount > 0
+    #         return cursor.rowcount > 0
 
-        except Exception as e:
+    #     except Exception as e:
 
-            if db is not None and db.is_connected():
-                db.rollback()
+    #         if db is not None and db.is_connected():
+    #             db.rollback()
 
-            print("Error hapus barang:", e)
-            return False
+    #         print("Error hapus barang:", e)
+    #         return False
 
-        finally:
-            if cursor is not None:
-                cursor.close()
+    #     finally:
+    #         if cursor is not None:
+    #             cursor.close()
 
-            if db is not None and db.is_connected():
-                db.close()
+    #         if db is not None and db.is_connected():
+    #             db.close()

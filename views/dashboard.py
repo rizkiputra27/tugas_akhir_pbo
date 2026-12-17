@@ -1,4 +1,3 @@
-
 from PyQt5.QtWidgets import (
     QWidget, QLabel, QFrame, QVBoxLayout,
     QGridLayout, QTableWidget, QHeaderView

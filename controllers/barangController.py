@@ -19,16 +19,13 @@ class BarangController:
         # Menghubungkan tombol
         self.view.btn_simpan.clicked.connect(self.tambah_barang)
         self.view.btn_edit.clicked.connect(self.edit_barang)
-        self.view.btn_hapus.clicked.connect(self.hapus_barang)
+        # self.view.btn_hapus.clicked.connect(self.hapus_barang)
 
         # Memuat data
         self.load_data()
         self.muat_data_dropdown()
 
-    # =========================
     # TAMBAH BARANG
-    # =========================
-    
     def tambah_barang(self):
 
         # Mengambil data dari View
@@ -140,9 +137,7 @@ class BarangController:
                 str(e)
             )
 
-    # =========================
     # LOAD DATA
-    # =========================
     def load_data(self):
 
         try:
@@ -169,9 +164,7 @@ class BarangController:
                 f"Gagal memuat data barang: {e}"
             )
 
-    # =========================
     # EDIT BARANG
-    # =========================
     def edit_barang(self):
 
         id_barang = self.view.selected_id_barang
@@ -285,72 +278,68 @@ class BarangController:
                 str(e)
             )
 
-    # =========================
-    # HAPUS BARANG
-    # =========================
-    def hapus_barang(self):
+    # # HAPUS BARANG
+    # def hapus_barang(self):
 
-        id_barang = self.view.selected_id_barang
+    #     id_barang = self.view.selected_id_barang
 
-        if id_barang is None:
+    #     if id_barang is None:
 
-            QMessageBox.warning(
-                self.view,
-                "Peringatan",
-                "Pilih barang yang ingin dihapus"
-            )
-            return
+    #         QMessageBox.warning(
+    #             self.view,
+    #             "Peringatan",
+    #             "Pilih barang yang ingin dihapus"
+    #         )
+    #         return
 
-        konfirmasi = QMessageBox.question(
-            self.view,
-            "Konfirmasi Hapus",
-            "Apakah kamu yakin ingin menghapus barang ini?",
-            QMessageBox.Yes | QMessageBox.No,
-            QMessageBox.No
-        )
+    #     konfirmasi = QMessageBox.question(
+    #         self.view,
+    #         "Konfirmasi Hapus",
+    #         "Apakah kamu yakin ingin menghapus barang ini?",
+    #         QMessageBox.Yes | QMessageBox.No,
+    #         QMessageBox.No
+    #     )
 
-        if konfirmasi != QMessageBox.Yes:
-            return
+    #     if konfirmasi != QMessageBox.Yes:
+    #         return
 
-        try:
+    #     try:
 
-            berhasil = self.model.hapusBarang(id_barang)
+    #         berhasil = self.model.hapusBarang(id_barang)
 
-            if berhasil:
+    #         if berhasil:
 
-                QMessageBox.information(
-                    self.view,
-                    "Berhasil",
-                    "Barang berhasil dihapus"
-                )
+    #             QMessageBox.information(
+    #                 self.view,
+    #                 "Berhasil",
+    #                 "Barang berhasil dihapus"
+    #             )
 
-                self.kosongkan_form()
-                self.load_data()
+    #             self.kosongkan_form()
+    #             self.load_data()
 
-                # Update dashboard
-                self.main_controller.controller_dashboard.update_dashboard()
+    #             # Update dashboard
+    #             self.main_controller.controller_dashboard.update_dashboard()
 
-            else:
+    #         else:
 
-                QMessageBox.warning(
-                    self.view,
-                    "Gagal",
-                    "Barang gagal dihapus"
-                )
+    #             QMessageBox.warning(
+    #                 self.view,
+    #                 "Gagal",
+    #                 "Barang gagal dihapus"
+    #             )
 
-        except Exception as e:
+    #     except Exception as e:
 
-            traceback.print_exc()
+    #         traceback.print_exc()
 
-            QMessageBox.critical(
-                self.view,
-                "Kesalahan",
-                str(e)
-            )
+    #         QMessageBox.critical(
+    #             self.view,
+    #             "Kesalahan",
+    #             str(e)
+    #         )
 
-    # =========================
     # DROPDOWN GUDANG
-    # =========================
     def muat_data_dropdown(self):
 
         try:
@@ -379,9 +368,7 @@ class BarangController:
                 f"Gagal memuat dropdown gudang: {e}"
             )
 
-    # =========================
     # KOSONGKAN FORM
-    # =========================
 
     def kosongkan_form(self):
 

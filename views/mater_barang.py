@@ -197,11 +197,11 @@ class MasterBarang(QWidget):
         # Tombol CRUD
         self.btn_simpan = QPushButton("Tambah")
         self.btn_edit = QPushButton("Edit")
-        self.btn_hapus = QPushButton("Hapus")
+        # self.btn_hapus = QPushButton("Hapus")
 
         self.btn_simpan.setMinimumSize(120, 50)
         self.btn_edit.setMinimumSize(120, 50)
-        self.btn_hapus.setMinimumSize(120, 50)
+        # self.btn_hapus.setMinimumSize(120, 50)
 
         self.btn_simpan.setStyleSheet("""
             QPushButton {
@@ -229,24 +229,24 @@ class MasterBarang(QWidget):
             }
         """)
 
-        self.btn_hapus.setStyleSheet("""
-            QPushButton {
-                background-color: #D93636;
-                color: white;
-                border: none;
-                border-radius: 7px;
-                font-size: 17px;
-            }
-            QPushButton:hover {
-                background-color: #B52B2B;
-            }
-        """)
+        # self.btn_hapus.setStyleSheet("""
+        #     QPushButton {
+        #         background-color: #D93636;
+        #         color: white;
+        #         border: none;
+        #         border-radius: 7px;
+        #         font-size: 17px;
+        #     }
+        #     QPushButton:hover {
+        #         background-color: #B52B2B;
+        #     }
+        # """)
 
         tombol = QHBoxLayout()
 
         tombol.addWidget(self.btn_simpan)
         tombol.addWidget(self.btn_edit)
-        tombol.addWidget(self.btn_hapus)
+        # tombol.addWidget(self.btn_hapus)
 
         tombol.addStretch()
 
