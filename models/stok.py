@@ -1,7 +1,7 @@
 try:
     from models.getBarang import getBarang
 except ModuleNotFoundError:
-    from tugas_akhir_pbo.models.getBarang import getBarang
+    from models.getBarang import getBarang
 
 
 class StokTabelBarangModel:
