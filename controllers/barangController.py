@@ -19,25 +19,35 @@ class BarangController:
         # Menghubungkan tombol
         self.view.btn_simpan.clicked.connect(self.tambah_barang)
         self.view.btn_edit.clicked.connect(self.edit_barang)
-        self.view.btn_hapus.clicked.connect(self.hapus_barang)
+        # self.view.btn_hapus.clicked.connect(self.hapus_barang)
 
         # Memuat data
         self.load_data()
         self.muat_data_dropdown()
 
-    # =========================
     # TAMBAH BARANG
-    # =========================
     def tambah_barang(self):
 
+        # Mengambil data dari View
+        kd_brg = self.view.kode_barang.text().strip().upper()
         kategori = self.view.kategori.currentText()
         nama = self.view.nama_barang.text().strip()
         satuan = self.view.satuan.currentText()
-        stok_string = str(0)
+        stok_string = "0"
         stokMin_string = self.view.stok_min.text().strip()
 
         id_gudang = self.view.gudang.currentData()
 
+        # Validasi kode barang
+        if not kd_brg:
+            QMessageBox.warning(
+                self.view,
+                "Peringatan",
+                "Kode barang harus diisi"
+            )
+            return
+
+        # Validasi gudang
         if id_gudang is None:
             QMessageBox.warning(
                 self.view,
@@ -46,6 +56,7 @@ class BarangController:
             )
             return
 
+        # Validasi input
         if not nama or not stokMin_string:
             QMessageBox.warning(
                 self.view,
@@ -75,7 +86,9 @@ class BarangController:
                 )
                 return
 
+            # Mengirim data ke Model
             insert_barang = self.model.tambahBarang(
+                kd_brg,
                 kategori,
                 nama,
                 satuan,
@@ -89,7 +102,7 @@ class BarangController:
                 QMessageBox.information(
                     self.view,
                     "Informasi",
-                    "Barang berhasil ditambahkan"
+                    "Barang berhasil ditambahkan beserta QR Code"
                 )
 
                 self.kosongkan_form()
@@ -103,7 +116,7 @@ class BarangController:
                 QMessageBox.warning(
                     self.view,
                     "Informasi",
-                    "Barang gagal ditambahkan"
+                    "Barang gagal ditambahkan. Periksa kode barang apakah sudah digunakan."
                 )
 
         except ValueError:
@@ -124,9 +137,7 @@ class BarangController:
                 str(e)
             )
 
-    # =========================
     # LOAD DATA
-    # =========================
     def load_data(self):
 
         try:
@@ -153,9 +164,7 @@ class BarangController:
                 f"Gagal memuat data barang: {e}"
             )
 
-    # =========================
     # EDIT BARANG
-    # =========================
     def edit_barang(self):
 
         id_barang = self.view.selected_id_barang
@@ -168,6 +177,7 @@ class BarangController:
                 "Pilih barang dari tabel terlebih dahulu"
             )
             return
+        kd_brg = self.view.kode_barang.text().strip().upper()
 
         nama = self.view.nama_barang.text().strip()
         satuan = self.view.satuan.currentText()
@@ -218,8 +228,10 @@ class BarangController:
             if konfirmasi != QMessageBox.Yes:
                 return
 
+
             berhasil = self.model.updateBarang(
                 id_barang,
+                kd_brg,
                 nama,
                 satuan,
                 stok_min,
@@ -266,72 +278,68 @@ class BarangController:
                 str(e)
             )
 
-    # =========================
-    # HAPUS BARANG
-    # =========================
-    def hapus_barang(self):
+    # # HAPUS BARANG
+    # def hapus_barang(self):
 
-        id_barang = self.view.selected_id_barang
+    #     id_barang = self.view.selected_id_barang
 
-        if id_barang is None:
+    #     if id_barang is None:
 
-            QMessageBox.warning(
-                self.view,
-                "Peringatan",
-                "Pilih barang yang ingin dihapus"
-            )
-            return
+    #         QMessageBox.warning(
+    #             self.view,
+    #             "Peringatan",
+    #             "Pilih barang yang ingin dihapus"
+    #         )
+    #         return
 
-        konfirmasi = QMessageBox.question(
-            self.view,
-            "Konfirmasi Hapus",
-            "Apakah kamu yakin ingin menghapus barang ini?",
-            QMessageBox.Yes | QMessageBox.No,
-            QMessageBox.No
-        )
+    #     konfirmasi = QMessageBox.question(
+    #         self.view,
+    #         "Konfirmasi Hapus",
+    #         "Apakah kamu yakin ingin menghapus barang ini?",
+    #         QMessageBox.Yes | QMessageBox.No,
+    #         QMessageBox.No
+    #     )
 
-        if konfirmasi != QMessageBox.Yes:
-            return
+    #     if konfirmasi != QMessageBox.Yes:
+    #         return
 
-        try:
+    #     try:
 
-            berhasil = self.model.hapusBarang(id_barang)
+    #         berhasil = self.model.hapusBarang(id_barang)
 
-            if berhasil:
+    #         if berhasil:
 
-                QMessageBox.information(
-                    self.view,
-                    "Berhasil",
-                    "Barang berhasil dihapus"
-                )
+    #             QMessageBox.information(
+    #                 self.view,
+    #                 "Berhasil",
+    #                 "Barang berhasil dihapus"
+    #             )
 
-                self.kosongkan_form()
-                self.load_data()
+    #             self.kosongkan_form()
+    #             self.load_data()
 
-                # Update dashboard
-                self.main_controller.controller_dashboard.update_dashboard()
+    #             # Update dashboard
+    #             self.main_controller.controller_dashboard.update_dashboard()
 
-            else:
+    #         else:
 
-                QMessageBox.warning(
-                    self.view,
-                    "Gagal",
-                    "Barang gagal dihapus"
-                )
+    #             QMessageBox.warning(
+    #                 self.view,
+    #                 "Gagal",
+    #                 "Barang gagal dihapus"
+    #             )
 
-        except Exception as e:
+    #     except Exception as e:
 
-            traceback.print_exc()
+    #         traceback.print_exc()
 
-            QMessageBox.critical(
-                self.view,
-                "Kesalahan",
-                str(e)
-            )
+    #         QMessageBox.critical(
+    #             self.view,
+    #             "Kesalahan",
+    #             str(e)
+    #         )
 
-    # =========================
     # DROPDOWN GUDANG
-    # =========================
     def muat_data_dropdown(self):
 
         try:
@@ -339,7 +347,7 @@ class BarangController:
             # Mencegah data dropdown bertambah berulang
             self.view.gudang.clear()
 
-            data_gudang = self.getGudang.ambil_gudang()
+            data_gudang = self.getGudang.ambil_gudang_barang()
 
             for row in data_gudang:
 
@@ -360,11 +368,11 @@ class BarangController:
                 f"Gagal memuat dropdown gudang: {e}"
             )
 
-    # =========================
     # KOSONGKAN FORM
-    # =========================
+
     def kosongkan_form(self):
 
+        self.view.kode_barang.clear()
         self.view.nama_barang.clear()
         self.view.stok_min.clear()
 
@@ -373,4 +381,8 @@ class BarangController:
 
         self.view.gudang.setCurrentIndex(-1)
 
+        # Menghilangkan pilihan pada tabel
         self.view.tabel.clearSelection()
+
+        # Mengosongkan preview QR Code
+        self.view.tampilkan_qrcode(None, None)

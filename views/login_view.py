@@ -5,13 +5,9 @@ from PyQt5.QtWidgets import (
 from PyQt5.QtGui import QFont, QIcon, QPixmap, QPainter, QColor
 from PyQt5.QtCore import Qt, QRect
 
-
-# ---------------------------------------------------------
 # Pengaturan logo
-# ---------------------------------------------------------
 TINGGI_LOGO = 250          # perbesar/perkecil sesuai selera (80-100 disarankan)
 PANGKAS_LOGO = True       # True = buang margin transparan di sekeliling PNG
-
 
 def pangkas_transparan(pixmap):
     """Memotong area transparan di sekeliling gambar agar logo tidak tampak kecil."""
@@ -76,9 +72,7 @@ class LoginView(QWidget):
         self.fontStyle_form_label = QFont("Inter", 8)
         self.fontStyle_form_label.setBold(True)
 
-        # =====================================================
         # PANEL KIRI (branding)
-        # =====================================================
         self.panel_kiri = PanelKiri(self)
 
         # Logo (dibungkus chip putih agar tetap terlihat di latar ungu)
@@ -121,9 +115,8 @@ class LoginView(QWidget):
         kiri.addSpacing(4)
         kiri.addWidget(lbl_author)
 
-        # =====================================================
         # PANEL KANAN (form)
-        # =====================================================
+
         self.panel_kanan = QWidget(self)
         self.panel_kanan.setObjectName("panelKanan")
 
@@ -191,9 +184,7 @@ class LoginView(QWidget):
         kanan.addWidget(form, alignment=Qt.AlignHCenter)
         kanan.addStretch()
 
-        # =====================================================
         # LAYOUT UTAMA (50 : 50)
-        # =====================================================
         utama = QHBoxLayout(self)
         utama.setContentsMargins(0, 0, 0, 0)
         utama.setSpacing(0)

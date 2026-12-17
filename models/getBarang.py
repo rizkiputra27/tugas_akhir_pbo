@@ -1,8 +1,24 @@
 
 from database.database import koneksi
+import qrcode
+from io import BytesIO
+
+
 class getBarang:
 
+    # Membuat gambar QR Code
+    def buat_qrcode(self, kode_barang):
+
+        qr = qrcode.make(kode_barang)
+
+        buffer = BytesIO()
+        qr.save(buffer, format="PNG")
+
+        return buffer.getvalue()
+
+    # Mengambil seluruh data barang
     def ambil_barang(self):
+
         db = koneksi()
         cursor = None
 
@@ -12,11 +28,13 @@ class getBarang:
             query = """
                 SELECT
                     b.id_barang,
+                    b.kode_barang,
                     b.id_kategori,
                     b.nama_barang,
                     b.satuan,
                     b.stok,
                     b.stok_minimum,
+                    b.qr_code,
                     g.nama AS gudang
                 FROM barang b
                 LEFT JOIN gudang g
@@ -39,28 +57,45 @@ class getBarang:
             if db is not None and db.is_connected():
                 db.close()
 
+    # Menambahkan barang beserta QR Code
+    def tambahBarang(
+        self, kd_brg, kategori, nama,
+        satuan, stok, stok_minimum, gudang
+    ):
 
-# Ubah baris pertama fungsi ini menjadi:
-    def tambahBarang(self, kategori, nama, satuan, stok, stok_minimum, gudang):
         db = koneksi()
         cursor = None
 
         try:
             cursor = db.cursor()
 
+            # Membuat QR Code
+            gambar_qr = self.buat_qrcode(kd_brg)
+
             query = """
                 INSERT INTO barang
-                (id_kategori, nama_barang, satuan, stok, stok_minimum, gudang)
-                VALUES (%s, %s, %s, %s, %s, %s)
+                (
+                    kode_barang,
+                    id_kategori,
+                    nama_barang,
+                    satuan,
+                    stok,
+                    stok_minimum,
+                    gudang,
+                    qr_code
+                )
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
             """
 
             data = (
+                kd_brg,
                 kategori,
                 nama,
                 satuan,
                 stok,
                 stok_minimum,
-                gudang
+                gudang,
+                gambar_qr
             )
 
             cursor.execute(query, data)
@@ -69,6 +104,7 @@ class getBarang:
             return cursor.rowcount > 0
 
         except Exception as e:
+
             if db is not None and db.is_connected():
                 db.rollback()
 
@@ -81,9 +117,12 @@ class getBarang:
 
             if db is not None and db.is_connected():
                 db.close()
-    
-    
-    def updateBarang(self, id_barang, nama, satuan, stok_minimum, gudang):
+
+    # Mengubah data barang
+    def updateBarang(
+        self, id_barang, kd_brg, nama,
+        satuan, stok_minimum, gudang
+    ):
 
         db = koneksi()
         cursor = None
@@ -91,29 +130,37 @@ class getBarang:
         try:
             cursor = db.cursor()
 
+            # Membuat QR Code berdasarkan kode barang
+            gambar_qr = self.buat_qrcode(kd_brg)
+
             query = """
                 UPDATE barang
-                SET nama_barang = %s,
+                SET kode_barang = %s,
+                    nama_barang = %s,
                     satuan = %s,
                     stok_minimum = %s,
-                    gudang = %s
+                    gudang = %s,
+                    qr_code = %s
                 WHERE id_barang = %s
             """
 
             data = (
+                kd_brg,
                 nama,
                 satuan,
                 stok_minimum,
                 gudang,
+                gambar_qr,
                 id_barang
             )
 
             cursor.execute(query, data)
             db.commit()
 
-            return cursor.rowcount > 0
+            return True
 
         except Exception as e:
+
             if db is not None and db.is_connected():
                 db.rollback()
 
@@ -128,34 +175,36 @@ class getBarang:
                 db.close()
 
 
-    def hapusBarang(self, id_barang):
+    # Menghapus barang
+    # def hapusBarang(self, id_barang):
 
-        db = koneksi()
-        cursor = None
+    #     db = koneksi()
+    #     cursor = None
 
-        try:
-            cursor = db.cursor()
+    #     try:
+    #         cursor = db.cursor()
 
-            query = """
-                DELETE FROM barang
-                WHERE id_barang = %s
-            """
+    #         query = """
+    #             DELETE FROM barang
+    #             WHERE id_barang = %s
+    #         """
 
-            cursor.execute(query, (id_barang,))
-            db.commit()
+    #         cursor.execute(query, (id_barang,))
+    #         db.commit()
 
-            return cursor.rowcount > 0
+    #         return cursor.rowcount > 0
 
-        except Exception as e:
-            if db is not None and db.is_connected():
-                db.rollback()
+    #     except Exception as e:
 
-            print("Error hapus barang:", e)
-            return False
+    #         if db is not None and db.is_connected():
+    #             db.rollback()
 
-        finally:
-            if cursor is not None:
-                cursor.close()
+    #         print("Error hapus barang:", e)
+    #         return False
 
-            if db is not None and db.is_connected():
-                db.close()
+    #     finally:
+    #         if cursor is not None:
+    #             cursor.close()
+
+    #         if db is not None and db.is_connected():
+    #             db.close()

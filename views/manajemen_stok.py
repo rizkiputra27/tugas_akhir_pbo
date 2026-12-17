@@ -4,6 +4,7 @@ from PyQt5.QtWidgets import (
     QTableWidget, QTableWidgetItem, QVBoxLayout,
     QHBoxLayout, QFrame, QHeaderView, QAbstractItemView
 )
+from PyQt5.QtGui import QPixmap
 
 class StokView(QWidget):
     """Tampilan tabel barang dengan pencarian."""
@@ -83,16 +84,17 @@ class StokView(QWidget):
 
         # Tabel barang
         self.tabel = QTableWidget()
-        self.tabel.setColumnCount(7)
+        self.tabel.setColumnCount(8)
 
         self.tabel.setHorizontalHeaderLabels([
             "ID Barang",
+            "Kode Barang",
             "ID Kategori",
             "Nama Barang",
             "Gudang",
             "Satuan",
             "Stok",
-            "Stok Minimum",
+            "Stok Minimum"
         ])
 
         self.tabel.horizontalHeader().setSectionResizeMode(
@@ -129,14 +131,87 @@ class StokView(QWidget):
             }
         """)
 
+        
+        # Container tabel dan QR Code
+        container_tabel = QHBoxLayout()
+        container_tabel.setSpacing(15)
+
+        # Tabel
         self.table_stok = self.tabel
-        layout.addWidget(self.tabel)
+        container_tabel.addWidget(self.tabel, 4)
+
+        # Frame QR Code
+        qr_frame = QFrame()
+
+        qr_frame.setStyleSheet("""
+            QFrame {
+                background-color: white;
+                border: 1px solid #D0D0D0;
+                border-radius: 12px;
+            }
+        """)
+
+        qr_layout = QVBoxLayout(qr_frame)
+        qr_layout.setContentsMargins(15, 20, 15, 20)
+        qr_layout.setSpacing(12)
+
+        # Judul
+        judul_qr = QLabel("QR Code Barang")
+        judul_qr.setAlignment(Qt.AlignCenter)
+
+        judul_qr.setStyleSheet("""
+            font-size: 18px;
+            font-weight: bold;
+            color: #252525;
+            border: none;
+        """)
+
+        # Preview QR
+        self.qr_code = QLabel("Cari atau pilih barang")
+        self.qr_code.setAlignment(Qt.AlignCenter)
+        self.qr_code.setMinimumSize(190, 190)
+
+        self.qr_code.setStyleSheet("""
+            QLabel {
+                background-color: #FAFAFA;
+                border: 1px dashed #BDBDBD;
+                border-radius: 8px;
+                color: #888888;
+                font-size: 14px;
+            }
+        """)
+
+        # Kode Barang
+        self.label_kode_qr = QLabel("Kode: -")
+        self.label_kode_qr.setAlignment(Qt.AlignCenter)
+
+        self.label_kode_qr.setStyleSheet("""
+            font-size: 15px;
+            font-weight: bold;
+            color: #1F3F66;
+            border: none;
+        """)
+
+        qr_layout.addWidget(judul_qr)
+        qr_layout.addWidget(self.qr_code, 1)
+        qr_layout.addWidget(self.label_kode_qr)
+
+        container_tabel.addWidget(qr_frame, 1)
+
+        layout.addLayout(container_tabel)
+
+        # Ketika baris tabel dipilih, tampilkan QR
+        self.tabel.cellClicked.connect(
+            self.tampilkan_qr_dari_tabel
+        )
+
 
     def muat_tabel(self, rows):
         """Mengisi tabel berdasarkan data barang dari database."""
 
         kolom_urutan = [
             "id_barang",
+            "kode_barang",
             "id_kategori",
             "nama_barang",
             "nama_gudang",
@@ -178,8 +253,14 @@ class StokView(QWidget):
 
                     item = QTableWidgetItem(teks)
 
-                    if col_idx in (0, 1, 5, 6):
+                    if col_idx in (0, 1, 2, 6, 7):
                         item.setTextAlignment(Qt.AlignCenter)
+
+                    if col_idx == 1:
+                        item.setData(
+                            Qt.UserRole,
+                            row_data.get("qr_code")
+    )
 
                     self.tabel.setItem(
                         row_idx,
@@ -189,3 +270,63 @@ class StokView(QWidget):
 
         finally:
             self.tabel.blockSignals(False)
+
+        # Otomatis menampilkan QR Code hasil pertama
+        if self.tabel.rowCount() > 0:
+
+            self.tabel.selectRow(0)
+
+            self.tampilkan_qr_dari_tabel(0, 1)
+
+        else:
+
+            self.tampilkan_qrcode(None, None)
+
+    
+    # Menampilkan QR Code
+    def tampilkan_qrcode(self, gambar_qr, kode_barang):
+
+        if gambar_qr:
+
+            pixmap = QPixmap()
+
+            pixmap.loadFromData(bytes(gambar_qr))
+
+            self.qr_code.setPixmap(
+                pixmap.scaled(
+                    180,
+                    180,
+                    Qt.KeepAspectRatio,
+                    Qt.SmoothTransformation
+                )
+            )
+
+            self.label_kode_qr.setText(
+                f"Kode: {kode_barang}"
+            )
+
+        else:
+
+            self.qr_code.clear()
+            self.qr_code.setText(
+                "QR Code tidak tersedia"
+            )
+
+            self.label_kode_qr.setText("Kode: -")
+
+
+    # Mengambil QR Code berdasarkan baris tabel
+    def tampilkan_qr_dari_tabel(self, row, col):
+
+        item_kode = self.tabel.item(row, 1)
+
+        if item_kode is None:
+            return
+
+        kode_barang = item_kode.text()
+        gambar_qr = item_kode.data(Qt.UserRole)
+
+        self.tampilkan_qrcode(
+            gambar_qr,
+            kode_barang
+        )

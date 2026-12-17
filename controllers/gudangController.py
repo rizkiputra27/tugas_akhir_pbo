@@ -1,11 +1,13 @@
-
 from PyQt5.QtWidgets import QMessageBox
+from controllers.barangController import BarangController
 
 
 class GudangController:
-    def __init__(self, view, model):
+    def __init__(self, view, model, main_controller, barang_controller):
         self.view = view
         self.model = model
+        self.main_controller = main_controller
+        self.barang_controller = barang_controller
 
         self.view.btn_simpan.clicked.connect(
             self.tambah_gudang
@@ -74,6 +76,7 @@ class GudangController:
 
                 self.kosongkan_form()
                 self.load_data()
+                self.barang_controller.muat_data_dropdown()
 
             else:
                 QMessageBox.warning(
@@ -159,6 +162,7 @@ class GudangController:
     
                     self.kosongkan_form()
                     self.load_data()
+                    self.barang_controller.muat_data_dropdown()
     
                 else:
                     QMessageBox.warning(
@@ -209,6 +213,7 @@ class GudangController:
     
                     self.kosongkan_form()
                     self.load_data()
+                    self.barang_controller.muat_data_dropdown()
     
                 else:
                     QMessageBox.warning(
